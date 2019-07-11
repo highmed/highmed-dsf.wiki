@@ -1,3 +1,6 @@
+
+This wiki entry walks through the steps to add a new FHIR resource to the server. 
+
 ## Database:
 
 * `dsf-fhir-server > resources > db` copy/past one file and change content to new resource
