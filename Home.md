@@ -1,3 +1,3 @@
 Welcome to the highmed-dsf wiki!
 
-* [Adding a FHIR Resource](adding-fhir-resource)
+* [Adding a new FHIR Resource](Adding-FHIR-Resources)
