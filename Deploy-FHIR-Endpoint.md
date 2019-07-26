@@ -1,5 +1,10 @@
 # Deployment of FHIR-Endpoint using Docker
 
+Needed folders are:
+* dsf-docker-test-setup⁩ ▸ ⁨fhir⁩
+* dsf-docker⁩ ▸ ⁨fhir_proxy⁩
+* dsf-fhir/dsf-fhir-server-jetty/docker
+
 ## Proxy
 * Add _DFN CA Certificate_, _Server Certificate_, and _Server Private Key_ to the folder `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨proxy⁩ ▸ ssl`
 * Adapt names of certificates in `dsf-docker⁩ ▸ ⁨fhir_proxy⁩ ▸ ⁨conf⁩ ▸ ⁨extra⁩  ▸ host-ssl.conf`
