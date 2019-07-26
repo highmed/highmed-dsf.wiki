@@ -17,4 +17,4 @@
 ## Build and Running
 * Build proxy using `docker build -t highmed/fhir_proxy ./dsf-docker/fhir_proxy⁩`
 * Build app using `docker build -t highmed/fhir ./dsf-fhir/dsf-fhir-server-jetty/docker⁩`
-* Run using `docker-compose -f ⁨dsf-docker-test-setup⁩/fhir/ up`⁩
+* Run using `docker-compose -f dsf-docker-test-setup/fhir/docker-compose.yml up`⁩
