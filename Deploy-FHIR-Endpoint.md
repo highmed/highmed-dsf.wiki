@@ -1,12 +1,12 @@
 # Deployment of FHIR-Endpoint using Docker
 
 ## Proxy
-* Add `DFN CA Certificate`, `Server Certificate`, and `Server Private Key` to the folder `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨proxy⁩ ▸ ssl`
+* Add _DFN CA Certificate_, _Server Certificate_, and _Server Private Key_ to the folder `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨proxy⁩ ▸ ssl`
 * Adapt names of certificates in `dsf-docker⁩ ▸ ⁨fhir_proxy⁩ ▸ ⁨conf⁩ ▸ ⁨extra⁩  ▸ host-ssl.conf`
 
 ## Database
-* Adapt ⁨`dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with the a new liquibase_user and server_user password
-* Add the liquibase_user password to `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨
+* Adapt ⁨`dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new liquibase_user and server_user password
+* Add the liquibase_user password to `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
 * Generate Thumbprint of Client Certificates using `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.crt]`
