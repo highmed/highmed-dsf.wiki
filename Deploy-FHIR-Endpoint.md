@@ -9,6 +9,8 @@ Needed certificates from DFN:
 * Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
 * Server-client certificate type X.509 (DFN profile _802.1X User_) to access the FHIR server
 
+Before deploying you have to follow the section _Manual Integration Testing (local with Docker)_ in the readme.
+
 ## Proxy
 * Add the _DFN CA Certificate_, the FHIR Endpoint _Server Certificate_ and the FHIR Endpoint _Server Private Key_ to the folder `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨proxy⁩ ▸ ssl`
 * Adapt the names of the certificates in `dsf-docker⁩ ▸ ⁨fhir_proxy⁩ ▸ ⁨conf⁩ ▸ ⁨extra⁩  ▸ host-ssl.conf`
@@ -26,4 +28,4 @@ Needed certificates from DFN:
 ## Build and Running
 * Build the proxy using `docker build -t highmed/fhir_proxy ./dsf-docker/fhir_proxy⁩`
 * Build the app using `docker build -t highmed/fhir ./dsf-fhir/dsf-fhir-server-jetty/docker⁩`
-* Run using `docker-compose -f ./dsf-docker-test-setup/fhir/docker-compose.yml up`⁩
+* In the folder `dsf-docker-test-setup⁩ ▸ fhir` run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
