@@ -5,6 +5,10 @@ Needed folders are:
 * dsf-docker⁩ ▸ ⁨fhir_proxy⁩
 * dsf-fhir/dsf-fhir-server-jetty/docker
 
+Needed certificates from DFN:
+* Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
+* Server-client certificate type X.509 (DFN profile _802.1X User_) to access the FHIR server
+
 ## Proxy
 * Add the _DFN CA Certificate_, the FHIR Endpoint _Server Certificate_ and the FHIR Endpoint _Server Private Key_ to the folder `dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ ▸ ⁨proxy⁩ ▸ ssl`
 * Adapt the names of the certificates in `dsf-docker⁩ ▸ ⁨fhir_proxy⁩ ▸ ⁨conf⁩ ▸ ⁨extra⁩  ▸ host-ssl.conf`
