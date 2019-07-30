@@ -3,7 +3,7 @@
 Needed folders are:
 * dsf-docker-test-setup⁩ ▸ ⁨fhir⁩
 * dsf-docker⁩ ▸ ⁨fhir_proxy⁩
-* dsf-fhir/dsf-fhir-server-jetty/docker
+* dsf-fhir ▸ dsf-fhir-server-jetty ▸ docker
 
 Needed certificates from DFN:
 * Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
