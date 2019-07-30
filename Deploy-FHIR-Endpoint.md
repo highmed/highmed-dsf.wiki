@@ -4,7 +4,7 @@ Before deploying you have to build the project using `mvn clean install`.
 
 Additionally, two certificates from the DFN are necessary:
 * Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
-* Server-client certificate type X.509 (DFN profile _802.1X User_) to access the FHIR server
+* Server-client certificate type X.509 (DFN profile _802.1X User_) for the local Business Process Engine to access the FHIR server
 
 Create a deployment folder and copy the following dsf-folders into it:
 * dsf-docker-test-setup⁩ ▸ ⁨fhir⁩ --> fhir_compose
