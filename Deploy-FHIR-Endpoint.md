@@ -12,18 +12,19 @@ Create a deployment folder and copy the following dsf-folders into it:
 * dsf-fhir ▸ dsf-fhir-server-jetty ▸ docker --> fhir_app
 
 ## Proxy
-* Add the _DFN CA Certificate_, the FHIR Endpoint _Server Certificate_ and the FHIR Endpoint _Server Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`
+* Add the _DFN CA Certificate_ (full chain needed), the FHIR Endpoint _Server Certificate_ and the FHIR Endpoint _Server Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`
 * Adapt the names of the certificates in `fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
 
 ## Database
-* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new liquibase_user password and server_user password
+* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new liquibase_user-password and server_user_password
 * Add the liquibase_user password to `fhir_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
 * Generate the Thumbprint of the local Business Process Engine client certificate using `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
 * Adapt the initial resources in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ bundle.xml`
-* Create a .p12 file of the local Business Process Engine client certificate using `openssl pkcs12 -export -in [certificate-file.pem] -inkey [key-file.pem] -out [output-file.p12]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
-* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with the .p12 file and the thumbprint
+* Create a .p12 file of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
+* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with the .p12file, the .p12password and the thumbprint
+* Set in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` the property serverBase
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/fhir_proxy ./fhir_proxy`
