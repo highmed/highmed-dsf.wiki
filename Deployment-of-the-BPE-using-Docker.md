@@ -1,5 +1,3 @@
-# Deployment of the BPE using Docker
-
 Before deploying you have to build the project using `mvn clean install` in the root directory.
 
 Additionally, a certificate from the DFN is necessary:
