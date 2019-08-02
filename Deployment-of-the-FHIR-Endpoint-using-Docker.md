@@ -1,5 +1,3 @@
-# Deployment of FHIR-Endpoint using Docker
-
 Before deploying you have to build the project using `mvn clean install`.
 
 Additionally, two certificates from the DFN are necessary:
