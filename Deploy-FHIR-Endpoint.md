@@ -13,18 +13,23 @@ Create a deployment folder and copy the following dsf-folders into it:
 
 ## Proxy
 * Add the _DFN CA Certificate_ (full chain needed), the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`
-* Adapt the names of the certificates in `fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
+* Adapt the names of the certificates in `bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
+  * `SSLCertificateChainFile` and `SSLCACertificateFile`  
+  * `SSLCertificateFile` 
+  * `SSLCertificateKeyFile`
 
 ## Database
-* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new _liquibase_user-password_ and _server_user_password_
+* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `liquibase_user_password` and `server_user_password`
 * Add the _liquibase_user_password_ to `fhir_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
 * Generate the thumbprint of the local Business Process Engine client certificate using `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
-* Create a .p12 file of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
+* Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
 * Adapt the initial resources in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ bundle.xml`
-* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with the .p12file, the .p12password and the thumbprint
-* Set in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` the property serverBase
+* Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+  * `keystore.p12file`, `keystore.password` and `thumbprints`
+  * `serverBase` with the base url of the FHIR endpoint service
+* Remove from the file ⁨`fhir_compose ▸ ⁨docker-compose.yml` the network entries with the name `bpe`
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/fhir_proxy ./fhir_proxy`
