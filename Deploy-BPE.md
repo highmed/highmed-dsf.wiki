@@ -11,7 +11,7 @@ Create a deployment folder and copy the following dsf-folders into it:
 * `dsf-bpe ▸ dsf-bpe-server-jetty ▸ docker` --> `bpe_app`
 
 ## Proxy
-* Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`
+* Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Adapt the names of the certificates in `bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
@@ -33,6 +33,7 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `proxy.schemeHostPort` with the proxy protocol, url and port
   * `proxy.username`
   * `proxy.password`
+* Remove from the file ⁨`bpe_compose ▸ ⁨docker-compose.yml` the network entries with the name `fhir_bpe`
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/bpe_proxy ./bpe_proxy`
