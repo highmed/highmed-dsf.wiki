@@ -27,7 +27,9 @@ Create a deployment folder and copy the following dsf-folders into it:
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `keystore.p12file`, `keystore.password` and `thumbprints`
   * `serverBase` with the base url of the FHIR endpoint service
-* Remove from the file ⁨`fhir_compose ▸ ⁨docker-compose.yml` the network entries with the name `bpe`
+* Adapt the file ⁨`fhir_compose ▸ ⁨docker-compose.yml`:
+  * Remove the network entries with the name `bpe`
+  * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/fhir_proxy ./fhir_proxy`
