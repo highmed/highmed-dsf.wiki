@@ -31,7 +31,10 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `proxy.schemeHostPort` with the proxy protocol, url and port
   * `proxy.username`
   * `proxy.password`
-* Remove from the file ⁨`bpe_compose ▸ ⁨docker-compose.yml` the network entries with the name `fhir_bpe`
+* Adapt the file ⁨`bpe_compose ▸ ⁨docker-compose.yml`:
+  * Remove the network entries with the name `fhir_bpe`
+  * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
+* Adapt the file ⁨`bpe_compose ▸ ⁨docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/bpe_proxy ./bpe_proxy`
