@@ -26,7 +26,11 @@ Create a deployment folder and copy the following dsf-folders into it:
    `WATCH OUT: thumbprint has to be in lowercase!`
 
 * Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
-* Adapt the initial resources in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ bundle.xml`
+* Replace the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with the file `bundle.prod.default.xml` and fill the following placeholders with your entries:
+  * \<set-your-uuid-here\>
+  * \<set-your-thumbprint-here\>
+  * \<set-your-identifier-here\> (2x)
+  * \<set-your-name-here\>
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `keystore.p12file`, `keystore.password` and `thumbprints`
   * `serverBase` with the base url of the FHIR endpoint service
