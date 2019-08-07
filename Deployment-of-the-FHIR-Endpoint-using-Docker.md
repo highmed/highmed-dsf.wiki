@@ -22,6 +22,9 @@ Create a deployment folder and copy the following dsf-folders into it:
 
 ## App
 * Generate the thumbprint of the local Business Process Engine client certificate using `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
+
+   `WATCH OUT: thumbprint has to be in lowercase!`
+
 * Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
 * Adapt the initial resources in ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ bundle.xml`
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
