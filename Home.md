@@ -7,3 +7,4 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 * [Deployment: Business Process Engine](Deployment-of-the-BPE-using-Docker)
 * [Authentication: Client/Server Certificates](Authentication)
 * [Adding a new FHIR Resource](Adding-FHIR-Resources)
+* [Adding a new BPMN Process](Adding-BPMN-Processes)
