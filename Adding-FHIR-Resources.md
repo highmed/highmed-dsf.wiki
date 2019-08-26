@@ -19,7 +19,7 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 
 * `dsf-fhir-server > java > dao` copy/paste dao interface and change content to new resource
 
-* `dsf-fhir-server > java > search > parameters` copy/paste search parameter class based on type of the parameter and change content to new resource
+* `dsf-fhir-server > java > search > parameters` copy/paste a search parameter class based on type of the parameter and change content to new resource (existing search parameters can be found on the resources specification website)
 
 * `dsf-fhir-server > java > dao > jdbc` copy/paste dao jdbc class and adapt content (add search parameter)
 
