@@ -49,7 +49,7 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 
 * `dsf-fhir-server > java > webservice > impl > ConformanceServiceImpl` add new Resource to list and add Search Parameter created above 
 
-* `dsf-fhir-server > java > spring > config > WebserviceConfig.java` register bean by adding a method according to exsiting resource bean methods (are in alphabetic order) and add it in the `daoProvider()´ method
+* `dsf-fhir-server > java > spring > config > WebserviceConfig.java` register bean by adding a method according to exsiting resource bean methods (are in alphabetic order)
 
 ## Test:
 * `dsf-fhir-server > test-java > dao` copy/paste class and change tests to new resource
