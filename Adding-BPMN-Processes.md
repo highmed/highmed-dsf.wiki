@@ -43,7 +43,7 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
   * `VARIABLE_LEADING_TASK`: if the currently running process is a subprocess, this variable holds the task which started the parent process.
   * `VARIABLE_PROCESS_OUTPUTS`: holds the outputs that are written to the output elements of process initiating task (only if the process finishes successfully).
 * The framework takes care of setting the state of the initiating FHIR task resource as `IN_PROGRESS` and `COMPLETED`.
-* An exception thrown in a service task class will be catched by the framework in the AbstractServiceDelegate and an error output containing the exception message will be added for this service task. Additionally, the task state will be set to `FAILED` and the process isntance will be stopped.
+* An exception thrown in a service task class will be catched by the framework in the AbstractServiceDelegate and an error output containing the exception message will be added for this service task. Additionally, the task state will be set to `FAILED` and the process instance will be stopped.
 
 ## Messages
 * Sending messages is again only possible as a FHIR task resource (follow the steps above to create a FHIR profile and and example task resource).
