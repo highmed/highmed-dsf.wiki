@@ -16,21 +16,25 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `SSLCertificateKeyFile`
 
 ## Database
-* Adapt ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `liquibase_user_password` and `server_user_password`
-* Add the `liquibase_user_password` to `bpe_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
+* Adapt ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
+* Add the `org.highmed.dsf.bpe.db.liquibase_user_password` to `bpe_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
 * Create a .p12 keystore containing the local Business Process Engine certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
 * Adapt the following settings in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
-  * `webservice.baseUrl` for the FHIR webservice interface
-  * `websocket.url` for the FHIR websocket interface
-  * `keystore.p12file` and the `keystore.password` for both, the webservice and the websocket interface
-  * `camunda_user_password` with a new password
-  * `organization.identifier` with the MeDIC identifier
+  * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
+  * `org.highmed.dsf.bpe.fhir.local.websocket.url` for the FHIR websocket interface
+  * `keystore.p12file` and the `keystore.password` for both, `org.highmed.dsf.bpe.fhir.local.webservice` and `org.highmed.dsf.bpe.fhir.local.websocket`
+  * `org.highmed.dsf.bpe.db.camunda_user_password` with a new password
+  * `org.highmed.dsf.bpe.fhir.organization.identifier.localValue` with the MeDIC identifier
 * If outgoing connections use a proxy, additionally uncomment and change the settings:
-  * `proxy.schemeHostPort` with the proxy protocol, url and port
-  * `proxy.username`
-  * `proxy.password`
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.username`
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.password`
+* For connection to the openEHR repository, change the following settings:
+  * `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
+  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
+  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
 * Settings of the Jetty application server can be changed in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * If there are additional processes to be deployed, drop them packaged as jar in the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`
 * Adapt the file ⁨`bpe_compose ▸ ⁨docker-compose.yml`:
