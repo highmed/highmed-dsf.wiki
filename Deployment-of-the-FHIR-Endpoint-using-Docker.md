@@ -34,6 +34,7 @@ Create a deployment folder and copy the following dsf-folders into it:
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `keystore.p12file`, `keystore.password` and `thumbprints`
   * `serverBase` with the base url of the FHIR endpoint service
+* Settings of the Jetty application server can be set in the file `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Adapt the file ⁨`fhir_compose ▸ ⁨docker-compose.yml`:
   * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
   * If the FHIR Endpoint is located on its own machine without the BPE:
