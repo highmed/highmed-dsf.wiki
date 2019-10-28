@@ -1,6 +1,7 @@
 This wiki entry walks through the steps to add a new BPMN2 process to the server.
 
-## Maven Submodule
+## Implementierung
+### Maven Submodule
 To add a new process you have to add a new maven submodule to the folder `dsf-bpe` following the naming schema `dsf-bpe-process-<name>`. You can use the existing module `dsf-bpe-process-ping` as an example.
 
 The only dependency needed is:
@@ -17,10 +18,10 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
 * `service`
 * `message` (only needed if your processes send messages)
 
-## Spring Configuration
+### Spring Configuration
 * Create a spring configuration class according to `PingConfig` in the package `spring.config`.
 
-## BPMN2 Processes & FHIR Task Resources
+### BPMN2 Processes & FHIR Task Resources
 * Create your BPMN2 process. An example can be found in `resources > ping.bpmn`.
 * Processes can only be initiated by using a message start event.
 * The message has to be a FHIR task resource and is pushed from the FHIR endpoint to the BPE using a websocket connection.
@@ -29,12 +30,12 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
   * The element `task.instantiatesUri` should follow the naming schema `http://highmed.org/bpe/Process/<process-id>/<process-version>`.
   * The element `task.input.valueString` of the input with code `message-name` should match the message name of the BPMN2 start event.
 
-## Plugin
+### Plugin
 * Add the BPMN2 processes you want to execute to the main resources folder of your maven submodule.
 * Copy/paste the `PingPlugin` to the `plugin` package and adapt it according to the new BPMN2 files in the resources folder.
 * Add the plugin as bean to the spring configuration class created before.
 
-## Services
+### Services
 * To execute a service task, copy/paste the class `LogPing` to the package `service` and adapt accordingly.
 * Each service task class has to inherit from `AbstractServiceDelegate`.
 * Add the service class as bean to the spring configuration class created before.
@@ -45,10 +46,15 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
 * The framework takes care of setting the state of the initiating FHIR task resource as `IN_PROGRESS` and `COMPLETED`.
 * An exception thrown in a service task class will be catched by the framework in the AbstractServiceDelegate and an error output containing the exception message will be added for this service task. Additionally, the task state will be set to `FAILED` and the process instance will be stopped.
 
-## Messages
+### Messages
 * Sending messages is again only possible as a FHIR task resource (follow the steps above to create a FHIR profile and and example task resource).
 * To execute a message send event, copy/paste the class `SendPing` from the package `message` and adapt accordingly.
 * Each message send class has to inherit from `AbstractTaskMessageSend`.
 * Sending messages expects a process variable holding all the recipients of the message --> the variable has to be stored with the name `VARIABLE_MULTI_INSTANCE_TARGET` and to be of type `MultiInstanceTarget`. An example can be found in `SelectPingTargets`.
 * Additional input parameters can be added by overriding the method `getAdditionalInputParameters`. An example can be found in the `dsf-bpe-process-update-resources` submodule in the class `SendRequest`.
 * Add the message send class as bean to the spring configuration class created before.
+
+## Deployment
+New process plugins can be deployed in two different ways:
+* A process can be added directly to the framework as maven dependency in `dsf-bpe > pom.xml` and `dsf-bpe > dsf-bpe-server > pom.xml` and will be packaged as part of the framework in every build. This type of deployment is intended for processes that are important for all sites. 
+* The other possibility is through the plugin interface, by dropping the build jar of the process into the folder `dsf-bpe > dsf-bpe-server-jetty > plugin` or the designated docker plugin folders. The plugin jars will be added to the classpath and loaded on startup of the BPE server. This type of deployment is intended for processes that are only used locally at one location.
