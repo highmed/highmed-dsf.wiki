@@ -17,7 +17,7 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `SSLCertificateKeyFile`
 
 ## Database
-* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `liquibase_user_password` and `server_user_password`
+* Adapt ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.fhir.db.liquibase_user_password` and `org.highmed.dsf.fhir.db.server_user_password`
 * Add the _liquibase_user_password_ to `fhir_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
@@ -32,8 +32,8 @@ Create a deployment folder and copy the following dsf-folders into it:
   * \<set-your-identifier-here\> (2x)
   * \<set-your-name-here\>
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
-  * `keystore.p12file`, `keystore.password` and `thumbprints`
-  * `serverBase` with the base url of the FHIR endpoint service
+  * `org.highmed.dsf.fhir.webservice.keystore.p12file`, `org.highmed.dsf.fhir.webservice.keystore.password` and `org.highmed.dsf.fhir.local-user.thumbprints`
+  * `org.highmed.dsf.fhir.serverBase` with the base url of the FHIR endpoint service
 * Settings of the Jetty application server can be changed in the file `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Adapt the file ⁨`fhir_compose ▸ ⁨docker-compose.yml`:
   * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
