@@ -72,5 +72,5 @@ Prerequisite: Java 11, Maven 3.6, Docker 18
   
   
 ## Manual Integration Testing (VMs for Docker-Registry, 3 MeDICs, TTP)
-* For hints on setting up 5 Ubuntu VMs with Docker running on a Windows 10 host with Hyper-V and Ansible see [test_setup.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_windows.txt)
-* For hints on setting up 5 Ubuntu VMs with Docker running on a MacOS Catalina host with VirtualBox and Ansible see [test_setup.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_macos.txt)
+* For hints on setting up 5 Ubuntu VMs with Docker running on a Windows 10 host with Hyper-V and Ansible see [test_setup_windows.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_windows.txt)
+* For hints on setting up 5 Ubuntu VMs with Docker running on a MacOS Catalina host with VirtualBox and Ansible see [test_setup_macos.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_macos.txt)
