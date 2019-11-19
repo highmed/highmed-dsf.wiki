@@ -12,6 +12,6 @@ A webserver certificate is needed to run the FHIR endpoint and a 802.1X client c
 * Subject alternative DNS entries: Use additional alternative FQDNs if a different name is used while accessing the Server from the local Network (local FQDN)
 
 ### Business Process Engine Server
-* Purpose: Client certificate to authenticate against remote FHIR endpoints, server certificate to authenticate the business process engine server on the local network
+* Purpose: Client certificate to authenticate against remote FHIR endpoints (when either the BPE Server or the FHIR Endpoint Server is acting as a client), server certificate to authenticate the business process engine server on the local network
 * DFN certificate profile: 802.1X Client
 * Common name: FQDN of the server used while accessing from the local network (local FQDN)
