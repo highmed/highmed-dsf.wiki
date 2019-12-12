@@ -10,8 +10,12 @@ Create a deployment folder and copy the following dsf-folders into it:
 * `dsf-fhir ▸ dsf-fhir-server-jetty ▸ docker` --> `fhir_app`
 
 ## Proxy
-* Add the _DFN CA Certificate_ (full chain needed), the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`
-* Adapt the names of the certificates in `bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
+* Add the _DFN CA Certificate_ (full chain needed), the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`:
+* Default filenames are:
+  * `ca_certificate.pem` for the ca chain
+  * `certificate.pem` for the server certificate
+  * `private-key.pem` for the server certificate private key
+* Adapt the filenames if needed in `dsf-docker ▸ fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
   * `SSLCertificateKeyFile`
