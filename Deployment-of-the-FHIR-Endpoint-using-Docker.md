@@ -41,6 +41,10 @@ Create a deployment folder and copy the following dsf-folders into it:
     * Remove the network entries with the name `bpe`
     * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
 
+## Admission to the HiGHmed WhiteList:
+Please contact one of the main developers of the framework to be whitelisted.
+
+
 ## Build and Running
 * Build the proxy using `docker build -t highmed/fhir_proxy ./fhir_proxy`
 * Build the app using `docker build -t highmed/fhir ./fhir_app`
