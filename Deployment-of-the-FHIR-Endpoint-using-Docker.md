@@ -15,7 +15,7 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `ca_certificate.pem` for the ca chain
   * `certificate.pem` for the server certificate
   * `private-key.pem` for the server certificate private key
-* Adapt the filenames if needed in `dsf-docker ▸ fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
+* Adapt the filenames if needed in `fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
   * `SSLCertificateKeyFile`
