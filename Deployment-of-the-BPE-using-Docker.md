@@ -10,7 +10,11 @@ Create a deployment folder and copy the following dsf-folders into it:
 
 ## Proxy
 * Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
-* Adapt the names of the certificates in `bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
+* Default filenames are:
+  * `ca_certificate.pem` for the ca chain
+  * `certificate.pem` for the server certificate
+  * `private-key.pem` for the server certificate private key
+* Adapt the filenames if needed in `dsf-docker ▸ bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
   * `SSLCertificateKeyFile`
