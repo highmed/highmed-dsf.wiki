@@ -19,11 +19,49 @@
                </coding>
             </type>
             <name value="Hochschule Heilbronn"></name>
+            <endpoint>
+               <reference value="urn:uuid:9d224a30-578a-43e3-be23-9d9921c74b8f"></reference>
+               <type value="Endpoint"></type>
+            </endpoint>
          </Organization>
       </resource>
       <request>
          <method value="PUT"></method>
          <url value="Organization?identifier=http://highmed.org/fhir/CodeSystem/organization|hs-heilbronn.de"></url>
+      </request>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:9d224a30-578a-43e3-be23-9d9921c74b8f"></fullUrl>
+      <resource>
+         <Endpoint xmlns="http://hl7.org/fhir">
+            <identifier>
+               <system value="http://highmed.org/fhir/CodeSystem/endpoint"></system>
+               <value value="ttp-fhir-test.gecko.hs-heilbronn.de"></value>
+            </identifier>
+            <status value="active"></status>
+            <connectionType>
+               <system value="http://terminology.hl7.org/CodeSystem/endpoint-connection-type"></system>
+               <code value="hl7-fhir-rest"></code>
+            </connectionType>
+            <name value="Test FHIR Endpoint Hochschule Heilbronn"></name>
+            <managingOrganization>
+               <reference value="urn:uuid:832a2fd5-d55c-434f-bf8b-4356b7bf6548"></reference>
+               <type value="Organization"></type>
+            </managingOrganization>
+            <payloadType>
+               <coding>
+                  <system value="http://hl7.org/fhir/resource-types"></system>
+                  <code value="Task"></code>
+               </coding>
+            </payloadType>
+            <payloadMimeType value="application/fhir+json"></payloadMimeType>
+            <payloadMimeType value="application/fhir+xml"></payloadMimeType>
+            <address value="https://ttp-fhir-test.gecko.hs-heilbronn.de/fhir"></address>
+         </Endpoint>
+      </resource>
+      <request>
+         <method value="PUT"></method>
+         <url value="Endpoint?identifier=http://highmed.org/fhir/CodeSystem/endpoint|ttp-fhir-test.gecko.hs-heilbronn.de"></url>
       </request>
    </entry>
    <entry>
