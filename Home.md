@@ -14,5 +14,6 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 * [Proxy Test Tool](Proxy-Test-Tool)
 
 ## Deployment
-* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Docker)
-* [Business Process Engine](Deployment-of-the-BPE-using-Docker)
+### Using Local Docker Images
+* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Docker-Images)
+* [Business Process Engine](Deployment-of-the-BPE-using-Local-Docker-Images)
