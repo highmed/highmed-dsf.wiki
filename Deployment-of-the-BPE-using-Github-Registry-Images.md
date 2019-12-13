@@ -46,4 +46,4 @@ Adapt the file ⁨`docker-compose.prod.yml`:
 * If you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping) add them to the field `extra_hosts` 
 
 ## Running
-* Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
+Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
