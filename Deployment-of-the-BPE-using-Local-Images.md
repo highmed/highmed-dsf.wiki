@@ -46,7 +46,7 @@ Create a deployment folder and copy the following dsf-folders into it:
   * If the BPE is located on its own machine without the BPE:
     * Remove the network entries with the name `fhir_bpe`
     * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
-* Adapt the file ⁨`bpe_compose ▸ ⁨docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
+* Adapt in the file ⁨`bpe_compose ▸ ⁨docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/bpe_proxy ./bpe_proxy`
