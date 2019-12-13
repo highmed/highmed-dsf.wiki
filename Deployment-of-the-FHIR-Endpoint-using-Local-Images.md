@@ -36,7 +36,9 @@ Create a deployment folder and copy the following dsf-folders into it:
   * \<set-your-identifier-here\> (2x)
   * \<set-your-name-here\>
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
-  * `org.highmed.dsf.fhir.webservice.keystore.p12file`, `org.highmed.dsf.fhir.webservice.keystore.password` and `org.highmed.dsf.fhir.local-user.thumbprints`
+  * `org.highmed.dsf.fhir.webservice.keystore.p12file`
+  * `org.highmed.dsf.fhir.webservice.keystore.password`
+  * `org.highmed.dsf.fhir.local-user.thumbprints`
   * `org.highmed.dsf.fhir.serverBase` with the base url of the FHIR endpoint service
 * If outgoing connections use a proxy, additionally add the following settings to `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
