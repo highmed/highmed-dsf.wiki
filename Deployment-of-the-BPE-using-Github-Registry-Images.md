@@ -42,7 +42,8 @@ Adapt the file ⁨`⁨docker-compose.yml`:
 * Replace the entry of `services ▸ proxy ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe_proxy:latest`
 * Replace the entry of `services ▸ app ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe:latest`
 
-Adapt the file ⁨`docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
+Adapt the file ⁨`docker-compose.prod.yml`:
+* If you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping) add them to the field `extra_hosts` 
 
 ## Running
 * Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
