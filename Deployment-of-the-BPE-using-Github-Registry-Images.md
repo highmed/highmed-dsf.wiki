@@ -1,0 +1,48 @@
+Before deployment you have to get two certificates from the DFN:
+* Server-client certificate type X.509 (DFN profile _802.1X User_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
+
+Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-test-setup ▸ ⁨bpe` into it.
+
+## Proxy Configuration
+* Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
+* Filenames have to be:
+  * `ca_certificate.pem` for the ca chain
+  * `certificate.pem` for the server certificate
+  * `private-key.pem` for the server certificate private key
+
+## Database
+* Adapt ⁨`⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
+* Add the `org.highmed.dsf.bpe.db.liquibase_user_password` to `db ▸ conf ▸ ⁨postgress_password⁨`
+
+## App
+* Create a .p12 keystore containing the local Business Process Engine certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
+* Adapt the following settings in the file `app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+  * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
+  * `org.highmed.dsf.bpe.fhir.local.websocket.url` for the FHIR websocket interface
+  * `keystore.p12file` and the `keystore.password` for both, `org.highmed.dsf.bpe.fhir.local.webservice` and `org.highmed.dsf.bpe.fhir.local.websocket`
+  * `org.highmed.dsf.bpe.db.camunda_user_password` with a new password
+  * `org.highmed.dsf.bpe.fhir.organization.identifier.localValue` with the MeDIC identifier
+* If outgoing connections use a proxy, additionally uncomment and change the settings:
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.username`
+  * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.password`
+* For connection to the openEHR repository, change the following settings:
+  * `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
+  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
+  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
+* Settings of the Jetty application server can be changed in the file `⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
+* If there are additional processes to be deployed, drop them packaged as jar in the folder `⁨app⁩ ▸ plugin`
+
+## Docker-Compose Configuration
+Adapt the file ⁨`⁨docker-compose.yml`:
+* Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
+* If the BPE is located on its own machine without the BPE:
+  * Remove the network entries with the name `fhir_bpe`
+  * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
+* Replace the entry of `services ▸ proxy ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe_proxy:latest`
+* Replace the entry of `services ▸ app ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe:latest`
+
+Adapt the file ⁨`docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
+
+## Running
+* Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
