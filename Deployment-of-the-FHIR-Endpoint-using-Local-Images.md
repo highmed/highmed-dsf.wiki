@@ -38,6 +38,10 @@ Create a deployment folder and copy the following dsf-folders into it:
 * Adapt the following settings in the file ⁨`fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.fhir.webservice.keystore.p12file`, `org.highmed.dsf.fhir.webservice.keystore.password` and `org.highmed.dsf.fhir.local-user.thumbprints`
   * `org.highmed.dsf.fhir.serverBase` with the base url of the FHIR endpoint service
+* If outgoing connections use a proxy, additionally add the following settings to `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+  * `org.highmed.dsf.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
+  * `org.highmed.dsf.fhir.remote.webservice.proxy.username`
+  * `org.highmed.dsf.fhir.remote.webservice.proxy.password`
 * Settings of the Jetty application server can be changed in the file `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Adapt the file ⁨`fhir_compose ▸ ⁨docker-compose.yml`:
   * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
