@@ -15,5 +15,9 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 
 ## Deployment
 ### Using Local Docker Images
-* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Docker-Images)
-* [Business Process Engine](Deployment-of-the-BPE-using-Local-Docker-Images)
+* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Images)
+* [Business Process Engine](Deployment-of-the-BPE-using-Local-Images)
+
+### Using Released Docker Images from the Github Registry
+* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Github-Registry-Images)
+* [Business Process Engine](Deployment-of-the-BPE-using-Github-Registry-Images)
