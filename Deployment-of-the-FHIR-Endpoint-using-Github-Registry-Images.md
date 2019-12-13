@@ -50,4 +50,4 @@ Adapt the file ⁨`⁨docker-compose.yml`:
 Please contact one of the main developers of the framework to be whitelisted.
 
 ## Running
-* Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
+Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
