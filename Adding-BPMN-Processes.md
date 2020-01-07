@@ -47,11 +47,11 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
 * An exception thrown in a service task class will be catched by the framework in the AbstractServiceDelegate and an error output containing the exception message will be added for this service task. Additionally, the task state will be set to `FAILED` and the process instance will be stopped.
 
 #### Variables
-If there are objects that need to be passed from one service to another, they need to be serializable for storage as execution variable. One way to realize this is using the _Serializable_ interface provided by java. But we prefer to use JSON serialization:
+If there are objects that need to be passed from one service to another using execution variables, they need to be serializable. One way to realize this is using the _Serializable_ interface provided by java. But we prefer to use JSON serialization:
 * Create another subpackage called `variables`.
 * Follow the example of the classes `Output/Outputs`, `OutputValues/OutputsValues`, `OutputSerializer/OutputsSerializer`.
 * Add the new serializers as bean to the spring configuration class created before.
-* Add the new serializers as constructor parameters to the above create plugin class and override the method `preInit(ProcessEngineConfigurationImpl processEngineConfiguration)` and add all new serializers to the engine by calling `rocessEngineConfiguration.setCustomPreVariableSerializers(<list-of-serializers>)`.
+* Add the new serializers as constructor parameters to the above create plugin class and override the method `preInit(ProcessEngineConfigurationImpl processEngineConfiguration)` and add all new serializers to the engine by calling `processEngineConfiguration.setCustomPreVariableSerializers(<list-of-serializers>)`.
 * Creating an instance of the variable class for storage as execution variable is then done using the values classes, e.g. `OutputsValues.create(new Outputs(<list-of-outputs>)))`.
 
 ### Messages
