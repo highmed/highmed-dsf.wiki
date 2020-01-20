@@ -1,5 +1,5 @@
 Before deployment you have to get two certificates from the DFN:
-* Server-client certificate type X.509 (DFN profile _802.1X User_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
+* Server-client certificate type X.509 (DFN profile _802.1X Client_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
 
 Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-test-setup ▸ ⁨bpe` into it.
 
