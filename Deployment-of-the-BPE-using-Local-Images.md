@@ -1,7 +1,7 @@
 Before deploying you have to build the project using `mvn clean install` in the root directory.
 
 Additionally, a certificate from the DFN is necessary:
-* Server-client certificate type X.509 (DFN profile _802.1X User_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
+* Server-client certificate type X.509 (DFN profile _802.1X Client_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
 
 Create a deployment folder and copy the following dsf-folders into it:
 * `dsf-docker-test-setup ▸ ⁨bpe`⁩ --> `bpe_compose`
