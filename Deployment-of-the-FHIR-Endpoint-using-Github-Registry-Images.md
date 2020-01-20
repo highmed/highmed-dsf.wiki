@@ -1,6 +1,6 @@
 Before deployment you have to get two certificates from the DFN:
 * Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
-* Server-client certificate type X.509 (DFN profile _802.1X User_) for the local Business Process Engine to access the FHIR server
+* Server-client certificate type X.509 (DFN profile _802.1X Client_) for the local Business Process Engine to access the FHIR server
 
 Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-test-setup ▸ ⁨fhir` into it.
 
