@@ -35,7 +35,7 @@ Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-t
 
 ## Docker-Compose Configuration
 Adapt the file ⁨`⁨docker-compose.yml`:
-* Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
+* Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https (<dns-of-endpoint>:<https-port>)
 * If the BPE is located on its own machine without the FHIR Endpoint:
   * Remove the network entries with the name `fhir_bpe`
   * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
