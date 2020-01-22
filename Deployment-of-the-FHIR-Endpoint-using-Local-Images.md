@@ -46,7 +46,7 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `org.highmed.dsf.fhir.remote.webservice.proxy.password`
 * Settings of the Jetty application server can be changed in the file `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Adapt the file ⁨`fhir_compose ▸ ⁨docker-compose.yml`:
-  * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https
+  * Adapt the entry `HTTPS_SERVER_NAME_PORT` with the permanent redirect url for https (<dns-of-endpoint>:<https-port>)
   * If the FHIR Endpoint is located on its own machine without the BPE:
     * Remove the network entries with the name `bpe`
     * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
