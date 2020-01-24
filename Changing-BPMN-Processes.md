@@ -4,5 +4,4 @@ A plugin has as its only dependency the process module which contains the servic
 
 For a plugin replacing one service task, two new files must be generated:
 - A new service task extending the task it overwrites. The method to be overwritten is `doExecute(DelegateExecution execution)`.
-- A new configuration file containing a method with return type of the service task to be overwritten and returning a bean of the new service task. This method has the be annotated with `@Primary`.
-
+- A new configuration file containing a method that has as return type the service task you want to overwrite. This method then returns a Bean of your own implementation of this specific service task. The method has to be annotated with `@Primary`.
