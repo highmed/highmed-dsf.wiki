@@ -32,6 +32,7 @@ Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-t
   * `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
 * Settings of the Jetty application server can be changed in the file `⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * If there are additional processes to be deployed, drop them packaged as jar in the folder `⁨app⁩ ▸ plugin`
+* Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ## Docker-Compose Configuration
 Adapt the file ⁨`⁨docker-compose.yml`:
