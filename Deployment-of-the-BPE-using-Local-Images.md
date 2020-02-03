@@ -47,6 +47,7 @@ Create a deployment folder and copy the following dsf-folders into it:
     * Remove the network entries with the name `fhir_bpe`
     * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
 * Adapt in the file ⁨`bpe_compose ▸ ⁨docker-compose.prod.yml` the entry `extra_hosts` if you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping)
+* Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ## Build and Running
 * Build the proxy using `docker build -t highmed/bpe_proxy ./bpe_proxy`
