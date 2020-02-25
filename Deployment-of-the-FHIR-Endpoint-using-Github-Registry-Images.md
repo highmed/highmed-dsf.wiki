@@ -38,14 +38,8 @@ Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-
   * `org.highmed.dsf.fhir.remote.webservice.proxy.password`
 * Settings of the Jetty application server can be changed in the file `app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2101. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
-* If there is no DNS available on the machine running the application and a proxy is used to communicate to the internet, add the following to the file `docker-compose.prod.yml`:
-
-```
-services:
-  app:
-    extra_hosts:
-      - "<proxy-address>:<proxy-ip>"
-```
+* Adapt the file ⁨`docker-compose.prod.yml`:
+  * If you need additional entries in the file `/etc/hosts` (e.g. if there is no DNS resolving possible) add them to the field `extra_hosts`
 
 ## Docker-Compose Configuration
 Adapt the file ⁨`⁨docker-compose.yml`:
