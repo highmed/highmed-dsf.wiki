@@ -25,6 +25,7 @@ Create a deployment folder and copy the following dsf-folders into it:
 
 ## App
 * Create a .p12 keystore containing the local Business Process Engine certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
+  * If the application is run on a machine behind a proxy using TLS Inspection, the .p12 of the client certificate needs to include the certificates used by the TLS Inspection
 * Adapt the following settings in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
   * `org.highmed.dsf.bpe.fhir.local.websocket.url` for the FHIR websocket interface
