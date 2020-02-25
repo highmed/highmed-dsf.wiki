@@ -21,6 +21,7 @@ Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-
    `WATCH OUT: thumbprint has to be in lowercase!`
 
 * Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`⁨app⁩ ▸ ⁨conf⁩`
+  * If the application is run on a machine behind a proxy using TLS Inspection, the .p12 of the client certificate needs to include the certificates used by the TLS Inspection
 * Replace the file ⁨`app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with [this file](resources/bundle.xml) and fill the following placeholders with your entries: (This file is only for the test network, the one for production is in development)
   * \<set-your-uuid-here\>
   * \<set-your-thumbprint-here\>
@@ -37,6 +38,14 @@ Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-
   * `org.highmed.dsf.fhir.remote.webservice.proxy.password`
 * Settings of the Jetty application server can be changed in the file `app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2101. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
+* If there is no DNS available on the machine running the application and a proxy is used to communicate to the internet, add the following to the file `docker-compose.prod.yml`:
+
+```
+services:
+  app:
+    extra_hosts:
+      - "<proxy-address>:<proxy-ip>"
+```
 
 ## Docker-Compose Configuration
 Adapt the file ⁨`⁨docker-compose.yml`:
