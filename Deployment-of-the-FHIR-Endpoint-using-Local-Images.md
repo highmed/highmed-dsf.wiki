@@ -51,9 +51,9 @@ Create a deployment folder and copy the following dsf-folders into it:
   * If the FHIR Endpoint is located on its own machine without the BPE:
     * Remove the network entries with the name `bpe`
     * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
-* Make sure volumes can be accessed. The Application is run by a user with uid==gid==2101. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 * Adapt the file ⁨`fhir_compose ▸ docker-compose.prod.yml`:
   * If you need additional entries in the file `/etc/hosts` (e.g. if there is no DNS resolving possible) add them to the field `extra_hosts`
+* Make sure volumes can be accessed. The Application is run by a user with uid==gid==2101. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ## Admission to the HiGHmed WhiteList:
 Please contact one of the main developers of the framework to be whitelisted.
