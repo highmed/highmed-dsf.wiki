@@ -21,7 +21,9 @@ Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-
    `WATCH OUT: thumbprint has to be in lowercase!`
 
 * Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`⁨app⁩ ▸ ⁨conf⁩`
-  * If the application runs on a machine behind a proxy using TLS Inspection, the .p12 of the client certificate needs to include the certificates used by the TLS Inspection
+  
+   `WATCH OUT: If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.`
+
 * Replace the file ⁨`app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with [this file](resources/bundle.xml) and fill the following placeholders with your entries: (This file is only for the test network, the one for production is in development)
   * \<set-your-uuid-here\>
   * \<set-your-thumbprint-here\>
