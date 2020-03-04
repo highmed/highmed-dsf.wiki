@@ -16,7 +16,9 @@ Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-t
 
 ## App
 * Create a .p12 keystore containing the local Business Process Engine certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
-  * If the application runs on a machine behind a proxy using TLS Inspection, the .p12 of the client certificate needs to include the certificates used by the TLS Inspection
+ 
+   `WATCH OUT: If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.`
+
 * Adapt the following settings in the file `app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
   * `org.highmed.dsf.bpe.fhir.local.websocket.url` for the FHIR websocket interface
