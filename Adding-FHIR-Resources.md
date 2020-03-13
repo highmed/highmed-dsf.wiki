@@ -1,5 +1,8 @@
+> TODO: Add documentation of access control implementations
 
-This wiki entry walks through the steps to add a new FHIR resource to the server. 
+***
+
+This wiki entry walks through the steps to add a new FHIR resource to the server
 
 ## Database:
 
@@ -57,9 +60,3 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 * `dsf-fhir-server > test-java > dao` copy/paste class and change tests to new resource
 * Add your new test class to the list of test classes (@SuiteClasses) in `dsf-fhir-server > test-java > test > TestSuiteDbTests.java`
 
-
-
-
-
-
- 
