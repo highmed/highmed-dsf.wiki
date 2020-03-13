@@ -34,6 +34,8 @@ Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-
   * `org.highmed.dsf.fhir.webservice.keystore.password`
   * `org.highmed.dsf.fhir.local-user.thumbprints`
   * `org.highmed.dsf.fhir.serverBase` with the base url of the FHIR endpoint service
+  * `org.highmed.dsf.fhir.organizationType` with either `MeDIC` or `TTP`
+  * `org.highmed.dsf.fhir.local-organization.identifier` with the MeDIC identifier 
 * If outgoing connections use a proxy, additionally add the following settings to `⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
   * `org.highmed.dsf.fhir.remote.webservice.proxy.username`
