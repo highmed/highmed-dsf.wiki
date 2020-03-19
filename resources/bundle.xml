@@ -1,14 +1,20 @@
 <Bundle xmlns="http://hl7.org/fhir">
    <type value="transaction"></type>
    <entry>
-      <fullUrl value="urn:uuid:832a2fd5-d55c-434f-bf8b-4356b7bf6548"></fullUrl>
+      <fullUrl value="urn:uuid:bb73165c-c7b9-4342-8e28-531f07fa7735"></fullUrl>
       <resource>
          <Organization xmlns="http://hl7.org/fhir">
+            <meta>
+               <tag>
+                  <system value="http://highmed.org/fhir/CodeSystem/authorization-role"></system>
+                  <code value="REMOTE"></code>
+               </tag>
+            </meta>
             <extension url="http://highmed.org/fhir/StructureDefinition/certificate-thumbprint">
                <valueString value="6d40e7c82ead96a9c5851976002d3732631d6e0e82e10e98c5ba568b2980b45a4436577d329ee47a8bc50fd35e39aa3c54faa23249d7b7a82a117824a4c430eb"></valueString>
             </extension>
             <identifier>
-               <system value="http://highmed.org/fhir/CodeSystem/organization"></system>
+               <system value="http://highmed.org/fhir/NamingSystem/organization-identifier"></system>
                <value value="hs-heilbronn.de"></value>
             </identifier>
             <active value="true"></active>
@@ -20,59 +26,31 @@
             </type>
             <name value="Hochschule Heilbronn"></name>
             <endpoint>
-               <reference value="urn:uuid:9d224a30-578a-43e3-be23-9d9921c74b8f"></reference>
+               <reference value="urn:uuid:169e782c-2673-40e9-8b30-f1dc46dba984"></reference>
                <type value="Endpoint"></type>
             </endpoint>
          </Organization>
       </resource>
       <request>
          <method value="PUT"></method>
-         <url value="Organization?identifier=http://highmed.org/fhir/CodeSystem/organization|hs-heilbronn.de"></url>
-      </request>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:9d224a30-578a-43e3-be23-9d9921c74b8f"></fullUrl>
-      <resource>
-         <Endpoint xmlns="http://hl7.org/fhir">
-            <identifier>
-               <system value="http://highmed.org/fhir/CodeSystem/endpoint"></system>
-               <value value="ttp-fhir-test.gecko.hs-heilbronn.de"></value>
-            </identifier>
-            <status value="active"></status>
-            <connectionType>
-               <system value="http://terminology.hl7.org/CodeSystem/endpoint-connection-type"></system>
-               <code value="hl7-fhir-rest"></code>
-            </connectionType>
-            <name value="Test FHIR Endpoint Hochschule Heilbronn"></name>
-            <managingOrganization>
-               <reference value="urn:uuid:832a2fd5-d55c-434f-bf8b-4356b7bf6548"></reference>
-               <type value="Organization"></type>
-            </managingOrganization>
-            <payloadType>
-               <coding>
-                  <system value="http://hl7.org/fhir/resource-types"></system>
-                  <code value="Task"></code>
-               </coding>
-            </payloadType>
-            <payloadMimeType value="application/fhir+json"></payloadMimeType>
-            <payloadMimeType value="application/fhir+xml"></payloadMimeType>
-            <address value="https://ttp-fhir-test.gecko.hs-heilbronn.de/fhir"></address>
-         </Endpoint>
-      </resource>
-      <request>
-         <method value="PUT"></method>
-         <url value="Endpoint?identifier=http://highmed.org/fhir/CodeSystem/endpoint|ttp-fhir-test.gecko.hs-heilbronn.de"></url>
+         <url value="Organization?identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|hs-heilbronn.de"></url>
       </request>
    </entry>
    <entry>
       <fullUrl value="urn:uuid:<set-your-uuid-here>"></fullUrl>
       <resource>
          <Organization xmlns="http://hl7.org/fhir">
+            <meta>
+               <tag>
+                  <system value="http://highmed.org/fhir/CodeSystem/authorization-role"></system>
+                  <code value="REMOTE"></code>
+               </tag>
+            </meta>
             <extension url="http://highmed.org/fhir/StructureDefinition/certificate-thumbprint">
                <valueString value="<set-your-thumbprint-here>"></valueString>
             </extension>
             <identifier>
-               <system value="http://highmed.org/fhir/CodeSystem/organization"></system>
+               <system value="http://highmed.org/fhir/NamingSystem/organization-identifier"></system>
                <value value="<set-your-identifier-here>"></value>
             </identifier>
             <active value="true"></active>
@@ -87,7 +65,50 @@
       </resource>
       <request>
          <method value="PUT"></method>
-         <url value="Organization?identifier=http://highmed.org/fhir/CodeSystem/organization|<set-your-identifier-here>"></url>
+         <url value="Organization?identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|<set-your-identifier-here>"></url>
+      </request>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:169e782c-2673-40e9-8b30-f1dc46dba984"></fullUrl>
+      <resource>
+         <Endpoint xmlns="http://hl7.org/fhir">
+            <meta>
+               <tag>
+                  <system value="http://highmed.org/fhir/CodeSystem/authorization-role"></system>
+                  <code value="REMOTE"></code>
+               </tag>
+            </meta>
+            <identifier>
+               <system value="http://highmed.org/fhir/NamingSystem/endpoint-identifier"></system>
+               <value value="ttp-fhir-test.gecko.hs-heilbronn.de"></value>
+            </identifier>
+            <status value="active"></status>
+            <connectionType>
+               <system value="http://terminology.hl7.org/CodeSystem/endpoint-connection-type"></system>
+               <code value="hl7-fhir-rest"></code>
+            </connectionType>
+            <name value="Test FHIR Endpoint Hochschule Heilbronn"></name>
+            <managingOrganization>
+               <type value="Organization"></type>
+               <identifier>
+                  <system value="http://highmed.org/fhir/NamingSystem/organization-identifier"></system>
+                  <value value="hs-heilbronn.de"></value>
+               </identifier>
+            </managingOrganization>
+            <payloadType>
+               <coding>
+                  <system value="http://hl7.org/fhir/resource-types"></system>
+                  <code value="Task"></code>
+               </coding>
+            </payloadType>
+            <payloadMimeType value="application/fhir+json"></payloadMimeType>
+            <payloadMimeType value="application/fhir+xml"></payloadMimeType>
+            <address value="https://ttp-fhir-test.gecko.hs-heilbronn.de/fhir"></address>
+         </Endpoint>
+      </resource>
+      <request>
+         <method value="PUT"></method>
+         <url value="Endpoint?identifier=http://highmed.org/fhir/NamingSystem/endpoint-identifier|ttp-fhir-test.gecko.hs-heilbronn.de"></url>
       </request>
    </entry>
 </Bundle>
