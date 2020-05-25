@@ -11,4 +11,4 @@ New features should branch from `develop` and merged back if done. Hot-Fixes for
 **Branch Naming:**
 * Features: `issue/<issue-number>_<issue-name>`
 * Hot-Fix: `hot-fix/<issue-number>_<issue-name>`
-* Release: `release/<version>_<release-name>`
+* Release: `release/<version>`
