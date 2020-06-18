@@ -42,6 +42,8 @@ Create a deployment folder and copy the following dsf-folders into it:
   * `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
   * `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
   * `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
+* The MPI client can be selected by changing the setting `org.highmed.dsf.bpe.mpi.webservice.factory.class`, currently supported clients are:
+  * `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`
 * Settings of the Jetty application server can be changed in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * If there are additional processes to be deployed, drop them packaged as jar in the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`
 * Adapt the file ⁨`bpe_compose ▸ ⁨docker-compose.yml`:
