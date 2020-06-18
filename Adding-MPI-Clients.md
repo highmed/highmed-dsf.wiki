@@ -1,4 +1,4 @@
-The Master Patient Index (MPI) client that will be used is determined by the property `org.highmed.dsf.bpe.mpi.webservice.factory.class` and loaded using a service loader, searching for the supplied class of type `MasterPatientIndexClientFactory` on startup of the BPE.
+The Master Patient Index (MPI) client that will be used is determined by the property `org.highmed.dsf.bpe.mpi.webservice.factory.class` and loaded using a service loader, which searches for a class of type `MasterPatientIndexClientFactory` on startup of the BPE.
 
 The framework currently only supports an MPI client using the IHE PDQ interface (the property is `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`). But it is possible to add new MPI clients (e.g. for IHE PDQv3 or FHIR interfaces) by adding a plugin jar to the `plugin` configuration folder.
 
