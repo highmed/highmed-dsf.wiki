@@ -8,7 +8,7 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 * [Writing Code](Writing-Code)
 * [Adding a new FHIR Resource](Adding-FHIR-Resources)
 * [Adding a new BPMN Process](Adding-BPMN-Processes)
-* [Changing an existing BPMN Process](Changing-BPMN-Processes)
+* [Changing BPMN Processes by Service Task Overwrites](Changing-BPMN-Processes-by-Service-Task-Overwrites)
 
 ## Build & Test 
 * [Build & Test Project](Build-and-Test-Project)
