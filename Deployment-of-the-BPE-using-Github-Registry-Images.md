@@ -29,15 +29,21 @@ Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-t
   * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
   * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.username`
   * `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.password`
-* For connection to the openEHR repository, change the following settings:
-  * `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
-  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
-  * `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
-* The MPI client can be selected by changing the setting `org.highmed.dsf.bpe.mpi.webservice.factory.class`, currently supported clients are:
-  * `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`
 * Settings of the Jetty application server can be changed in the file `⁨app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * If there are additional processes to be deployed, drop them packaged as jar in the folder `⁨app⁩ ▸ plugin`
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
+
+### openEHR Client
+For connection to the openEHR repository, change the following settings in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+* `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
+* `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
+* `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
+
+### Master Patient Index Client
+The Master Patient Index client can be selected by uncommenting the setting `org.highmed.dsf.bpe.mpi.webservice.factory.class` in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` and adding the client jar to the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`. If the setting remains commented, a default client stub implementation will be used.
+
+The codebase contains the following clients:
+  * `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`
 
 ## Docker-Compose Configuration
 Adapt the file ⁨`⁨docker-compose.yml`:
