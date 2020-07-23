@@ -1,7 +1,3 @@
-> TODO: Add documentation of access control implementations -> ActivityDefinition resources
-
-***
-
 This wiki entry walks through the steps to add a new BPMN2 process to the server.
 
 ## Implementierung
@@ -29,8 +25,9 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
 * Create your BPMN2 process. An example can be found in `resources > ping.bpmn`.
 * Processes can only be initiated by using a message start event.
 * The message has to be a FHIR task resource and is pushed from the FHIR endpoint to the BPE using a websocket connection.
-* Create a FHIR profile which is derived from the profile `dsf-fhir > dsf-fhir-server > resources > fhir > StructureDefinition > highmed-task-base-0.1.0.xml` and add it to the `StructureDefinition` folder. An example can be found in `highmed-task-start-process-0.1.0.xml`. Additionally, create _put_ file to add the new profile to the initially loaded bundle of the FHIR endpoint. An example can be found in `highmed-task-start-process-0.1.0.xml.put`.
-* Create in the test resources folder an example FHIR task resource to start the process (following `start-process-task.example.json`):
+* Create a Task FHIR profile which is derived from the profile `dsf-fhir > dsf-fhir-server > resources > fhir > StructureDefinition > highmed-task-base-0.2.0.xml` and add it to the `StructureDefinition` folder. An example can be found in `highmed-task-start-process-0.2.0.xml`. Additionally, create a _post_ file to add the new profile to the initially loaded bundle of the FHIR endpoint. An example can be found in `highmed-task-start-process-0.2.0.xml.post`. This profile defines the message and the input parameters that are required to start the process.
+* Create an ActivityDefinition FHIR profile and add it to the folder `dsf-fhir > dsf-fhir-server > resources > fhir > ActivityDefinition` folder. An example can be found in `ping-0.2.0.xml`. Additionally, create a _post_ file to add the new profile to the initially loaded bundle of the FHIR endpoint. An example can be found in `ping-0.2.0.xml.post`. This profile determines the organizational type that can start the process and whether the process can be started internally and/or externally.
+* Create in the test src folder an example class to start the process (following `Ping3MedicFromTtpExampleStarter.java`):
   * The element `task.instantiatesUri` should follow the naming schema `http://highmed.org/bpe/Process/<process-id>/<process-version>`.
   * The element `task.input.valueString` of the input with code `message-name` should match the message name of the BPMN2 start event.
 
