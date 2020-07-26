@@ -10,6 +10,7 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 * [Adding a new BPMN Process](Adding-BPMN-Processes)
 * [Changing BPMN Processes by Service Task Overwrites](Changing-BPMN-Processes-by-Service-Task-Overwrites)
 * [Adding a new MPI Client](Adding-MPI-Clients)
+* [Adding a new openEHR Client](Adding-openEHR-Clients)
 
 ## Build & Test 
 * [Build & Test Project](Build-and-Test-Project)
