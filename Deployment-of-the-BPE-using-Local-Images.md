@@ -49,15 +49,17 @@ Create a deployment folder and copy the following dsf-folders into it:
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ### openEHR Client
-For connection to the openEHR repository, change the following settings in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
-* `org.highmed.dsf.bpe.openehr.webservice.baseUrl`
-* `org.highmed.dsf.bpe.openehr.webservice.basicAuthUsername`
-* `org.highmed.dsf.bpe.openehr.webservice.basicAuthPassword`
+The openEHR client can be selected by uncommenting the setting `org.highmed.dsf.bpe.openehr.webservice.factory.class` in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` and adding the client jar to the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`. If the setting remains commented, a default client stub implementation will be used.
+
+The codebase contains the following clients:
+
+  * `org.highmed.openehr.client.impl.OpenEhrClientJerseyFactory`
 
 ### Master Patient Index Client
 The Master Patient Index client can be selected by uncommenting the setting `org.highmed.dsf.bpe.mpi.webservice.factory.class` in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` and adding the client jar to the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`. If the setting remains commented, a default client stub implementation will be used.
 
 The codebase contains the following clients:
+
   * `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`
 
 ## Build and Running
