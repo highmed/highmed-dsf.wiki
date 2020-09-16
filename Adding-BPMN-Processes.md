@@ -1,4 +1,4 @@
-This wiki entry walks through the steps to add a new BPMN2 process to the server.
+This wiki entry walks through the steps to add a new BPMN2 process to the BPE server.
 
 ## Implementierung
 ### Maven Submodule
@@ -17,6 +17,7 @@ Create a source code package `org.highmed.dsf.bpe` and the following subpackages
 * `plugin`
 * `service`
 * `message` (only needed if your processes send messages)
+* `variables` (only needed if your processes need additional constants and process variables)
 
 ### Spring Configuration
 * Create a spring configuration class according to `PingConfig` in the package `spring.config`.
@@ -52,10 +53,10 @@ Constants & Variables should be stored in another subpackage called `variables`.
 
 If you have constant values in your new process, create an interface called `Constants<ProcessName>` and add them to this interface.
 
-If there are objects that need to be passed from one service to another using execution variables, they need to be serializable. One way to realize this is using the _Serializable_ interface provided by java. But we prefer to use JSON serialization:
+If there are objects that need to be passed from one service to another using execution variables, they need to be serializable. One way to realize this is using the _Serializable_ interface provided by Java. But we prefer to use JSON serialization:
 * Follow the example of the classes `Output/Outputs`, `OutputValues/OutputsValues`, `OutputSerializer/OutputsSerializer`.
 * Add the new serializers as bean to the spring configuration class created before.
-* Add the new serializers as constructor parameters to the above create plugin class and override the method `preInit(ProcessEngineConfigurationImpl processEngineConfiguration)` and add all new serializers to the engine by calling `processEngineConfiguration.setCustomPreVariableSerializers(<list-of-serializers>)`.
+* All serializers are loaded by to the process engine using bean discovery on startup of the BPE server.
 * Creating an instance of the variable class for storage as execution variable is then done using the values classes, e.g. `OutputsValues.create(new Outputs(<list-of-outputs>)))`.
 
 ### Messages
