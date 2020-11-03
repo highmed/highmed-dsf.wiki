@@ -16,6 +16,9 @@ An introduction to the HiGHmed data sharing architecture can be found on [YouTub
 * [Build & Test Project](Build-and-Test-Project)
 * [Proxy Test Tool](Proxy-Test-Tool)
 
+## Release
+* [Release a new version](Release-a-New-Version)
+
 ## Deployment
 ### Using Local Docker Images
 * [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Images)
