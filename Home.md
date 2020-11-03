@@ -1,7 +1,10 @@
 ## Introduction
 The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed process engine based on the BPMN 2.0 and FHIR R4 standards. Within the HiGHmed medical informatics consortium, the DSF is used to support biomedical research with routine data. Every participating site runs a FHIR endpoint (dsf-fhir) accessible by other sites and a business process engine (dsf-bpe) in the local secured network. Authentication between sites is handled using X.509 client/server certificates. The process engines execute BPMN processes in order to coordinate local and remote steps necessary to enable cross-site data sharing and feasibility analyses. This includes access to local data repositories, use-and-access-committee decision support, consent filtering, and privacy preserving record-linkage and pseudonymization.
-* An introduction about the framework can be found on [YouTube](https://www.youtube.com/watch?v=OzjyqmZZPSA).
-* Another [presentation](https://www.youtube.com/watch?v=6Pom8KqYhTs) gives a short explanation about the incorporated feasibility process.
+
+## Recorded Talks
+* GMDS Conference 2020: [Executing Distributed Healthcare and Research Processes – the HiGHmed Data Sharing Framework](https://youtu.be/OzjyqmZZPSA)
+* GMDS Conference 2020: [Feasibility Queries in Distributed Architectures – Concept and Implementation in HiGHmed](https://youtu.be/6Pom8KqYhTs)
+* GMDS Conference 2020: [A Federated Record Linkage Algorithm for Secure Medical Data Sharing](https://youtu.be/bSEPqzxF8mM)
 
 ## General Information
 * [Authentication: Client/Server Certificates](Authentication)
