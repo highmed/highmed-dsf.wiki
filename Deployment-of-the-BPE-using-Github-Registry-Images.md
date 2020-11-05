@@ -1,9 +1,9 @@
 Before deployment you have to get two certificates from the DFN:
 * Server-client certificate type X.509 (DFN profile _802.1X Client_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
 
-Create a deployment folder named `bpe_compose` and copy the folder `dsf-docker-test-setup ▸ ⁨bpe` into it.
+Create a deployment folder named `bpe_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨bpe](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/bpe) into it to get a head start on configuring your setup.
 
-## Proxy Configuration
+## Reverse-Proxy Configuration
 * Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
   * `ca_certificate.pem` for the ca chain
@@ -58,4 +58,6 @@ Adapt the file ⁨`docker-compose.prod.yml`:
 * If you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping) add them to the field `extra_hosts` 
 
 ## Running
-Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
+Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up` to start the reverse-proxy, database and app servers.
+
+With a single `docker-compose.yml` file you can start the server using `docker-compose up -d && docker-compose logs -f`. This command will start the servers detached and then follows log outputs on screen. Issuing `ctrl-c` will end log output but won't stop the servers.
