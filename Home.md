@@ -25,10 +25,11 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * [Release a new version](Release-a-New-Version)
 
 ## Deployment
+### Using Released Docker Images from the Github Registry
+* More information on the latest release and pre build docker images, can be found on the [release page](https://github.com/highmed/highmed-dsf/releases/latest)
+* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Github-Registry-Images)
+* [Business Process Engine](Deployment-of-the-BPE-using-Github-Registry-Images)
+
 ### Using Local Docker Images
 * [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Images)
 * [Business Process Engine](Deployment-of-the-BPE-using-Local-Images)
-
-### Using Released Docker Images from the Github Registry
-* [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Github-Registry-Images)
-* [Business Process Engine](Deployment-of-the-BPE-using-Github-Registry-Images)
