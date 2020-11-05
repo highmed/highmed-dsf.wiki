@@ -8,6 +8,7 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 
 ## General Information
 * [Authentication: Client/Server Certificates](Authentication)
+* [Network Setup and General Architecture](Network-and-Architecture)
 
 ## Code 
 * [Writing Code](Writing-Code)
