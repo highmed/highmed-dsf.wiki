@@ -2,9 +2,9 @@ Before deployment you have to get two certificates from the DFN:
 * Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
 * Server-client certificate type X.509 (DFN profile _802.1X Client_) for the local Business Process Engine to access the FHIR server
 
-Create a deployment folder named `fhir_compose` and copy the folder `dsf-docker-test-setup ▸ ⁨fhir` into it.
+Create a deployment folder named `fhir_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨fhir](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/fhir) into it to get a head start on configuring your setup.
 
-## Proxy Configuration
+## Reverse-Proxy Configuration
 * Add the _DFN CA Certificate_ (full chain needed), the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Private Key_ to the folder `⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
   * `ca_certificate.pem` for the ca chain
@@ -53,10 +53,12 @@ Adapt the file ⁨`⁨docker-compose.yml`:
 * Replace the entry of `services ▸ app ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/fhir:latest`
 
 Adapt the file ⁨`docker-compose.prod.yml`:
-* If you need additional entries in the file `/etc/hosts` (e.g. if there is no DNS resolving possible) add them to the field `extra_hosts`
+* If you need additional entries in the file `/etc/hosts` (e.g. if there is no DNS resolving possible) add them to the field `extra_hosts`. _If you want to only use a single docker-compose file, make sure to copy the necessary entries from `docker-compose.prod.yml` into your `docker-compose.yml` file._
   
 ## Admission to the HiGHmed WhiteList:
 Please contact one of the main developers of the framework to be whitelisted.
 
 ## Running
-Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
+Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up` to start the reverse-proxy, database and app servers.
+
+With a single `docker-compose.yml` file you can start the server using `docker-compose up -d && docker-compose logs -f`. This command will start the servers detached and then follows log outputs on screen. Issuing `ctrl-c` will end log output but won't stop the servers.
