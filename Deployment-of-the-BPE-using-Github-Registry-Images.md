@@ -51,8 +51,8 @@ Adapt the file ⁨`⁨docker-compose.yml`:
 * If the BPE is located on its own machine without the FHIR Endpoint:
   * Remove the network entries with the name `fhir_bpe`
   * Adapt the ports to of the entry `proxy ▸ ports` to `80:80` and `443:443`
-* Replace the entry of `services ▸ proxy ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe_proxy:latest`
-* Replace the entry of `services ▸ app ▸ image` with `docker.pkg.github.com/highmed/highmed-dsf/bpe:latest`
+* Replace the entry of `services ▸ proxy ▸ image` with `ghcr.io/highmed/bpe_proxy:latest`
+* Replace the entry of `services ▸ app ▸ image` with `ghcr.io/highmed/bpe:latest`
 
 Adapt the file ⁨`docker-compose.prod.yml`:
 * If you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping) add them to the field `extra_hosts` 
