@@ -32,8 +32,9 @@
          </Organization>
       </resource>
       <request>
-         <method value="PUT"></method>
-         <url value="Organization?identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|hs-heilbronn.de"></url>
+         <method value="POST"/>
+         <url value="Organization"/>
+         <ifNoneExist value="identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|hs-heilbronn.de"/>
       </request>
    </entry>
    <entry>
@@ -64,8 +65,9 @@
          </Organization>
       </resource>
       <request>
-         <method value="PUT"></method>
-         <url value="Organization?identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|<set-your-identifier-here>"></url>
+         <method value="POST"/>
+         <url value="Organization"/>
+         <ifNoneExist value="identifier=http://highmed.org/fhir/NamingSystem/organization-identifier|<set-your-identifier-here>"/>
       </request>
    </entry>
    <entry>
@@ -107,8 +109,9 @@
          </Endpoint>
       </resource>
       <request>
-         <method value="PUT"></method>
-         <url value="Endpoint?identifier=http://highmed.org/fhir/NamingSystem/endpoint-identifier|ttp-fhir-test.gecko.hs-heilbronn.de"></url>
+         <method value="POST"/>
+         <url value="Endpoint"/>
+         <ifNoneExist value="identifier=http://highmed.org/fhir/NamingSystem/endpoint-identifier|ttp-fhir-test.gecko.hs-heilbronn.de"/>
       </request>
    </entry>
 </Bundle>
