@@ -3,7 +3,7 @@ For more information take a look at this GitHub documentation about [authenticat
 
 In order to install the HiGHmed DSF packages using Maven in your own projects you need a personal GitHub access token. This [GitHub documentation](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token) shows you how to generate one.
 
-After that, add the following configuration to your local `.m2/settings.xml`. Replace `USERNAME` with your GitHub username and `TOKEN` with the previously generated personal GitHub access token.
+After that, add the following configuration to your local _.m2/settings.xml_. Replace `USERNAME` with your GitHub username and `TOKEN` with the previously generated personal GitHub access token.
 
 ```
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
