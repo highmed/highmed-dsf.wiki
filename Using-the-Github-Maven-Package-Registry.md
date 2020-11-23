@@ -43,7 +43,7 @@ After that, add the following configuration to your local `.m2/settings.xml`. Re
 ## Installing a Package
 For more information take a look at this GitHub documentation about [package installation](https://docs.github.com/en/free-pro-team@latest/packages/using-github-packages-with-your-projects-ecosystem/configuring-apache-maven-for-use-with-github-packages#installing-a-package).
 
-To install an Apache Maven package from GitHub Packages edit the element `dependencies` in the _pom.xml_ file by including the package. For example, to include the `dsf-bpe-process-base` package in your own project, this could look as follows (replace `VERSION` with the package version, e.g. `0.4.0-SNAPSHOT`):
+To install an Apache Maven package from GitHub Packages edit the element `dependencies` in the _pom.xml_ file by including the package. This could look as follows to include the `dsf-bpe-process-base` package (replace `VERSION` with the package version, e.g. `0.4.0-SNAPSHOT`):
 
 ```
 <dependencies>
