@@ -12,6 +12,7 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 
 ## Code 
 * [Writing Code](Writing-Code)
+* [Using the GitHub Maven Package Registry](Using-the-Github-Maven-Package-Registry)
 * [Adding a new FHIR Resource](Adding-FHIR-Resources)
 * [Adding a new BPMN Process](Adding-BPMN-Processes)
 * [Changing BPMN Processes by Service Task Overwrites](Changing-BPMN-Processes-by-Service-Task-Overwrites)
