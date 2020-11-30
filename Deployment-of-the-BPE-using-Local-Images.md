@@ -10,12 +10,12 @@ Create a deployment folder and copy the following dsf-folders into it:
 * `dsf-bpe ▸ dsf-bpe-server-jetty ▸ docker` --> `bpe_app`
 
 ## Reverse-Proxy
-* Add the Root CA chain, the _BPE Server Client Certificate_ and the _BPE Server Client Certificate Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
+* Add the _CA chain_, the _BPE Server Client Certificate_ and the _BPE Server Client Certificate Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Default filenames are:
-  * `ca_certificate.pem` for intermediate CAs
+  * `ca_certificate.pem` for the CA chain
   * `certificate.pem` for the server certificate
   * `private-key.pem` for the server certificate private key
-* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently use to configure the servers intermediate CAs and the CA root for trusting client certificates.
+* You can find the current DFN PKI CA chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently use to configure the servers intermediate CAs and the CA Root for trusting client certificates.
 * Adapt the filenames if needed in `bpe_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
