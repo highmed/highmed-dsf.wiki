@@ -13,8 +13,8 @@ Create a deployment folder named `bpe_compose` (for example) and copy the conten
 * You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). The last entry (T-TeleSec GlobalRoot Class 2) should be omitted from the ca chain used by the reverse proxy server, since it hast to be known to the client anyways.
 
 ## Database
-* Adapt ⁨`⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
-* Add the `org.highmed.dsf.bpe.db.liquibase_user_password` to `db ▸ conf ▸ ⁨postgress_password⁨`
+* Adapt `bpe_compose ▸ ⁨⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
+* Add the `org.highmed.dsf.bpe.db.liquibase_user_password` to `bpe_compose ▸ ⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
 * Create a .p12 keystore of the local Business Process Engine server/client certificate using `openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [root-ca.pem]` and move it into ⁨⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
@@ -22,7 +22,7 @@ Create a deployment folder named `bpe_compose` (for example) and copy the conten
   
 **WATCH OUT:** If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.
 
-* Adapt the following settings in the file `app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+* Adapt the following settings in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
   * `org.highmed.dsf.bpe.fhir.local.websocket.url` for the FHIR websocket interface
   * `keystore.p12file` and the `keystore.password` for both, `org.highmed.dsf.bpe.fhir.local.webservice` and `org.highmed.dsf.bpe.fhir.local.websocket`
