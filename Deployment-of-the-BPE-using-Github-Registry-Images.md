@@ -5,12 +5,12 @@ Before deployment you have to get two certificates from the DFN PKI:
 Create a deployment folder named `bpe_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨bpe](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/bpe) into it to get a head start on configuring your setup.
 
 ## Reverse-Proxy
-* Add the Root CA chain, the _BPE Server/Client Certificate_ and the _BPE Server/Client Certificate Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
+* Add the _CA chain_, the _BPE Server/Client Certificate_ and the _BPE Server/Client Certificate Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
-  * `ca_certificate.pem` for intermediate CAs
+  * `ca_certificate.pem` for the CA chain
   * `certificate.pem` for the server certificate
   * `private-key.pem` for the server certificate private key
-* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently use to configure the servers intermediate CAs and the CA root for trusting client certificates.
+* You can find the current DFN PKI CA chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently use to configure the servers intermediate CAs and the CA Root for trusting client certificates.
 
 ## Database
 * Adapt `bpe_compose ▸ ⁨⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
