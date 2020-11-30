@@ -21,7 +21,7 @@ Create a deployment folder named `fhir_compose` (for example) and copy the conte
 **WATCH OUT:** thumbprint has to be in lowercase without colons!
 
 * Create a .p12 keystore of the local Business Process Engine server/client certificate using `openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [root-ca.pem]` and move it into `fhir_compose ▸ app⁩ ▸ ⁨conf⁩`
-* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). Only the last entry (T-TeleSec GlobalRoot Class 2) is needed for the client, intermediate CAs are transmitted by the server during TLS authentication.
+* You can find the current DFN PKI CA chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). Only the last (root) entry (T-TeleSec GlobalRoot Class 2) is needed in the .p12 keystore to trust the servers certificate, intermediate CAs are transmitted by the server during TLS authentication.
   
 **WATCH OUT:** If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.
 
