@@ -1,28 +1,30 @@
-Before deployment you have to get two certificates from the DFN:
-* Server certificate type X.509 (DFN profile _Web Server_) for the FHIR server
-* Server-client certificate type X.509 (DFN profile _802.1X Client_) for the local Business Process Engine to access the FHIR server
+Before deployment you have to get two certificates from the DFN PKI:
+* Server X.509 certificate (DFN profile _Web Server_) for the FHIR server
+* Server/Client X.509 certificate (DFN profile _802.1X Client_) for the local Business Process Engine to access FHIR servers and for your FHIR server to perform HTTP HEAD calls to remote FHIR servers while validating incoming FHIR resources with references to remote FHIR servers.
 
 Create a deployment folder named `fhir_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨fhir](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/fhir) into it to get a head start on configuring your setup.
 
-## Reverse-Proxy Configuration
-* Add the _DFN CA Certificate_ (full chain needed), the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Private Key_ to the folder `⁨proxy⁩ ▸ ssl`:
+## Reverse-Proxy
+* Add intermediate CAs, the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Certificate Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
-  * `ca_certificate.pem` for the ca chain
-  * `certificate.pem` for the server certificate
-  * `private-key.pem` for the server certificate private key
+  * `ca_certificate.pem` for intermediate CAs
+  * `certificate.pem` for the FHIR server certificate
+  * `private-key.pem` for the FHIR server certificate private key
+* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). The last entry (T-TeleSec GlobalRoot Class 2) should be omitted from the ca chain used by the reverse proxy server, since it hast to be known to the client anyways.
 
-## Database Configuration
+## Database
 * Adapt ⁨`⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.fhir.db.liquibase_user_password` and `org.highmed.dsf.fhir.db.server_user_password`
 * Add the _liquibase_user_password_ to `⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
-## App Configuration
-* Generate the thumbprint of the local Business Process Engine client certificate using `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
+## App
+* Generate the thumbprint of the local Business Process Engine server/client certificate using `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` or `openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
 
-   `WATCH OUT: thumbprint has to be in lowercase!`
+**WATCH OUT:** thumbprint has to be in lowercase without colons!
 
-* Create a .p12 keystore of the local Business Process Engine client certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`⁨app⁩ ▸ ⁨conf⁩`
+* Create a .p12 keystore of the local Business Process Engine server/client certificate using `openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [root-ca.pem]` and move it into `fhir_compose ▸ app⁩ ▸ ⁨conf⁩`
+* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). Only the last entry (T-TeleSec GlobalRoot Class 2) is needed for the client, intermediate CAs are transmitted by the server during TLS authentication.
   
-   `WATCH OUT: If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.`
+**WATCH OUT:** If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.
 
 * Replace the file ⁨`app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with [this file](resources/bundle.xml) and fill the following placeholders with your entries: (This file is only for the test network, the one for production is in development)
   * \<set-your-uuid-here\>
