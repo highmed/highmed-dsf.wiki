@@ -1,23 +1,26 @@
-Before deployment you have to get two certificates from the DFN:
-* Server-client certificate type X.509 (DFN profile _802.1X Client_). This certificate can be used for server authentication against clients but also as client certificate to authenticate against the local/remote FHIR Enpoints.
+Before deployment you have to get two certificates from the DFN PKI:
+* Server X.509 certificate (DFN profile _Web Server_) for the FHIR server
+* Server/Client X.509 certificate (DFN profile _802.1X Client_) for the local Business Process Engine to access FHIR servers and for your FHIR server to perform HTTP HEAD calls to remote FHIR servers while validating incoming FHIR resources with references to remote FHIR servers.
 
 Create a deployment folder named `bpe_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨bpe](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/bpe) into it to get a head start on configuring your setup.
 
-## Reverse-Proxy Configuration
-* Add the _DFN CA Certificate_ (full chain needed), the _BPE Server Client Certificate_ and the _BPE Server Client Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
+## Reverse-Proxy
+* Add intermediate CAs, the _BPE Server/Client Certificate_ and the _BPE Server/Client Certificate Private Key_ to the folder `bpe_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
-  * `ca_certificate.pem` for the ca chain
+  * `ca_certificate.pem` for intermediate CAs
   * `certificate.pem` for the server certificate
   * `private-key.pem` for the server certificate private key
+* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). The last entry (T-TeleSec GlobalRoot Class 2) should be omitted from the ca chain used by the reverse proxy server, since it hast to be known to the client anyways.
 
 ## Database
 * Adapt ⁨`⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.bpe.db.liquibase_user_password` and `org.highmed.dsf.bpe.db.server_user_password`
 * Add the `org.highmed.dsf.bpe.db.liquibase_user_password` to `db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
-* Create a .p12 keystore containing the local Business Process Engine certificate using `openssl pkcs12 -export -out [store.p12] -inkey [private-key.pem] -in [certificate.pem] -certfile [ca-chain.pem]` and move it into ⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
- 
-   `WATCH OUT: If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.`
+* Create a .p12 keystore of the local Business Process Engine server/client certificate using `openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [root-ca.pem]` and move it into ⁨⁨`bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩`
+* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). Only the last entry (T-TeleSec GlobalRoot Class 2) is needed for the client, intermediate CAs are transmitted by the server during TLS authentication.
+  
+**WATCH OUT:** If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.
 
 * Adapt the following settings in the file `app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl` for the FHIR webservice interface
