@@ -10,12 +10,12 @@ Create a deployment folder and copy the following dsf-folders into it:
 * `dsf-fhir ▸ dsf-fhir-server-jetty ▸ docker` --> `fhir_app`
 
 ## Reverse-Proxy
-* Add intermediate CAs, the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Certificate Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`:
+* Add the Root CA chain, the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Certificate Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Default filenames are:
   * `ca_certificate.pem` for intermediate CAs
   * `certificate.pem` for the FHIR server certificate
   * `private-key.pem` for the FHIR server certificate private key
-* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). The last entry (T-TeleSec GlobalRoot Class 2) should be omitted from the ca chain used by the reverse proxy server, since it hast to be known to the client anyways.
+* You can find the current DFN PKI ca chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently use to configure the servers intermediate CAs and the CA root for trusting client certificates.
 * Adapt the filenames if needed in `fhir_proxy ▸ ⁨conf⁩ ▸ ⁨extra⁩ ▸ host-ssl.conf`:
   * `SSLCertificateChainFile` and `SSLCACertificateFile`  
   * `SSLCertificateFile` 
