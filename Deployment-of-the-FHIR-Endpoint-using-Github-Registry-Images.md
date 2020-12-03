@@ -12,7 +12,7 @@ Create a deployment folder named `fhir_compose` (for example) and copy the conte
   * `private-key.pem` for the FHIR server certificate private key
 * You can find the current DFN PKI CA chain [here](https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt). All entries are needed since the ca_certificate.pem file is currently used to configure the servers intermediate CAs and the CA Root for trusting client certificates.
 ## Database
-* Adapt ⁨`⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.fhir.db.liquibase_user_password` and `org.highmed.dsf.fhir.db.server_user_password`
+* Adapt ⁨`⁨fhir_compose ▸ app⁩ ▸ ⁨conf⁩ ▸ config.properties` with a new `org.highmed.dsf.fhir.db.liquibase_user_password` and `org.highmed.dsf.fhir.db.server_user_password`
 * Add the _liquibase_user_password_ to `⁨db ▸ conf ▸ ⁨postgress_password⁨`
 
 ## App
@@ -25,23 +25,23 @@ Create a deployment folder named `fhir_compose` (for example) and copy the conte
   
 **WATCH OUT:** If the application runs on a machine behind a proxy using TLS Inspection, authentication based on client certificates will not work. TLS Inspection has to be turned off.
 
-* Replace the file ⁨`app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with [this file](resources/bundle.xml) and fill the following placeholders with your entries: (This file is only for the test network, the one for production is in development)
+* Replace the file ⁨`fhir_compose ▸ app⁩ ▸ ⁨conf⁩ ▸ bundle.xml` with [this file](resources/bundle.xml) and fill the following placeholders with your entries: (This file is only for the test network, the one for production is in development)
   * \<set-your-uuid-here\>
   * \<set-your-thumbprint-here\>
   * \<set-your-identifier-here\> (2x)
   * \<set-your-name-here\>
-* Adapt the following settings in the file ⁨`app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+* Adapt the following settings in the file ⁨`fhir_compose ▸ app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.fhir.webservice.keystore.p12file`
   * `org.highmed.dsf.fhir.webservice.keystore.password`
   * `org.highmed.dsf.fhir.local-user.thumbprints`
   * `org.highmed.dsf.fhir.serverBase` with the base url of the FHIR endpoint service
   * `org.highmed.dsf.fhir.organizationType` with either `MeDIC` or `TTP`
   * `org.highmed.dsf.fhir.local-organization.identifier` with the MeDIC identifier 
-* If outgoing connections use a proxy, additionally add the following settings to `⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
+* If outgoing connections use a proxy, additionally add the following settings to `fhir_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`:
   * `org.highmed.dsf.fhir.remote.webservice.proxy.schemeHostPort` with the proxy protocol, url and port
   * `org.highmed.dsf.fhir.remote.webservice.proxy.username`
   * `org.highmed.dsf.fhir.remote.webservice.proxy.password`
-* Settings of the Jetty application server can be changed in the file `app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
+* Settings of the Jetty application server can be changed in the file `fhir_compose ▸ app⁩ ▸ ⁨conf⁩ ▸ jetty.properties`
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2101. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ## Docker-Compose Configuration
