@@ -1,3 +1,5 @@
+> `DEPRECATED SINCE VERSION 0.4.0`
+
 A service task of a process integrated in the framework can be overwritten using the plugin interface. This means that entire processes do not have to be replaced when only individual steps need adaption. An example can be found in the module `dsf-bpe > dsf-bpe-process-plugin-example > dsf-bpe-process-service-overwrite`.
 
 A plugin has as its only dependency the process module which contains the service task to be overwritten.
