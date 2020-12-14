@@ -1,6 +1,6 @@
 This wiki entry walks through the steps to add a new BPMN2 process to the BPE server.
 
-## Implementierung
+## Implementation
 ### Maven Module
 To implement a new process, create a maven module following the naming schema `dsf-bpe-process-<name>`. You can use the maven module [dsf-bpe-process-hello-world](https://github.com/highmed/highmed-dsf-processes/tree/main/dsf-bpe-process-hello-world) as a starting point.
 
