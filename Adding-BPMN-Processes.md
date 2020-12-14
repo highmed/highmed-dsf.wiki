@@ -105,7 +105,7 @@ If there are objects that need to be passed from one BPMN task to another using 
 ## Testing
 
 ### Maven Module
-Additional dependancies are required for testing purposes. You can find them in the `pom.xml` of the hello-world process.
+Additional dependencies are required for testing purposes. You can find them in the `pom.xml` of the hello-world process.
 
 Create a test source code package `org.highmed.dsf` in the `test ▸ java` folder and the following subpackages:
 
@@ -115,7 +115,7 @@ Create a test source code package `org.highmed.dsf` in the `test ▸ java` folde
 
 ### Starter Class
 * Create in the package `bpe.start` a class to start the process (following `HelloWorld3MedicTtpExampleStarter`):
-	* Each starter class has to inherit from `AbstractExampleStarter`.
+	* A starter class can be created using the static method `ExampleStarter.forServer(args, baseUrl)`. `args[0]` should be the path to the client-certificate, `args[1]` the password of the client-certificate.
 	* The element `task.instantiatesUri` should follow the naming schema `http://highmed.org/bpe/Process/<process-id>/<process-version>` and match the value defined previously in the FHIR Task profile.
 	* The element `task.input.valueString` of the input with code `message-name` should match the message name of the BPMN start event and the value defined previously in the FHIR Task profile.
 
