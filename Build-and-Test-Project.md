@@ -70,7 +70,13 @@ Prerequisite: Java 11, Maven 3.6, Docker 18
   ```
   before starting the containers.
   
-  
 ## Manual Integration Testing (VMs for Docker-Registry, 3 MeDICs, TTP)
 * For hints on setting up 5 Ubuntu VMs with Docker running on a Windows 10 host with Hyper-V and Ansible see [test_setup_windows.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_windows.txt)
 * For hints on setting up 5 Ubuntu VMs with Docker running on a MacOS Catalina host with VirtualBox and Ansible see [test_setup_macos.txt](../blob/master/dsf-docker-test-setup-3medic-ttp/test_setup_macos.txt)
+
+### Starting the Processes
+Each process contains an *ExampleStarter* which creates FHIR resources and sends them to a designated FHIR-Endpoint in order to start the corresponding process in the Manual Integration Test Setup. The same client certificate can be used as above: *.../highmed-dsf/dsf-tools/dsf-tools-test-data-generator/cert/Webbrowser_Test_User/Webbrowser_Test_User_certificate.p12* (Password: *password*). 
+
+The following configuration is needed:
+* The path to the client certificate: either the environment-variable `DSF_CLIENT_CERTIFICATE_PATH` or `args[0]` has to be set
+* The password of the client certificate: either the environment-variable `DSF_CLIENT_CERTIFICATE_PASSWORD` or `args[1]` has to be set
