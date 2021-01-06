@@ -1,5 +1,5 @@
 ## Build Project
-Prerequisite: Java 11, Maven 3.6
+Prerequisite: Java 11, Maven 3.6, Docker
 
 ```
 mvn install
