@@ -16,4 +16,4 @@
 1. Publish release notes
 
 1. Merge main back to develop
-1. Increase version for next development cycle
+1. Increase version for next development cycle and merge into develop via PR
