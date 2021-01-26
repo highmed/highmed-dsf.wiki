@@ -1,8 +1,7 @@
 ## Release a New Verion
 
 1. Write release notes
-1. Create new release/x.y.z branch
-1. Merge develop into new release/x.y.z branch
+1. Create new release/x.y.z branch from develop
 1. Remove `-SNAPSHOT` from version in pom.xml files
 1. Change status from `draft` to `active` and update dates, verify versions in FHIR resources
 1. Create pull request (release/x.y.z -> master)
