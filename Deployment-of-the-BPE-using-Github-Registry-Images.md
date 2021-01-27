@@ -36,6 +36,22 @@ Create a deployment folder named `bpe_compose` (for example) and copy the conten
 * If there are additional processes to be deployed, drop them packaged as jar in the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
+### Processes
+Processes are developed independently of the data sharing framework and must be included during deployment. This is done by adding the corresponding processes jars to the folder `bpe_compose ▸ ⁨app⁩ ▸ process`. 
+
+The processes for the HiGHmed consortia can be found as part of the release assets in the repository [highmed-processes](https://github.com/highmed/highmed-processes/releases/). The following processes are available:
+* `dsf-bpe-process-feasibility-<version>.jar`
+* `dsf-bpe-process-local-services-<version>.jar`
+* `dsf-bpe-process-ping-<version>.jar`
+* `dsf-bpe-process-update-allow-list-<version>.jar`
+* `dsf-bpe-process-update-resources-<version>.jar`
+
+It is possible to exclude or retire sub-processes from deployment by using the properties `org.highmed.dsf.bpe.process.excluded` and `org.highmed.dsf.bpe.process.retrired` in `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`. If the above processes are deploed, we suggest that a HiGHmed organization of type MeDIC excludes the following sub-processes:
+* `computeFeasibility/<version>`
+* `computeDataSharing/<version>`
+* `requestUpdateResources/<version>`
+* `updateAllowList/<version>`
+
 ### openEHR Client
 The openEHR client can be selected by uncommenting the setting `org.highmed.dsf.bpe.openehr.webservice.factory.class` in the file `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties` and adding the client jar to the folder `bpe_compose ▸ ⁨app⁩ ▸ plugin`. If the setting remains commented, a default client stub implementation will be used.
 
