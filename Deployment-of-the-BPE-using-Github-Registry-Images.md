@@ -37,7 +37,7 @@ Create a deployment folder named `bpe_compose` (for example) and copy the conten
 * Make sure volumes can be accessed. The Application is run by a user with uid==gid==2202. That means that this user has to be able to read the conf and plugin folder and to read+write+execute the log folder.
 
 ### Processes
-Processes are developed independently of the data sharing framework and must be included during deployment. This is done by adding the corresponding processes jars to the folder `bpe_compose ▸ ⁨app⁩ ▸ process`. 
+Processes are developed independently of the Data Sharing Framework and must be included during deployment. This is done by adding the corresponding processes jars to the folder `bpe_compose ▸ ⁨app⁩ ▸ process`. 
 
 The processes for the HiGHmed consortia can be found as part of the release assets in the repository [highmed-processes](https://github.com/highmed/highmed-processes/releases/). The following processes are available:
 * `dsf-bpe-process-feasibility-<version>.jar`
