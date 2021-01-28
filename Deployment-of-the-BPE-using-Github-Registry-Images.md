@@ -46,7 +46,7 @@ The processes for the HiGHmed consortia can be found as part of the release asse
 * `dsf-bpe-process-update-allow-list-<version>.jar`
 * `dsf-bpe-process-update-resources-<version>.jar`
 
-It is possible to exclude or retire sub-processes from deployment by using the properties `org.highmed.dsf.bpe.process.excluded` and `org.highmed.dsf.bpe.process.retrired` in `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`. If the above processes are deploed, we suggest that a HiGHmed organization of type MeDIC excludes the following sub-processes:
+It is possible to exclude or retire sub-processes from deployment by using the properties `org.highmed.dsf.bpe.process.excluded` and `org.highmed.dsf.bpe.process.retrired` in `bpe_compose ▸ ⁨app⁩ ▸ ⁨conf⁩ ▸ config.properties`. If the above processes are deployed, we suggest that a HiGHmed organization of type MeDIC excludes the following sub-processes:
 * `computeFeasibility/<version>`
 * `computeDataSharing/<version>`
 * `requestUpdateResources/<version>`
