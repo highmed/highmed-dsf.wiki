@@ -84,4 +84,5 @@ The codebase contains the following clients:
 ## Build and Running
 * Build the proxy using `docker build -t highmed/bpe_proxy ./bpe_proxy`
 * Build the app using `docker build -t highmed/bpe ./bpe_app`
+* Make sure the fhir server is already running, since importing the processes at your first startup will also deploy the processes on the fhir server
 * In the folder `bpe_compose` run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up`
