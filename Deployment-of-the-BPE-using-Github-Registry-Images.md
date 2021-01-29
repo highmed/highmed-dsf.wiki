@@ -77,6 +77,8 @@ Adapt the file ⁨`docker-compose.prod.yml`:
 * If you need additional entries in the file `/etc/hosts` (e.g. if the external access ip/domain-name mapping for the local FHIR server is different then the internal network ip/domain-name mapping) add them to the field `extra_hosts` 
 
 ## Running
+Make sure the fhir server is already running, since importing the processes at your first startup will also deploy the processes on the fhir server
+
 Run `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up` to start the reverse-proxy, database and app servers.
 
 With a single `docker-compose.yml` file you can start the server using `docker-compose up -d && docker-compose logs -f`. This command will start the servers detached and then follows log outputs on screen. Issuing `ctrl-c` will end log output but won't stop the servers.
