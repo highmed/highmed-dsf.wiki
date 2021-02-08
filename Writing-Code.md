@@ -1,7 +1,9 @@
 # Code Style
 HiGHmed DSF code-style configurations for Eclipse and IntelliJ IDEA can be found here:
-* [eclipse](https://github.com/highmed/highmed-dsf/wiki/resources/highmed_dsf_codestyle_eclipse_profile.xml)
+* [Eclipse](https://github.com/highmed/highmed-dsf/wiki/resources/highmed_dsf_codestyle_eclipse_profile.xml)
 * [IntelliJ IDEA](https://github.com/highmed/highmed-dsf/wiki/resources/highmed_dsf_codestyle_intellij_profile.xml)
+
+Pull Requests are only approved, if the code is formatted according to the code-style configurations above. To format the code with maven before pushing to GitHub, use `mvn compile -Pformat-and-sort`.
 
 # Git Workflow
 Since Release 0.1.0, we follow `git-flow` as described [here](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
