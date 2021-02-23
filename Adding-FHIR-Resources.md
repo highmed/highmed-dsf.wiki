@@ -28,9 +28,13 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 * `dsf-fhir-server > java > service > ReferenceExtractor.java` add a method similar to the existing ones
 * `dsf-fhir-server > java > service > ReferenceExtractorImpl.java` implement the method similar to the existing ones
 
+
 ## Authorization
 
 * `dsf-fhir-server > java > authorization` copy/paste class and change content to new resource
+* `dsf-fhir-server > java > authorization > AuthorizationRuleProvider.java` add a method similar to the existing ones
+* `dsf-fhir-server > java > authorization > AuthorizationRuleProviderImpl.java` implement the method similar to the existing ones
+* `dsf-fhir-server > java > spring > config > AuthorizationConfig.java` register bean by adding a method according to existing resource bean methods (are in alphabetic order) and add it in the `authorizationRuleProvider()´ method
 
 ## Webservice
 
