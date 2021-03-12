@@ -66,13 +66,17 @@ If a proxy server is necessary for outgoing connections:
 
 In file fhir/docker-compose.yml
 Here, we need the information how the fhir endpoint can accessed from the outside.
-HTTPS_SERVER_NAME_PORT
+`HTTPS_SERVER_NAME_PORT`
 Your server name and port
 
 If you have downloaded docker images, you need to change the image names in this file. highmed/fhir to ghcr.io/highmed/fhir. And highmed_fhir_proxy to ghcr.io/highmed/fhir_proxy
 
 Start the FHIR endpoint
 The FHIR endpoint can be started using docker-compose. In fhir
-Command: docker-compose up
+Command: `docker-compose up`
 
+
+# Update 0.3.0 to 0.4.0
+
+If you already have 0.3.0 running, you should stop the docker-compose processes of both bpe and the fhir endpoint. 
 
