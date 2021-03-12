@@ -14,3 +14,23 @@ Install command:
 
 `apt install docker docker-compose git maven`
 
+## Step 1: Docker Images
+Clone the highmed-dsf repository to get configuration files:
+Command: `git clone https://github.com/highmed/highmed-dsf`
+
+### Option A: Downloading Docker Images
+Pre-made docker images can be downloaded from ghcr:
+Commands:
+`docker pull ghcr.io/highmed/bpe:0.4.0`
+`docker pull ghcr.io/highmed/bpe_proxy:0.4.0`
+`docker pull ghcr.io/highmed/fhir:0.4.0`
+`docker pull ghcr.io/highmed/fhir_proxy:0.4.0`
+
+### Option B: Building Docker Images
+Using maven, the project can be compiled in a single step. This takes about 20 minutes.
+`mvn clean install`
+After compilation is successful, the docker images can be created in dsf-docker-test-setup
+Command: 
+`./docker-build.sh`
+
+
