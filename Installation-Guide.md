@@ -34,3 +34,45 @@ Command:
 `./docker-build.sh`
 
 
+
+## FHIR Endpoint Configuration
+Add the certificate in fhir/proxy/ssl. If you did step 1b the test certificate will already be there
+In fhir/app/conf/config.properties
+You can change the internal database password:
+Set org.highmed.dsf.fhir.db.liquibase_user_password and org.highmed.dsf.fhir.db.server_user_password
+This password needs to be in fhir/db/conf/postgres_password as well
+Generate a key store 
+`openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [chain.txt]`
+In fhir/app/conf/bundle.xml:
+Command: `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem or openssl x509 -noout -fingerprint -sha512 -inform pem -in [certificate-file.pem]`
+Add this result as thumbprint in bundle.xml
+Also add identifier, name and uuid
+
+In file fhir/app/conf/config.properties:
+* org.highmed.dsf.fhir.webservice.keystore.p12file 
+* org.highmed.dsf.fhir.webservice.keystore.password 
+* org.highmed.dsf.fhir.local-user.thumbprints
+Keystore file, ist password and the thumbprint from above
+
+* org.highmed.dsf.fhir.serverBase with the base url of the FHIR endpoint service 
+* org.highmed.dsf.fhir.organizationType with either MeDIC or TTP 
+* org.highmed.dsf.fhir.local-organization.identifier
+FHIR endpoint url, organisation type and identifier
+
+If a proxy server is necessary for outgoing connections:
+* org.highmed.dsf.fhir.remote.webservice.proxy.schemeHostPort with the proxy protocol, url and port 
+* org.highmed.dsf.fhir.remote.webservice.proxy.username 
+* org.highmed.dsf.fhir.remote.webservice.proxy.password
+
+In file fhir/docker-compose.yml
+Here, we need the information how the fhir endpoint can accessed from the outside.
+HTTPS_SERVER_NAME_PORT
+Your server name and port
+
+If you have downloaded docker images, you need to change the image names in this file. highmed/fhir to ghcr.io/highmed/fhir. And highmed_fhir_proxy to ghcr.io/highmed/fhir_proxy
+
+Start the FHIR endpoint
+The FHIR endpoint can be started using docker-compose. In fhir
+Command: docker-compose up
+
+
