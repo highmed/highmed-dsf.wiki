@@ -78,5 +78,7 @@ Command: `docker-compose up`
 
 # Update 0.3.0 to 0.4.0
 
-If you already have 0.3.0 running, you should stop the docker-compose processes of both bpe and the fhir endpoint. 
+If you already have 0.3.0 running, you should stop the docker-compose processes of both bpe and the fhir endpoint.
+Then, database volumes should be deleted. The volume is defined in the docker-compose files. The default location is 
+`/var/lib/postgresql/data`
 
