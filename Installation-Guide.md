@@ -38,28 +38,50 @@ Command:
 
 > dsf-docker-test-files
 > > docker-build.bat (Make docker containers for Windows)
+
 > > docker-built.sh (Make docker containers for Linux) 
+
 > > fhir
 > > > docker-compose.prod.yml
+
 > > > docker-compose.yml
+
 > > > app
+
 > > > > conf 
+
 > > > > > jetty.properties
+
 > > > > > log4j2.xml
+
 > > > > > test-client_certificate.p12
+
 > > > > > config.properties
+
 > > > > > bundle.xml
+
 > > > > log
+
 > > > > > README.md
+
 > > > > > > db
+
 > > > > > > > conf
+
 > > > > > > > > postgres_password (Database password)
+
 > > > proxy
+
 > > > > ssl 
+
 > > > > > README.md
+
 > > > > > ca_certificate.pem
+
 > > > > > certificate.pem
+
 > > > > > private-key.pem
+
 
 
 
