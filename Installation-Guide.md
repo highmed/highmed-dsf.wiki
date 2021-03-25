@@ -8,14 +8,17 @@ This document shows how to either download Docker images or build them locally. 
 
 
 ## Prerequisites
-We assume a Linux system. For the download path we need git, docker and docker-compose. To build our own images we also need Maven.
+We assume a Linux system on which you have root permissions. For the download path we need git, docker and docker-compose. To build our own images we also need Maven.
+
+Get root permissions
+`sudo su`
 
 Install command:
 
 `apt install docker docker-compose git maven`
 
 ## Step 1: Docker Images
-Clone the highmed-dsf repository to get configuration files:
+Clone the highmed-dsf repository to get source code and configuration files:
 Command: `git clone https://github.com/highmed/highmed-dsf`
 
 ### Option A: Downloading Docker Images
@@ -27,7 +30,7 @@ Commands:
 `docker pull ghcr.io/highmed/fhir_proxy:0.4.0`
 
 ### Option B: Building Docker Images
-Using maven, the project can be compiled in a single step. This takes about 20 minutes.
+Maven is a tool to automatically build the project from source code. Using maven, the project can be compiled in a single step. This takes about 20 minutes.
 `mvn clean install`
 After compilation is successful, the docker images can be created in dsf-docker-test-setup
 Command: 
