@@ -172,6 +172,39 @@ The FHIR endpoint can be started using docker-compose. In fhir
 Command: `docker-compose up`
 
 
+# BPE configuration
+
+Certificates: If 1a was performed the test certificate will be found under bpe/proxy/ssl (Files ca_certificate.pem, certificate.pem, private-key.pem) For production use the files need to be replaced with the DFN X.509 certificate.
+Command: `openssl pkcs12 -export -out [client_certificate.p12] -inkey [private-key.pem] -in [client_certificate.pem] -certfile [chain.txt]`
+Move `client_certificate.p12` to bpe/app/conf
+
+In File bpe/app/conf/config.properties
+* `org.highmed.dsf.bpe.fhir.local.webservice.baseUrl`
+Url of the BPE server. For 
+* `org.highmed.dsf.bpe.fhir.local.websocket.url`
+use the baseUrl with an additional
+keystore.p12file and the keystore.password
+use the password that you typed when running the openssl command
+* `org.highmed.dsf.bpe.db.camunda_user_password`
+A new password for the database user
+* `org.highmed.dsf.bpe.fhir.organization.identifier.localValue`
+The MeDIC identifier of your organisation
+* `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.schemeHostPort` 
+* `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.username`
+* `org.highmed.dsf.bpe.fhir.remote.webservice.proxy.proxy.password`
+This is only needed if you use a proxy server for outgoing connections.
+
+In file bpe/docker-compose.yml
+* `HTTPS_SERVER_NAME_PORT`
+Your server name and port
+
+If you have downloaded docker images, you need to change the image names in this file. highmed/bpe to ghcr.io/highmed/bpe. And highmed_bpe_proxy to ghcr.io/highmed/bpe_proxy
+
+Start the bpe server
+In bpe
+Command: `docker-compose up`
+
+
 # Update 0.3.0 to 0.4.0
 
 If you already have 0.3.0 running, you should stop the docker-compose processes of both bpe and the fhir endpoint.
