@@ -22,6 +22,7 @@ Clone the highmed-dsf repository to get source code and configuration files:
 Command: `git clone https://github.com/highmed/highmed-dsf`
 
 ### Option A: Downloading Docker Images
+Using this option is faster but will not generate Test certificates to run local tests.
 Pre-made docker images can be downloaded from ghcr:
 Commands:
 `docker pull ghcr.io/highmed/bpe:0.4.0`
@@ -81,15 +82,53 @@ Command:
 
 > > > > > ca_certificate.pem
 
-> > > > > certificate.pem
+> > > > > certificate.pem (This is the test certificate file. It should be replaced by your DFN certificate file.)
 
 > > > > > private-key.pem
 
+> > bpe
 
+> > > app
 
+> > > > conf 
 
+> > > > > jetty.properties
 
+> > > > > log4j2.xml
 
+> > > > > test-client_certificate.p12
+
+> > > > > config.properties
+
+> > > > > bundle.xml
+
+> > > > last_event
+
+> > > > log
+
+> > > > > README.md
+
+> > > > plugin
+
+> > > > process
+
+> > > db
+
+> > > > conf
+
+> > > > > postgres_password (Database password)
+
+> > > proxy
+
+> > > > ssl 
+
+> > > > > README.md
+
+> > > > > ca_certificate.pem
+
+> > > > > certificate.pem (This is the test certificate file. It should be replaced by your DFN certificate file.)
+
+> > > > > private-key.pem
 
 
 ## FHIR Endpoint Configuration
