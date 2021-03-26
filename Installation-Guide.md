@@ -168,8 +168,13 @@ Your server name and port
 If you have downloaded docker images, you need to change the image names in this file. highmed/fhir to ghcr.io/highmed/fhir. And highmed_fhir_proxy to ghcr.io/highmed/fhir_proxy
 
 Start the FHIR endpoint
-The FHIR endpoint can be started using docker-compose. In fhir
-Command: `docker-compose up`
+The FHIR endpoint can be started using docker-compose.
+
+In fhir
+
+Command: 
+
+`docker-compose up`
 
 
 # BPE configuration
@@ -201,7 +206,9 @@ Your server name and port
 If you have downloaded docker images, you need to change the image names in this file. highmed/bpe to ghcr.io/highmed/bpe. And highmed_bpe_proxy to ghcr.io/highmed/bpe_proxy
 
 Start the bpe server
+
 In bpe
+
 Command: `docker-compose up`
 
 
