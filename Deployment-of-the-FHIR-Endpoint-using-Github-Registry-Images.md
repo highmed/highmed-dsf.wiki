@@ -4,6 +4,8 @@ Before deployment you have to get two certificates from the DFN PKI:
 
 Create a deployment folder named `fhir_compose` (for example) and copy the content of the folder [dsf-docker-test-setup ▸ ⁨fhir](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/fhir) into it to get a head start on configuring your setup.
 
+**WATCH OUT:** The config.properties file in the [dsf-docker-test-setup ▸ ⁨fhir](https://github.com/highmed/highmed-dsf/tree/master/dsf-docker-test-setup/fhir) folder is generated during the maven build, use [docker-test-fhir-config.properties](https://github.com/highmed/highmed-dsf/blob/main/dsf-tools/dsf-tools-test-data-generator/src/main/resources/config-templates/docker-test-fhir-config.properties) as the config.properties file starting point, if you don't want to build the project.
+
 ## Reverse-Proxy
 * Add the _CA chain_, the _FHIR Endpoint Server Certificate_ and the _FHIR Endpoint Server Certificate Private Key_ to the folder `fhir_compose ▸ ⁨proxy⁩ ▸ ssl`:
 * Filenames have to be:
