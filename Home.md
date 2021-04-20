@@ -35,3 +35,6 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 ### Using Local Docker Images
 * [FHIR Endpoint](Deployment-of-the-FHIR-Endpoint-using-Local-Images)
 * [Business Process Engine](Deployment-of-the-BPE-using-Local-Images)
+
+### NUM-CODEX Deployment
+* [FHIR Endpoint and Business Process Engine](NUM-CODEX-Deployment)
