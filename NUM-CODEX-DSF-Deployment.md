@@ -133,7 +133,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
         * _org.highmed.dsf.bpe.fhir.local.websocket.ur_: Replace `wss://change-me-your-dsf-fhir-server.fqdn/fhir/ws` with your external DSF FHIR Server base URL.
         * _org.highmed.dsf.bpe.fhir.local.websocket.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
 
-        * For additional config properties see [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
+        * For additional config properties see [v0.2.2 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
 
     * **bpe/db/conf/postgres_password**  
         * Replace `change-me-db-password-1` with the password used for _org.highmed.dsf.bpe.db.liquibase_user_password_ in fhir/app/conf/config.properties above.
@@ -164,10 +164,10 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
 1. Add DSF Processes  
     To install processes add the released process jars to the `bpe/app/process` folder:
     * Add The HiGHmed ping/pong process plugin for testing: [dsf-bpe-process-ping-0.4.1.jar](https://github.com/highmed/highmed-processes/releases/download/v0.4.1/dsf-bpe-process-ping-0.4.1.jar)  
-    For additional information on the HiGHmed ping/pong plugin see: [release notes](https://github.com/highmed/highmed-processes/releases/tag/v0.4.1)
+    For additional information on the HiGHmed ping/pong plugin see: [v0.4.1 release notes](https://github.com/highmed/highmed-processes/releases/tag/v0.4.1)
     * Add the NUM-CODEX data transfer process plugin for data transfer to the GECCO Transfer Hub: [codex-process-data-transfer-0.2.2.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.2.2/codex-process-data-transfer-0.2.2.jar)  
     The NUM-CODEX process requires you to add the [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) to the folder `bpe/app/plugin`  
-    For additional information on the NUM-CODEX data transfer plugin see: [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2). *Make sure to add process config properties as defined in the release notes.*
+    For additional information on the NUM-CODEX data transfer plugin see: [v0.2.2 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2). *Make sure to add process config properties as defined in the release notes.*
 
 1. Start DSF BPE Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
