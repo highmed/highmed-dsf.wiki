@@ -65,7 +65,7 @@ For additional information on the network setup see [Network-and-Architecture](N
     sudo adduser --system --no-create-home --uid 2202 --gid 2202 bpe
     ```
 1. Download and Extract Config Files  
-    Download prepared DSF FHIR server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_bpe_0_4_0.tar.gz
+    Download prepared DSF BPE server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_bpe_0_4_0.tar.gz
     ```
     cd /opt
     wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_bpe_0_4_0.tar.gz
