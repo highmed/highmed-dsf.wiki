@@ -116,13 +116,25 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     ```
 
 1. Modify Config Files  
-    TODO
+    * **bpe/app/conf/config.properties**  
+        * _org.highmed.dsf.bpe.db.liquibase_user_password_: Replace `change-me-db-password-1` with a generated password.
+        * _org.highmed.dsf.bpe.db.server_user_password_: Replace `change-me-db-password-2` with a generated password.
+        * _org.highmed.dsf.bpe.db.camunda_user_password_: Replace `change-me-db-password-3` with a generated password.
+        * _org.highmed.dsf.bpe.fhir.organization.identifier.localValue_: Replace `change-me-your-organization-identifier.de` with your organizations DSF identifier (shortest FQDN of your organizations homepage) used earlier.
+        * _org.highmed.dsf.bpe.fhir.local.webservice.baseUrl_: Replace `https://change-me-your-dsf-fhir-server.fqdn/fhir` with your external DSF FHIR Server base URL.
+        * _org.highmed.dsf.bpe.fhir.local.webservice.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
+        * _org.highmed.dsf.bpe.fhir.local.websocket.ur_: Replace `wss://change-me-your-dsf-fhir-server.fqdn/fhir/ws` with your external DSF FHIR Server base URL.
+        * _org.highmed.dsf.bpe.fhir.local.websocket.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
+
+        * For additional config properties see [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
 
 1. Add Certificates and Keys
     * Add `client_certificate.p12` to folder `bpe/app/conf/` (certificate B)
     * Add `certificate.pem` to folder `bpe/proxy/ssl/` (certificate B)
     * Add `private-key.pem` to folder `bpe/proxy/ssl/` (certificate B)
     * Add `ca_certificate.pem` to folder `bpe/proxy/ssl/`
+
+    * Add RSA public-key as provided by the Central Research Repository as `crr_public-key.pem`, see NUM-CODEX data transfer process plugin [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2).
 
 1. Start DSF BPE Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
@@ -139,7 +151,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     For additional information on the HiGHmed ping/pong plugin see: [release notes](https://github.com/highmed/highmed-processes/releases/tag/v0.4.1)
     * Add the NUM-CODEX data transfer process plugin for data transfer to the GECCO Transfer Hub: [codex-process-data-transfer-0.2.2.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.2.2/codex-process-data-transfer-0.2.2.jar)  
     The NUM-CODEX process requires you to add the [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) to the folder `bpe/app/plugin`  
-    For additional information on the NUM-CODEX data transfer plugin see: [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2)
+    For additional information on the NUM-CODEX data transfer plugin see: [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2). *Make sure to add process config properties as defined in the release notes.*
 
 1. Start DSF BPE Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
