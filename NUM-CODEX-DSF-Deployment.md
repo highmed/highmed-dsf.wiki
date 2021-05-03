@@ -71,6 +71,9 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     sudo tar --same-owner -zxvf dsf_fhir_0_4_0.tar.gz
     ```
 
+1. Verify that the `fhir` system user or group can write into the following folders
+   * `/fhir/app/log`
+
 1. Modify Config Files  
     * **fhir/app/conf/bundle.xml**  
         * Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumbprint of your client certificate.  
@@ -115,6 +118,10 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     sudo tar --same-owner -zxvf dsf_bpe_0_4_0.tar.gz
     ```
 
+1. Verify that the `bpe` system user or group can write into the following folders
+   * `/bpe/app/log`
+   * `/bpe/app/last_event`
+
 1. Modify Config Files  
     * **bpe/app/conf/config.properties**  
         * _org.highmed.dsf.bpe.db.liquibase_user_password_: Replace `change-me-db-password-1` with a generated password.
@@ -139,11 +146,17 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
 
     * Add RSA public-key as provided by the Central Research Repository as `crr_public-key.pem`, see NUM-CODEX data transfer process plugin [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2).
 
-1. Start DSF BPE Server  
+1. Start DSF BPE Server (without process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 1. Verify DSF BPE Startup  
-    TODO
+    * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to download a Subscription resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
+
+    If you need to debug the TLS connection to your DSF FHIR server use for example:  
+    `docker run -it --rm alpine/openssl s_client your-fhir-server.fqdn:443`  
+    The command above should print the server certificate of your DSF FHIR server and end with a message like `[...]tlsv13 alert certificate required[...]`
 
 1. Stop DSF BPE Server  
     Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
@@ -160,4 +173,8 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 1. Verify DSF BPE Startup  
-    TODO
+    * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to download a Subscription resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
+    * Check that the BPE was able to deploy the process plugins from `bope/app/process`.
+    * Check that the BPE was able to add FHIR resource to your DSF FHIR server. For example multiple ActivityDefinition resources should have been created.
