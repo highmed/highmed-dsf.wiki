@@ -37,4 +37,4 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * [Business Process Engine](Deployment-of-the-BPE-using-Local-Images)
 
 ### NUM-CODEX Deployment
-* [FHIR Endpoint and Business Process Engine](NUM-CODEX-Deployment)
+* [FHIR Endpoint and Business Process Engine](NUM-CODEX-DSF-Deployment)
