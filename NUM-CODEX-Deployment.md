@@ -34,7 +34,28 @@ For additional information on the network setup see [Network-and-Architecture](N
 * The DSF FHIR server needs to be accessible via the internet and able to access the internet without TLS interception.
 * The BPE FHIR server should only be accessible by the internal network and able to access your DSF FHIR server via its external FQDN and the internet without TLS interception.
 
+### On-Boarding Excel Table
+Your are required to send the filled out on-boarding excel table to the GECCO Transfer Hub, as provided with the NUM-CODEX hackathon invite.
+
 ## Setup
+### Prepare Certificates
+1. DFN PKI CA Certificate Chain
+    * Download DFN PKI CA certificate chain from https://pki.pca.dfn.de/dfn-ca-global-g2/pub/cacert/chain.txt  
+    The `chain.txt` contains 3 certificates.
+
+1. Certificate with DFN PKI Profile 'Web Server' (certificate A)  
+    _This certificate will be used as the DSF FHIR servers server certificate (certificate.pem, private-key.pem, ca_certificate.pem)_
+    * Store PEM encoded certificate as `certificate.pem`
+    * Store not encrypted, PEM encoded private-key as `private-key.pem`
+    * Store DFN PKI CA certificate chain as `ca_certificate.pem`
+
+1. Certificate with DFN PKI Profile '802.1X Client' (certificate B)  
+    _This certificate will be used as the DSF BPE servers server certificate (certificate.pem, private-key.pem, ca_certificate.pem), the DSF BPE servers client certificate (client_certificate.p12) as well as the DSF FHIR servers client certificate (client_certificate.p12)_
+    * Store PEM encoded certificate as `certificate.pem`
+    * Store not encrypted, PEM encoded private-key as `private-key.pem`
+    * Store DFN PKI CA certificate chain as `ca_certificate.pem`
+    * Create client_certificate.p12 file using: `openssl pkcs12 -export -out client_certificate.p12 -inkey private-key.pem -in certificate.pem -certfile ca_certificate.pem`. The openssl command will ask for a password.
+
 ### DSF FHIR Server
 1. Add Group/User  
     Add group and user used by the DSF FHIR java application. Ubuntu compatible commands below:
@@ -52,10 +73,33 @@ For additional information on the network setup see [Network-and-Architecture](N
     ```
 
 1. Modify Config Files  
-    TODO
+    * **fhir/app/conf/bundle.xml**  
+        * Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumbprint of your client certificate.  
+        Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the lowercase hex thumbprint without colons of your client certificate.
+        * Replace `change-me-your-organization-identifier.de` (line 14) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
+        * Replace `Change-Me-Your-Organization-Name` with your organizations official name.
+        * Replace `change-me-your-organization-identifier.de` (line 33) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
+
+    * **fhir/app/conf/config.properties**  
+        * _org.highmed.dsf.fhir.db.liquibase_user_password_: Replace `change-me-db-password-4` with a generated password.
+        * _org.highmed.dsf.fhir.db.server_user_password_: Replace `change-me-db-password-5` with a generated password.
+        * _org.highmed.dsf.fhir.serverBase_: Replace `https://change-me-your-dsf-fhir-server.fqdn/fhir` with your external DSF FHIR Server base URL.
+        * _org.highmed.dsf.fhir.local-user.thumbprints_: Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumprint of your client certificate generated earlier.  
+            _org.highmed.dsf.fhir.local-user.thumbprints_ accepts a comma separated list of thumbprints, for easier access of the DSF FHIR server html front-end you might want to add additional thumbprints, e.g. the DFN PKI S/MIME certificate of your personal e-mail address.
+        * _org.highmed.dsf.fhir.local-organization.identifier_: Replace `change-me-your-organization-identifier.de` with your organizations DSF identifier (shortest FQDN of your organizations homepage).
+        * _org.highmed.dsf.fhir.webservice.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
+
+    * **fhir/db/conf/postgres_password**  
+        * Replace `change-me-db-password-4` with the password used for _org.highmed.dsf.fhir.db.liquibase_user_password_ in fhir/app/conf/config.properties above.
+
+1. Add Certificates and Keys
+    * Add `client_certificate.p12` to folder `fhir/app/conf/` (certificate B)
+    * Add `certificate.pem` to folder `fhir/proxy/ssl/` (certificate A)
+    * Add `private-key.pem` to folder `fhir/proxy/ssl/` (certificate A)
+    * Add `ca_certificate.pem` to folder `fhir/proxy/ssl/`
 
 1. Start DSF FHIR Server  
-    TODO
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 ### DSF BPE Server
 1. Add Group/User 
@@ -75,20 +119,26 @@ For additional information on the network setup see [Network-and-Architecture](N
 1. Modify Config Files  
     TODO
 
+1. Add Certificates and Keys
+    * Add `client_certificate.p12` to folder `bpe/app/conf/` (certificate B)
+    * Add `certificate.pem` to folder `bpe/proxy/ssl/` (certificate B)
+    * Add `private-key.pem` to folder `bpe/proxy/ssl/` (certificate B)
+    * Add `ca_certificate.pem` to folder `bpe/proxy/ssl/`
+
 1. Start DSF BPE Server  
-    TODO
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 1. Verify DSF BPE Startup  
     TODO
 
 1. Stop DSF BPE Server  
-    TODO
+    Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
 
 1. Add DSF Processes  
     TODO
 
 1. Start DSF BPE Server  
-    TODO
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 1. Verify DSF BPE Startup  
     TODO
