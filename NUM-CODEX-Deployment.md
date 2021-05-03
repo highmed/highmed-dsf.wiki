@@ -35,4 +35,50 @@ For additional information on the network setup see [Network-and-Architecture](N
 * The BPE FHIR server should only be accessible by the internal network and able to access your DSF FHIR server via its external FQDN and the internet without TLS interception.
 
 ## Setup
-TODO
+### DSF FHIR Server
+1. Add Group/User  
+    Add group and user used by the DSF FHIR java application. Ubuntu compatible commands below:
+    ```
+    sudo addgroup --gid 2101 fhir
+    sudo adduser --system --no-create-home --uid 2101 --gid 2101 fhir
+    ```
+
+1. Download Config Files  
+    TODO
+
+1. Modify Config Files  
+    TODO
+
+1. Start DSF FHIR Server  
+    TODO
+
+### DSF BPE Server
+1. Add Group/User 
+    Add group and user used by the DSF BPE java application. Ubuntu compatible commands below:
+    ```
+    sudo addgroup --gid 2202 bpe
+    sudo adduser --system --no-create-home --uid 2202 --gid 2202 bpe
+    ```
+1. Download Config Files  
+    TODO
+
+1. Modify Config Files  
+    TODO
+
+1. Start DSF BPE Server  
+    TODO
+
+1. Verify DSF BPE Startup  
+    TODO
+
+1. Stop DSF BPE Server  
+    TODO
+
+1. Add DSF Processes  
+    TODO
+
+1. Start DSF BPE Server  
+    TODO
+
+1. Verify DSF BPE Startup  
+    TODO
