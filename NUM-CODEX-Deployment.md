@@ -1,4 +1,6 @@
 # NUM CODEX DSF Deployment
+This setup guide uses pre-build docker images for DSF Version 0.4.0.
+
 ## Prerequisites
 ### Virtual Machines
 * DSF FHIR VM: min. 4 GB RAM, 4 vCPU, 40 GB HDD
