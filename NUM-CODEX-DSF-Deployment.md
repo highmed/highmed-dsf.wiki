@@ -1,4 +1,4 @@
-This setup guide uses pre-build docker images for DSF Version 0.4.0.
+This setup guide uses pre-build docker images for DSF Version 0.4.0. This guide is not suitable for HiGHmed organizations.
 
 ## Prerequisites
 ### Virtual Machines
