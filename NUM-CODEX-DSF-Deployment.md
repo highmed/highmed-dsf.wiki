@@ -134,10 +134,10 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
 
 1. Add DSF Processes  
-    * To install processes add the released process jars to the `bpe/app/process` folder.
-    * Add The HiGHmed [dsf-bpe-process-ping-0.4.1.jar](https://github.com/highmed/highmed-processes/releases/download/v0.4.1/dsf-bpe-process-ping-0.4.1.jar) for testing.  
+    To install processes add the released process jars to the `bpe/app/process` folder:
+    * Add The HiGHmed ping/pong process plugin for testing: [dsf-bpe-process-ping-0.4.1.jar](https://github.com/highmed/highmed-processes/releases/download/v0.4.1/dsf-bpe-process-ping-0.4.1.jar)  
     For additional information on the HiGHmed ping/pong plugin see: [release notes](https://github.com/highmed/highmed-processes/releases/tag/v0.4.1)
-    * Add the NUM-CODEX [codex-process-data-transfer-0.2.2.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.2.2/codex-process-data-transfer-0.2.2.jar) for data transfer to the GECCO Transfer Hub.  
+    * Add the NUM-CODEX data transfer process plugin for data transfer to the GECCO Transfer Hub: [codex-process-data-transfer-0.2.2.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.2.2/codex-process-data-transfer-0.2.2.jar)  
     The NUM-CODEX process requires you to add the [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) to the folder `bpe/app/plugin`  
     For additional information on the NUM-CODEX data transfer plugin see: [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2)
 
