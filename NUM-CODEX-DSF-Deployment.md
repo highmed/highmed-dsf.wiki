@@ -128,6 +128,9 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
 
         * For additional config properties see [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
 
+    * **bpe/db/conf/postgres_password**  
+        * Replace `change-me-db-password-1` with the password used for _org.highmed.dsf.bpe.db.liquibase_user_password_ in fhir/app/conf/config.properties above.
+
 1. Add Certificates and Keys
     * Add `client_certificate.p12` to folder `bpe/app/conf/` (certificate B)
     * Add `certificate.pem` to folder `bpe/proxy/ssl/` (certificate B)
