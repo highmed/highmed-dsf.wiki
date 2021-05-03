@@ -1,4 +1,3 @@
-# NUM CODEX DSF Deployment
 This setup guide uses pre-build docker images for DSF Version 0.4.0.
 
 ## Prerequisites
