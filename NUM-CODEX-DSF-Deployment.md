@@ -2,8 +2,8 @@ This setup guide uses pre-build docker images for DSF Version 0.4.0. This guide 
 
 ## Prerequisites
 ### Virtual Machines
-* DSF FHIR VM: min. 4 GB RAM, 4 vCPU, 40 GB HDD
-* DSF BPE VM: min. 4 GB RAM, 4 vCPU, 40 GB HDD
+* DSF FHIR VM: min. 4 GB RAM, 4 vCPU, 20 GB HDD
+* DSF BPE VM: min. 4 GB RAM, 4 vCPU, 20 GB HDD
 ### Docker / Docker-Compose
 Both VMs need latest docker and docker-compose. For the latest install guide see https://docs.docker.com/engine/install and https://docs.docker.com/compose/install
 
