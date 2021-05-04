@@ -104,7 +104,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 ### DSF BPE Server
-1. Add Group/User 
+1. Add Group/User  
     Add group and user used by the DSF BPE java application. Ubuntu compatible commands below:
     ```
     sudo addgroup --gid 2202 bpe
