@@ -33,8 +33,8 @@ For additional information on the network setup see [Network-and-Architecture](N
 * The DSF FHIR server needs to be accessible via the internet and able to access the internet without TLS interception.
 * The BPE FHIR server should only be accessible by the internal network and able to access your DSF FHIR server via its external FQDN and the internet without TLS interception.
 
-### On-Boarding Excel Table
-Your are required to send the filled out on-boarding excel table to the GECCO Transfer Hub, as provided with the NUM-CODEX hackathon invite.
+### On-Boarding Excel Spreadsheet
+Your are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub.
 
 ## Setup
 ### Prepare Certificates
