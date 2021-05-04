@@ -72,7 +72,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     ```
     _The `tar` command will unpack the config files at `/opt/fhir` assuming you changed into the `/opt` directory._
 
-1. Verify that the `fhir` system user or group can write into the following folders
+1. Verify that the `fhir` system user or group can write into the following folder
    * `/opt/fhir/app/log`
 
 1. Modify Config Files  
