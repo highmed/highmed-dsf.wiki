@@ -76,14 +76,14 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
    * `/opt/fhir/app/log`
 
 1. Modify Config Files  
-    * **fhir/app/conf/bundle.xml**  
+    * **/opt/fhir/app/conf/bundle.xml**  
         * Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumbprint of your client certificate.  
         Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the lowercase hex thumbprint without colons of your client certificate.
         * Replace `change-me-your-organization-identifier.de` (line 14) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
         * Replace `Change-Me-Your-Organization-Name` with your organizations official name.
         * Replace `change-me-your-organization-identifier.de` (line 33) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
 
-    * **fhir/app/conf/config.properties**  
+    * **/opt/fhir/app/conf/config.properties**  
         * _org.highmed.dsf.fhir.db.liquibase_user_password_: Replace `change-me-db-password-4` with a generated password.
         * _org.highmed.dsf.fhir.db.server_user_password_: Replace `change-me-db-password-5` with a generated password.
         * _org.highmed.dsf.fhir.serverBase_: Replace `https://change-me-your-dsf-fhir-server.fqdn/fhir` with your external DSF FHIR Server base URL.
@@ -92,14 +92,14 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
         * _org.highmed.dsf.fhir.local-organization.identifier_: Replace `change-me-your-organization-identifier.de` with your organizations DSF identifier (shortest FQDN of your organizations homepage).
         * _org.highmed.dsf.fhir.webservice.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
 
-    * **fhir/db/conf/postgres_password**  
-        * Replace `change-me-db-password-4` with the password used for _org.highmed.dsf.fhir.db.liquibase_user_password_ in fhir/app/conf/config.properties above.
+    * **/opt/fhir/db/conf/postgres_password**  
+        * Replace `change-me-db-password-4` with the password used for _org.highmed.dsf.fhir.db.liquibase_user_password_ in `/opt/fhir/app/conf/config.properties` above.
 
 1. Add Certificates and Keys
-    * Add `client_certificate.p12` to folder `fhir/app/conf/` (certificate B)
-    * Add `certificate.pem` to folder `fhir/proxy/ssl/` (certificate A)
-    * Add `private-key.pem` to folder `fhir/proxy/ssl/` (certificate A)
-    * Add `ca_certificate.pem` to folder `fhir/proxy/ssl/`
+    * Add `client_certificate.p12` to folder `/opt/fhir/app/conf/` (certificate B)
+    * Add `certificate.pem` to folder `/opt/fhir/proxy/ssl/` (certificate A)
+    * Add `private-key.pem` to folder `/opt/fhir/proxy/ssl/` (certificate A)
+    * Add `ca_certificate.pem` to folder `/opt/fhir/proxy/ssl/`
 
 1. Start DSF FHIR Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
@@ -125,7 +125,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
    * `/opt/bpe/app/last_event`
 
 1. Modify Config Files  
-    * **bpe/app/conf/config.properties**  
+    * **/opt/bpe/app/conf/config.properties**  
         * _org.highmed.dsf.bpe.db.liquibase_user_password_: Replace `change-me-db-password-1` with a generated password.
         * _org.highmed.dsf.bpe.db.server_user_password_: Replace `change-me-db-password-2` with a generated password.
         * _org.highmed.dsf.bpe.db.camunda_user_password_: Replace `change-me-db-password-3` with a generated password.
@@ -137,16 +137,16 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
 
         * For additional config properties see [v0.2.2 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
 
-    * **bpe/db/conf/postgres_password**  
-        * Replace `change-me-db-password-1` with the password used for _org.highmed.dsf.bpe.db.liquibase_user_password_ in bpe/app/conf/config.properties above.
+    * **/opt/bpe/db/conf/postgres_password**  
+        * Replace `change-me-db-password-1` with the password used for _org.highmed.dsf.bpe.db.liquibase_user_password_ in `/opt/bpe/app/conf/config.properties` above.
 
 1. Add Certificates and Keys
-    * Add `client_certificate.p12` to folder `bpe/app/conf/` (certificate B)
-    * Add `certificate.pem` to folder `bpe/proxy/ssl/` (certificate B)
-    * Add `private-key.pem` to folder `bpe/proxy/ssl/` (certificate B)
-    * Add `ca_certificate.pem` to folder `bpe/proxy/ssl/`
+    * Add `client_certificate.p12` to folder `/opt/bpe/app/conf/` (certificate B)
+    * Add `certificate.pem` to folder `/opt/bpe/proxy/ssl/` (certificate B)
+    * Add `private-key.pem` to folder `/opt/bpe/proxy/ssl/` (certificate B)
+    * Add `ca_certificate.pem` to folder `/opt/bpe/proxy/ssl/`
 
-    * Add RSA public-key as provided by the Central Research Repository as `crr_public-key.pem`, see NUM-CODEX data transfer process plugin [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2).
+    * Add RSA public-key provided by the Central Research Repository as `crr_public-key.pem` into `/opt/bpe/app/conf/`, see NUM-CODEX data transfer process plugin [release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2).
 
 1. Start DSF BPE Server (without process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
@@ -164,7 +164,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
 
 1. Add DSF Processes  
-    To install processes add the released process jars to the `bpe/app/process` folder:
+    To install processes add the released process jars to the `/opt/bpe/app/process` folder:
     * Add The HiGHmed ping/pong process plugin for testing: [dsf-bpe-process-ping-0.4.1.jar](https://github.com/highmed/highmed-processes/releases/download/v0.4.1/dsf-bpe-process-ping-0.4.1.jar)  
     For additional information on the HiGHmed ping/pong plugin see: [v0.4.1 release notes](https://github.com/highmed/highmed-processes/releases/tag/v0.4.1)
     * Add the NUM-CODEX data transfer process plugin for data transfer to the GECCO Transfer Hub: [codex-process-data-transfer-0.2.2.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.2.2/codex-process-data-transfer-0.2.2.jar)  
@@ -178,5 +178,5 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
     * Check that the BPE was able to download a Subscription resources from the DSF FHIR server during startup.
     * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
-    * Check that the BPE was able to deploy the process plugins from `bope/app/process`.
+    * Check that the BPE was able to deploy the process plugins from `/opt/bpe/app/process`.
     * Check that the BPE was able to add FHIR resource to your DSF FHIR server. For example multiple ActivityDefinition resources should have been created.
