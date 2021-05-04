@@ -70,6 +70,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_fhir_0_4_0.tar.gz
     sudo tar --same-owner -zxvf dsf_fhir_0_4_0.tar.gz
     ```
+    _The `tar` command will unpack the config files at `/opt/fhir` assuming you changed into the `/opt` directory._
 
 1. Verify that the `fhir` system user or group can write into the following folders
    * `/opt/fhir/app/log`
@@ -117,6 +118,7 @@ Your are required to send the filled out on-boarding excel table to the GECCO Tr
     wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_bpe_0_4_0.tar.gz
     sudo tar --same-owner -zxvf dsf_bpe_0_4_0.tar.gz
     ```
+    _The `tar` command will unpack the config files at `/opt/bpe` assuming you changed into the `/opt` directory._
 
 1. Verify that the `bpe` system user or group can write into the following folders
    * `/opt/bpe/app/log`
