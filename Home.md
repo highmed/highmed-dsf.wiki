@@ -6,6 +6,11 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * GMDS Conference 2020: [Feasibility Queries in Distributed Architectures – Concept and Implementation in HiGHmed](https://youtu.be/6Pom8KqYhTs)
 * GMDS Conference 2020: [A Federated Record Linkage Algorithm for Secure Medical Data Sharing](https://youtu.be/bSEPqzxF8mM)
 
+## Publications
+* H. Hund, R. Wettstein, C.M. Heidt, C. Fegeler, Executing Distributed Healthcare and Research Processes – The HiGHmed Data Sharing Framework, Stud Health Technol Inform, 278 (2021) 126-133, [doi:10.3233/SHTI210060](https://ebooks.iospress.nl/doi/10.3233/SHTI210060)
+* R. Wettstein, H. Hund, I. Kobylinski, C. Fegeler, O. Heinze, Stud Health Technol Inform, 278 (2021) 134-141, [doi:10.3233/SHTI210061](https://ebooks.iospress.nl/doi/10.3233/SHTI210061)
+* C.M. Heidt, H. Hund, C. Fegeler, Stud Health Technol Inform, 278 (2021) 142-149, [doi:10.3233/SHTI210062](https://ebooks.iospress.nl/doi/10.3233/SHTI210062)
+
 ## General Information
 * [Authentication: Client/Server Certificates](Authentication)
 * [Network Setup and General Architecture](Network-and-Architecture)
