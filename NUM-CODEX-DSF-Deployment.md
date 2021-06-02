@@ -135,7 +135,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * _org.highmed.dsf.bpe.fhir.local.websocket.ur_: Replace `wss://change-me-your-dsf-fhir-server.fqdn/fhir/ws` with your external DSF FHIR Server base URL.
         * _org.highmed.dsf.bpe.fhir.local.websocket.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
 
-        * For additional config properties see [v0.2.2 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.2.2) of the NUM-CODEX data transfer process plugin.
+        * For additional config properties see [v0.3.0 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.3.0) of the NUM-CODEX data transfer process plugin.
 
     * **/opt/bpe/db/conf/postgres_password**  
         * Replace `change-me-db-password-1` with the password used for _org.highmed.dsf.bpe.db.liquibase_user_password_ in `/opt/bpe/app/conf/config.properties` above.
