@@ -25,8 +25,8 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 ### Client/Server Certificates
 Two Certificates from the DFN PKI are needed, more infos see [Authentication](Authentication)
-* DFN PKI Server Certificate (Profile: 'Web Server', Common-Name: Your external DSF FHIR Servers FQDN)
-* DFN PKI Client Certificate (Profile: '802.1X Client', Common-Name: Your DSF BPE Servers FQDN)
+* Certificate A: DFN PKI Server Certificate (Profile: 'Web Server', Common-Name: Your external DSF FHIR Servers FQDN)
+* Certificate B: DFN PKI Client Certificate (Profile: '802.1X Client', Common-Name: Your DSF BPE Servers FQDN)
 
 ### Network setup / Network access
 For additional information on the network setup see [Network-and-Architecture](Network-and-Architecture).
