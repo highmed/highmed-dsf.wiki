@@ -87,7 +87,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * _org.highmed.dsf.fhir.db.liquibase_user_password_: Replace `change-me-db-password-4` with a generated password.
         * _org.highmed.dsf.fhir.db.server_user_password_: Replace `change-me-db-password-5` with a generated password.
         * _org.highmed.dsf.fhir.serverBase_: Replace `https://change-me-your-dsf-fhir-server.fqdn/fhir` with your external DSF FHIR Server base URL.
-        * _org.highmed.dsf.fhir.local-user.thumbprints_: Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumprint of your client certificate generated earlier.  
+        * _org.highmed.dsf.fhir.local-user.thumbprints_: Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumprint of your client certificate (certificate B) generated earlier.  
             _org.highmed.dsf.fhir.local-user.thumbprints_ accepts a comma separated list of thumbprints, for easier access of the DSF FHIR server html front-end you might want to add additional thumbprints, e.g. the DFN PKI S/MIME certificate of your personal e-mail address.
         * _org.highmed.dsf.fhir.local-organization.identifier_: Replace `change-me-your-organization-identifier.de` with your organizations DSF identifier (shortest FQDN of your organizations homepage).
         * _org.highmed.dsf.fhir.webservice.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
