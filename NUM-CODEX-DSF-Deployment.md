@@ -77,8 +77,8 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 
 1. Modify Config Files  
     * **/opt/fhir/app/conf/bundle.xml**  
-        * Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumbprint of your client certificate.  
-        Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the lowercase hex thumbprint without colons of your client certificate.
+        * Replace `change-me-your-client-certificate-sha512-thumbprint-hex-lowercase-without-colons` with the SHA-512 thumbprint of your client certificate (certificate B).  
+        Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the lowercase hex thumbprint without colons of your client certificate (certificate B).
         * Replace `change-me-your-organization-identifier.de` (line 14) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
         * Replace `Change-Me-Your-Organization-Name` with your organizations official name.
         * Replace `change-me-your-organization-identifier.de` (line 33) with your organizations DSF identifier (shortest FQDN of your organizations homepage).
