@@ -158,7 +158,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 
     If you need to debug the TLS connection to your DSF FHIR server use for example:  
     `docker run -it --rm alpine/openssl s_client your-fhir-server.fqdn:443`  
-    The command above should print the server certificate of your DSF FHIR server and end with a message like `[...]tlsv13 alert certificate required[...]`
+    The command above should print the server certificate of your DSF FHIR server (certificate A) and end with a message like `[...]tlsv13 alert certificate required[...]`
 
 1. Stop DSF BPE Server  
     Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
