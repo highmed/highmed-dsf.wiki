@@ -142,7 +142,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * _org.highmed.dsf.bpe.fhir.organization.identifier.localValue_: Replace `change-me-your-organization-identifier.de` with your organizations DSF identifier (shortest FQDN of your organizations homepage) used earlier.
         * _org.highmed.dsf.bpe.fhir.local.webservice.baseUrl_: Replace `https://change-me-your-dsf-fhir-server.fqdn/fhir` with your external DSF FHIR Server base URL.
         * _org.highmed.dsf.bpe.fhir.local.webservice.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
-        * _org.highmed.dsf.bpe.fhir.local.websocket.ur_: Replace `wss://change-me-your-dsf-fhir-server.fqdn/fhir/ws` with your external DSF FHIR Server base URL.
+        * _org.highmed.dsf.bpe.fhir.local.websocket.url_: Replace `wss://change-me-your-dsf-fhir-server.fqdn/fhir/ws` with your external DSF FHIR Server base URL.
         * _org.highmed.dsf.bpe.fhir.local.websocket.keystore.password_: Replace `change-me-p12-password` with the password specified while generating the `client_certificate.p12` file earlier.
 
         * For additional config properties see [v0.3.1 release notes](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.3.1) of the NUM-CODEX data transfer process plugin.
