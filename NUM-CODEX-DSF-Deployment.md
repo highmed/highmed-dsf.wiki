@@ -180,7 +180,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     * Add the NUM-CODEX data transfer process plugin for data transfer to the GECCO Transfer Hub: [codex-process-data-transfer-0.3.4.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.3.4/codex-process-data-transfer-0.3.4.jar)  
     The NUM-CODEX process requires you to add the [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) to the folder `bpe/app/plugin`  
     For additional information on the NUM-CODEX data transfer process plugin see: [Process Description v0.3.4](https://github.com/num-codex/codex-processes-ap1/wiki/Process-Description-v0.3.4) and [Process Deployment and Configuration v0.3.4](https://github.com/num-codex/codex-processes-ap1/wiki/Process-Deployment-and-Configuration-v0.3.4)
-    *Make sure to add process config properties as defined in the release notes to /opt/bpe/app/conf/config.properties*  
+    *Make sure to add process config properties as defined in the process deplyoment and configuration description to /opt/bpe/app/conf/config.properties*  
     **The linked NUM-CODEX data transfer process plugin release might not be the latest one, make sure to use the latest release.**
 
 1. Start DSF BPE Server  
