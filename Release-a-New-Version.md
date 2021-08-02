@@ -4,6 +4,7 @@
 1. Create new release/x.y.z branch from develop
 1. Remove `-SNAPSHOT` from version in pom.xml files
 1. Change status from `draft` to `active` and update dates, verify versions in FHIR resources
+1. Update `version` and `date-released` in CITATION.cff 
 1. Create pull request (release/x.y.z -> main)
 1. Build release/x.y.z
 1. Build docker images and run manual tests in 3MeDIC/TTP test setup
