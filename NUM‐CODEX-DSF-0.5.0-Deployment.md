@@ -126,3 +126,26 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
             Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
             This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints here.  
             When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
+
+1. Start DSF FHIR Server  
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
+
+### DSF BPE Server
+1. Add Group/User  
+    Add group and user used by the DSF BPE java application. Ubuntu compatible commands below:
+    ```
+    sudo addgroup --gid 2202 bpe
+    sudo adduser --system --no-create-home --uid 2202 --gid 2202 bpe
+    ```
+1. Download and Extract Config Files  
+    Download prepared DSF BPE server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_bpe_0_5_0.tar.gz
+    ```
+    cd /opt
+    wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_bpe_0_5_0.tar.gz
+    sudo tar --same-owner -zxvf dsf_codex_bpe_0_5_0.tar.gz
+    ```
+    _The `tar` command will unpack the config files at `/opt/bpe` assuming you changed into the `/opt` directory._
+
+1. Verify that the `bpe` system user or group can write into the following folders
+   * `/opt/bpe/app/log`
+   * `/opt/bpe/app/last_event`
