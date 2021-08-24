@@ -77,3 +77,33 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 
 1. Verify that the `fhir` system user or group can write into the following folder
    * `/opt/fhir/app/log`
+
+1. Add certificates
+    * Add the server certificate (Certificate A) and the corresponding private-key to **/opt/fhir/secrets/**
+        * ssl_certificate_file.pem (chmod: 640, chown: root:docker)
+        * ssl_certificate_key_file.pem (chmod: 640 chown: root:docker)
+    * Add the client certificate (Certificate B) and the corresponding private-key to **/opt/fhir/secrets/**
+        * client_certificate.pem (chmod: 640 chown: root:docker)
+        * client_certificate_private_key.pem (chmod: 640 chown: root:docker)
+    * If the private key is encrypted, add a password file with the password as the only content to **/opt/fhir/secrets/**
+        * client_certificate_private_key.pem.password
+    * If the private key is not encrypted, remove the corresponding docker secret lines from the `docker-compose.yml` file
+        ```
+        L39:      - app_client_certificate_private_key.pem.password
+        ...
+        L56:      ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE: /run/secrets/app_client_certificate_private_key.pem.password
+        ...
+        L119:  app_client_certificate_private_key.pem.password:
+        L120:    file: ./secrets/client_certificate_private_key.pem.password
+        ```
+
+1. Modify database passwords
+    * **/opt/fhir/secrets/db_liquibase.password**
+        * Generate a random password (min. 32 characters recommended) and replace the content of the file.
+    * **/opt/fhir/secrets/db_user.password**
+        * Generate a random password (min. 16 characters recommended) and replace the content of the file.
+    * **/opt/fhir/secrets/db_user_permanent_delete.password**
+        * Generate a random password (min. 16 characters recommended) and replace the content of the file.
+
+1. Modify the docker-compose.yml file
+    * TODO
