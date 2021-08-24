@@ -151,3 +151,53 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 1. Verify that the `bpe` system user or group can write into the following folders
    * `/opt/bpe/log`
    * `/opt/bpe/last_event`
+
+1. Add certificates and Keys
+    * Add the client certificate (Certificate B) and the corresponding private-key to **/opt/fhir/secrets/**
+        * client_certificate.pem (chmod: 640 chown: root:docker)
+        * client_certificate_private_key.pem (chmod: 640 chown: root:docker)
+    * If the private key is encrypted, add a password file with the password as the only content to **/opt/fhir/secrets/**
+        * client_certificate_private_key.pem.password
+    * If the private key is not encrypted, remove the corresponding docker secret lines from the `docker-compose.yml` file
+        ```
+        L13:      - app_client_certificate_private_key.pem.password
+        ...
+        L41:      ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE: /run/secrets/app_client_certificate_private_key.pem.password
+        ...
+        L93:  app_client_certificate_private_key.pem.password:
+        L93:    file: ./secrets/client_certificate_private_key.pem.password
+
+        ```
+    * Add the CRR public-key used for asymmetrically encrypting the GECCO FHIR Bundles to **/opt/fhir/secrets/**
+        * crr_public_key.pem (chmod: 640 chown: root:docker)
+        * You ca download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
+
+1. Modify database passwords
+    * **/opt/fhir/secrets/db_liquibase.password**
+        * Generate a random password (min. 32 characters recommended) and replace the content of the file.
+    * **/opt/fhir/secrets/db_user.password**
+        * Generate a random password (min. 16 characters recommended) and replace the content of the file.
+    * **/opt/fhir/secrets/db_user_camunda.password**
+        * Generate a random password (min. 16 characters recommended) and replace the content of the file.
+
+1. Modify the docker-compose.yml file a set environment variables to the appropriate values
+    * **services -> app -> environment:**
+        * **ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE**: _TODO_ORGANIZATION_IDENTIFIER_  
+            Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
+        * **ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL**: https://__TODO_DSF_FRIR_SERVER_FQDN__/fhir  
+            Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `https://foo.bar.de/fhir`
+
+1. Start DSF BPE Server (without process plugins)  
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
+
+1. Verify DSF BPE Startup  
+    * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to download a Subscription resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
+
+    If you need to debug the TLS connection to your DSF FHIR server use for example:  
+    `docker run -it --rm alpine/openssl s_client your-fhir-server.fqdn:443`  
+    The command above should print the server certificate of your DSF FHIR server (certificate A) and end with a message like `[...]tlsv13 alert certificate required[...]`
+
+1. Stop DSF BPE Server  
+    Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
