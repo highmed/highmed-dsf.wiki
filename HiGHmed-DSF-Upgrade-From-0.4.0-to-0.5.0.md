@@ -1,1 +1,3 @@
+TLDR: Backup Certificates and Private-Keys from 0.4.0 for use in 0.5.0, install 0.5.0 using [NUM‐CODEX DSF 0.5.0 Deployment](NUM‐CODEX-DSF-0.5.0-Deployment)
+
 TODO HiGHmed DSF Upgrade From 0.4.0 to 0.5.0 ...
