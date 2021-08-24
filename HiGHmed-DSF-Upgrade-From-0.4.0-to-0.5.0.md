@@ -32,13 +32,13 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
         ```
 
 1. Delete or move the old docker-compose directory structures:
-    * On your DSF BPE server execute from `/opt/bpe`
-        ```
-        sudo mv /opt/fhir /opt/fhir_0.4.0
-        ```
-    * On your DSF FHIR server execute from `/opt/fhir`
+    * On your DSF BPE server execute
         ```
         sudo mv /opt/bpe /opt/bpe_0.4.0
+        ```
+    * On your DSF FHIR server execute
+        ```
+        sudo mv /opt/fhir/opt/fhir_0.4.0
         ```
 
 ## Install 0.5.0
