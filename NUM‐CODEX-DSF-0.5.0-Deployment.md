@@ -1,4 +1,4 @@
-This setup guide uses pre-build docker images for DSF Version 0.4.0. This guide is not suitable for HiGHmed organizations.
+This setup guide uses pre-build docker images for DSF Version 0.5.0. This guide is not suitable for HiGHmed organizations.
 
 ## Prerequisites
 ### Virtual Machines
@@ -44,7 +44,7 @@ Here is a quick overview of the expected network setup. Connections to the fTTP 
 
 
 ### On-Boarding Excel Spreadsheet
-Your are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub.
+You are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub.
 
 ## Setup
 ### Prepare Certificates
@@ -79,7 +79,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 1. Verify that the `fhir` system user or group can write into the following folder
    * `/opt/fhir/app/log`
 
-1. Add certificates
+1. Add certificates and keys
     * Add the server certificate (Certificate A) and the corresponding private-key to **/opt/fhir/secrets/**
         * ssl_certificate_file.pem (chmod: 640, chown: root:docker)
         * ssl_certificate_key_file.pem (chmod: 640 chown: root:docker)
@@ -114,7 +114,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * **ORG_HIGHMED_DSF_FHIR_SERVER_BASE_URL**: https://_TODO_DSF_FRIR_SERVER_EXTERNAL_FQDN_/fhir  
             Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `https://foo.bar.de/fhir`
         * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE**: _TODO_ORGANIZATION_IDENTIFIER_  
-            Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
+            Set your Organizations DSF identifier, aka the shortest FQDN that resolves to the main homepage of the organization, e.g. hs-heilbronn.de
         * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_NAME**: _TODO_ORGANIZATION_NAME_  
             Set your Organizations official name, e.g. Hochschule Heilbronn
         * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_THUMBPRINT**: _TODO_CLIENT_CERTIFICATE_THUMBPRINT_  
@@ -128,7 +128,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
             This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints here.  
             When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
 
-1. Start DSF FHIR Server  
+1. Start the DSF FHIR Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 ### DSF BPE Server
@@ -152,7 +152,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
    * `/opt/bpe/log`
    * `/opt/bpe/last_event`
 
-1. Add certificates and Keys
+1. Add certificates and keys
     * Add the client certificate (Certificate B) and the corresponding private-key to **/opt/fhir/secrets/**
         * client_certificate.pem (chmod: 640 chown: root:docker)
         * client_certificate_private_key.pem (chmod: 640 chown: root:docker)
@@ -170,7 +170,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         ```
     * Add the CRR public-key used for asymmetrically encrypting the GECCO FHIR Bundles to **/opt/fhir/secrets/**
         * crr_public_key.pem (chmod: 640 chown: root:docker)
-        * You ca download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
+        * You can download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
 
 1. Modify database passwords
     * **/opt/fhir/secrets/db_liquibase.password**
@@ -187,23 +187,23 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * **ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL**: https://__TODO_DSF_FRIR_SERVER_FQDN__/fhir  
             Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `https://foo.bar.de/fhir`
 
-1. Start DSF BPE Server (without process plugins)  
+1. Start the DSF BPE Server (without process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
 1. Verify DSF BPE Startup  
     * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
-    * Check that the BPE was able to download a Subscription resources from the DSF FHIR server during startup.
+    * Check that the BPE was able to download a Subscription resource from the DSF FHIR server during startup.
     * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
 
     If you need to debug the TLS connection to your DSF FHIR server use for example:  
     `docker run -it --rm alpine/openssl s_client your-fhir-server.fqdn:443`  
     The command above should print the server certificate of your DSF FHIR server (certificate A) and end with a message like `[...]tlsv13 alert certificate required[...]`
 
-1. Stop DSF BPE Server  
+1. Stop the DSF BPE Server  
     * Hit Ctrl-C to close log
     * Stop using: `docker-compose stop`
 
-1. Add the following DSF BPE process plugins, instructions on how to configure the plugin, see release notes.
+1. Add the following DSF BPE process plugins, for instructions on how to configure the plugin, see release notes.
     * **num-codex / codex-processes-ap1** version 0.4.0 or latest if exists:  
         https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.3.4
     * **highmed / highmed-processes / ping** version 0.5.0 or latest if exists:  
