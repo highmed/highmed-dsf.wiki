@@ -33,7 +33,7 @@ For additional information on the network setup see [Network-and-Architecture](N
 * The DSF FHIR server needs to be accessible via the internet and able to access the internet without TLS interception.
 * The BPE FHIR server should only be accessible by the internal network and able to access your DSF FHIR server via its external FQDN and the internet without TLS interception.
 
-Here is a quick overview of the expected network setup, connections to the fTTP and the local GECCO FHIR server are not listed:
+Here is a quick overview of the expected network setup. Connections to the fTTP and the local GECCO FHIR server are not listed:
 
 | Source                        | Target                        | Port | Protocol   |
 | ----------------------------- | ----------------------------- | ---- | ---------- |
@@ -106,7 +106,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     * **/opt/fhir/secrets/db_user_permanent_delete.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
-1. Modify the docker-compose.yml file a set environment variables to the appropriate values
+1. Modify the docker-compose.yml file and set environment variables to the appropriate values
     * **services -> proxy -> environment:**
         * **HTTPS_SERVER_NAME_PORT**: __TODO_DSF_FRIR_SERVER_EXTERNAL_FQDN:443__
             Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `foo.bar.de:443`
@@ -180,7 +180,7 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     * **/opt/fhir/secrets/db_user_camunda.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
-1. Modify the docker-compose.yml file a set environment variables to the appropriate values
+1. Modify the docker-compose.yml file and set environment variables to the appropriate values
     * **services -> app -> environment:**
         * **ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE**: _TODO_ORGANIZATION_IDENTIFIER_  
             Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
