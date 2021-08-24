@@ -201,4 +201,5 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     The command above should print the server certificate of your DSF FHIR server (certificate A) and end with a message like `[...]tlsv13 alert certificate required[...]`
 
 1. Stop DSF BPE Server  
-    Stop using: `docker-compose stop` (Ctrl-C will close log, but not stop container)
+    * Hit Ctrl-C to close log
+    * Stop using: `docker-compose stop`
