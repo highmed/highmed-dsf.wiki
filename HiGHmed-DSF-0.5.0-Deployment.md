@@ -1,4 +1,5 @@
-This setup guide uses pre-build docker images for DSF Version 0.5.0. This guide is **only** suitable for HiGHmed organizations. If you are not a member of HiGHmed, see [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.0-Deployment).
+This setup guide uses pre-build docker images for DSF Version 0.5.0. This guide is **only** suitable for HiGHmed organizations.  
+If you are not a member of HiGHmed, see [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.0-Deployment).
 
 ## Prerequisites
 ### Virtual Machines
