@@ -106,19 +106,23 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
 1. Modify the docker-compose.yml file a set environment variables to the appropriate values
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_BASE_URL**: https://_TODO_DSF_FRIR_SERVER_EXTERNAL_FQDN_/fhir  
-        Set youf FHIR servers external FQDN, e.g. `foo.bar.de`
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE**: _TODO_ORGANIZATION_IDENTIFIER_  
-        Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_NAME**: _TODO_ORGANIZATION_NAME_  
-        Set your Organizations official name, e.g. Hochschule Heilbronn
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_THUMBPRINT**: _TODO_CLIENT_CERTIFICATE_THUMBPRINT_  
-        Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
-        Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the hash.
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
-        Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
-        This parameter is a comma separated list (ab12...37ff,f3a2...bb22), you can add additional client certificate thumbprints for example the thumbprint of your (the admin) personal DFN PKI S/MIME certificate, to access the DSF FHIR servers REST interface.
-    * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS_PERMANENT_DELETE**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
-        Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
-        This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints here.  
-        When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
+    * **services -> proxy -> environment:**
+        * **HTTPS_SERVER_NAME_PORT**: __TODO_DSF_FRIR_SERVER_EXTERNAL_FQDN:443__
+            Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `foo.bar.de:443`
+    * **services -> app -> environment:**
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_BASE_URL**: https://_TODO_DSF_FRIR_SERVER_EXTERNAL_FQDN_/fhir  
+            Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `https://foo.bar.de/fhir`
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE**: _TODO_ORGANIZATION_IDENTIFIER_  
+            Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_NAME**: _TODO_ORGANIZATION_NAME_  
+            Set your Organizations official name, e.g. Hochschule Heilbronn
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_ORGANIZATION_THUMBPRINT**: _TODO_CLIENT_CERTIFICATE_THUMBPRINT_  
+            Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
+            Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the hash.
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
+            Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
+            This parameter is a comma separated list (ab12...37ff,f3a2...bb22), you can add additional client certificate thumbprints for example the thumbprint of your (the admin) personal DFN PKI S/MIME certificate, to access the DSF FHIR servers REST interface.
+        * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS_PERMANENT_DELETE**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
+            Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
+            This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints here.  
+            When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
