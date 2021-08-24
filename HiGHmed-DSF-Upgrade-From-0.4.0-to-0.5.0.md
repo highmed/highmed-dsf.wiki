@@ -22,12 +22,11 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
 
 ## Remove 0.4.0
 1. Shutdown and remove the docker containers:
-    * Execute from `/opt/bpe`
+    * On your DSF BPE server execute from `/opt/bpe`
         ```
         docker-compose down
-
         ```
-    * Execute from `/opt/fhir`
+    * On your DSF FHIR server execute from `/opt/fhir`
         ```
         docker-compose down
         ```
