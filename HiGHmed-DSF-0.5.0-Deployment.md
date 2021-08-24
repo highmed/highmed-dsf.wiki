@@ -149,5 +149,5 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     _The `tar` command will unpack the config files at `/opt/bpe` assuming you changed into the `/opt` directory._
 
 1. Verify that the `bpe` system user or group can write into the following folders
-   * `/opt/bpe/app/log`
-   * `/opt/bpe/app/last_event`
+   * `/opt/bpe/log`
+   * `/opt/bpe/last_event`
