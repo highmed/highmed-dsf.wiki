@@ -67,7 +67,8 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     ```
 
 1. Download and Extract Config Files  
-    Download prepared DSF FHIR server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_fhir_0_5_0.tar.gz
+    Download prepared DSF FHIR server config files and folder structure from  
+    https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_fhir_0_5_0.tar.gz
     ```
     cd /opt
     wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_fhir_0_5_0.tar.gz
@@ -138,7 +139,8 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
     sudo adduser --system --no-create-home --uid 2202 --gid 2202 bpe
     ```
 1. Download and Extract Config Files  
-    Download prepared DSF BPE server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_bpe_0_5_0.tar.gz
+    Download prepared DSF BPE server config files and folder structure from  
+    https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_bpe_0_5_0.tar.gz
     ```
     cd /opt
     wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_bpe_0_5_0.tar.gz
