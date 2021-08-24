@@ -45,3 +45,35 @@ Here is a quick overview of the expected network setup, connections to the fTTP 
 
 ### On-Boarding Excel Spreadsheet
 Your are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub.
+
+## Setup
+### Prepare Certificates
+1. Certificate with DFN PKI Profile 'Web Server' (certificate A)  
+    _This certificate will be used as the DSF FHIR servers server certificate (ssl_certificate_file.pem, ssl_certificate_key_file.pem)_
+    * Store PEM encoded certificate as `ssl_certificate_file.pem`
+    * Store not encrypted, PEM encoded private-key as `ssl_certificate_key_file.pem`
+
+1. Certificate with DFN PKI Profile '802.1X Client' (certificate B)  
+    _This certificate will be used as the DSF BPE servers client certificate (client_certificate.pem, client_certificate_private_key.pem) as well as the DSF FHIR servers client certificate (client_certificate.pem, client_certificate_private_key.pem)_
+    * Store PEM encoded certificate as `client_certificate.pem`
+    * Store encrypted or not encrypted, PEM encoded private-key as `client_certificate_private_key.pem`
+
+### DSF FHIR Server
+1. Add Group/User  
+    Add group and user used by the DSF FHIR java application. Ubuntu compatible commands below:
+    ```
+    sudo addgroup --gid 2101 fhir
+    sudo adduser --system --no-create-home --uid 2101 --gid 2101 fhir
+    ```
+
+1. Download and Extract Config Files  
+    Download prepared DSF FHIR server config files and folder structure from https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_fhir_0_5_0.tar.gz
+    ```
+    cd /opt
+    wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_fhir_0_5_0.tar.gz
+    sudo tar --same-owner -zxvf dsf_codex_fhir_0_5_0.tar.gz
+    ```
+    _The `tar` command will unpack the config files at `/opt/fhir` assuming you changed into the `/opt` directory._
+
+1. Verify that the `fhir` system user or group can write into the following folder
+   * `/opt/fhir/app/log`
