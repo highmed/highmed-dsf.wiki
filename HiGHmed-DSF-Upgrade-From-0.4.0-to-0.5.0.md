@@ -43,4 +43,3 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
 
 ## Install 0.5.0
 Follow the [HiGHmed DSF 0.5.0 deployment](HiGHmed-DSF-0.5.0-Deployment) guide.
-
