@@ -20,7 +20,18 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
 ### Organization-Identifier
 * Write down your DSF organizations identifier value (aka the shortest FQDN that resolves the main homepage of your organization) as well as the name of your organization from the FHIR bundle at `/opt/fhir/app/conf/bundle.xml`.
 
-## Delete old files
+## Remove 0.4.0
+1. Shutdown and remove the docker containers:
+    * Execute from `/opt/bpe`
+        ```
+        docker-compose down
+
+        ```
+    * Execute from `/opt/fhir`
+        ```
+        docker-compose down
+        ```
+
 Delete or rename the old `/opt/fhir` and `/opt/bpe/` folder.
 
 ## Install
