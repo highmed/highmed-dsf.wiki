@@ -151,3 +151,4 @@ Your are required to fill out the on-boarding Excel spreadsheet, provided with t
 1. Verify that the `bpe` system user or group can write into the following folders
    * `/opt/bpe/log`
    * `/opt/bpe/last_event`
+   * `/opt/bpe/psn`
