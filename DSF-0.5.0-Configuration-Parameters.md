@@ -1,4 +1,6 @@
 # DSF FHIR
+Please note: Additional parameter (not listed here) are used to define elements of the external FHIR bundle.
+
 ### ORG_HIGHMED_DSF_FHIR_DB_URL  
 Property: org.highmed.dsf.fhir.db.url  
 Description: TODO  
