@@ -9,6 +9,7 @@
 1. Create pull request (release/x.y.z -> main)
 1. Build release/x.y.z
 1. Build docker images and run manual tests in 3MeDIC/TTP test setup
+1. Execute [trivy](https://aquasecurity.github.io/trivy/) and check CVEs for the docker images.
 1. Merge release/x.y.z into main
 1. Tag and push main
 1. Build main
