@@ -78,7 +78,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
     _The `tar` command will unpack the config files at `/opt/fhir` assuming you changed into the `/opt` directory._
 
 1. Verify that the `fhir` system user or group can write into the following folder
-   * `/opt/fhir/app/log`
+   * `/opt/fhir/log`
 
 1. Add certificates and keys
     * Add the server certificate (Certificate A) and the corresponding private-key to **/opt/fhir/secrets/**
