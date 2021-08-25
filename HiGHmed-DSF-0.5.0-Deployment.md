@@ -128,6 +128,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
             Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
             This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints here.  
             When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
+        * For additional environment variables, see [DSF 0.5.0 configuration parameters](DSF-0.5.0-Configuration-Parameters#dsf-fhir)
 
 1. Start the DSF FHIR Server  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
@@ -188,6 +189,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
             Set your Organizations DSF identifier, aka the shortest FQDN that resolves the main homepage of the organization, e.g. hs-heilbronn.de
         * **ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL**: https://__TODO_DSF_FRIR_SERVER_FQDN__/fhir  
             Set your FHIR servers external FQDN, e.g. `foo.bar.de` -> `https://foo.bar.de/fhir`
+        * For additional environment variables, see [DSF 0.5.0 configuration parameters](DSF-0.5.0-Configuration-Parameters#dsf-bpe)
 
 1. Start the DSF BPE Server (without process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
