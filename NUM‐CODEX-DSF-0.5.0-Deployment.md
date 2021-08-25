@@ -45,7 +45,7 @@ Here is a quick overview of the expected network setup. Connections to the fTTP 
 
 
 ### On-Boarding Excel Spreadsheet
-You are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub.
+You are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub. If the GECCO Transfer Hub already received and validated your On-Boarding Excel Spreadsheet and you do not have to change any information, you can skip this step.
 
 ## Setup
 ### Prepare Certificates
