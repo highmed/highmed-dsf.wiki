@@ -107,7 +107,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
     * **/opt/fhir/secrets/db_user_permanent_delete.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
-    **Caution!** Editors like nano will add a `LF` (hex `0A`) character ad the end of the last line. Make sure this `LF` character does not exist, for example by starting nano with `nano -L db_liquibase.password`. If you want to check that your file does not end with a `LF` character, use `xxd db_liquibase.password` to look at a hexdump of the file.
+    **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that all password files do not end with the `LF` character. For example by starting nano with `nano -L db_liquibase.password`. If you want to check that a file does not end with an `LF` (hex `0A`) character, use `xxd db_liquibase.password` to look at a hexdump of the file.
 
 1. Modify the docker-compose.yml file and set environment variables to the appropriate values
     * **services -> proxy -> environment:**
@@ -187,7 +187,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
     * **/opt/fhir/secrets/db_user_camunda.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
-    **Caution!** Editors like nano will add a `LF` (hex `0A`) character ad the end of the last line. Make sure this `LF` character does not exist, for example by starting nano with `nano -L db_liquibase.password`. If you want to check that your file does not end with a `LF` character, use `xxd db_liquibase.password` to look at a hexdump of the file.
+    **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that all password files do not end with the `LF` character. For example by starting nano with `nano -L db_liquibase.password`. If you want to check that a file does not end with an `LF` (hex `0A`) character, use `xxd db_liquibase.password` to look at a hexdump of the file.
 
 1. Modify the docker-compose.yml file and set environment variables to the appropriate values
     * **services -> app -> environment:**
