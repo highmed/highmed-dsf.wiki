@@ -17,6 +17,7 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
     ```
     openssl pkcs12 -in client_certificate.p12 -out client_certificate.pem -nokeys -clcerts
     ```
+    **Caution! The commands above add lines in the beginning of the files that need to be removed, make sure both pem files start with** `-----BEGIN`...
 ### Organization-Identifier
 * Write down your DSF organizations identifier value (aka the shortest FQDN that resolves the main homepage of your organization) as well as the name of your organization from the FHIR bundle at `/opt/fhir/app/conf/bundle.xml`.
 
