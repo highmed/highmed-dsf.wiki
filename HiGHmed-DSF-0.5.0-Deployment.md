@@ -216,7 +216,6 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
 1. Add the following DSF BPE process plugins, for instructions on how to configure the plugin, see release notes.
     * **num-codex / codex-processes-ap1** version 0.4.0 or later:  
         https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.4.0  
-        _Version 0.4.0 will be released shortly_
     * **highmed / highmed-processes / feasibility** version 0.5.0 or later:  
         https://github.com/highmed/highmed-processes/releases/tag/v0.5.0
     * **highmed / highmed-processes / local-services** version 0.5.0 or later:  
