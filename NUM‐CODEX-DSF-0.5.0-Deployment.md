@@ -157,10 +157,10 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
    * `/opt/bpe/last_event`
 
 1. Add certificates and keys
-    * Add the client certificate (Certificate B) and the corresponding private-key to **/opt/fhir/secrets/**
+    * Add the client certificate (Certificate B) and the corresponding private-key to **/opt/bpe/secrets/**
         * client_certificate.pem (chmod: 440 chown: bpe:docker)
         * client_certificate_private_key.pem (chmod: 440 chown: bpe:docker)
-    * If the private key is encrypted, add a password file with the password as the only content to **/opt/fhir/secrets/**
+    * If the private key is encrypted, add a password file with the password as the only content to **/opt/bpe/secrets/**
         * client_certificate_private_key.pem.password
     * If the private key is not encrypted, remove the corresponding docker secret lines from the `docker-compose.yml` file
         ```
@@ -172,8 +172,8 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
         L93:    file: ./secrets/client_certificate_private_key.pem.password
 
         ```
-    * Add the CRR public-key used for asymmetrically encrypting the GECCO FHIR Bundles to **/opt/fhir/secrets/**
-        * crr_public_key.pem (chmod: 640 chown: root:docker)
+    * Add the CRR public-key used for asymmetrically encrypting the GECCO FHIR Bundles to **/opt/bpe/secrets/**
+        * crr_public_key.pem (chmod: 440 chown: bpe:docker)
         * You can download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
 
 1. Modify database passwords
