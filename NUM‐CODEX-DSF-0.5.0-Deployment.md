@@ -218,3 +218,6 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
         _Version 0.4.0 will be released shortly_
     * **highmed / highmed-processes / ping** version 0.5.0 or later:  
         https://github.com/highmed/highmed-processes/releases/tag/v0.5.0
+
+1. Start the DSF BPE Server (with process plugins)  
+    Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
