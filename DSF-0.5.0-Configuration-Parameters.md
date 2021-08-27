@@ -268,7 +268,7 @@ Example: TODO
 ### ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL  
 Property: org.highmed.dsf.bpe.fhir.server.base.url  
 Description: TODO  
-Example: TODO  
+Example: `https://foo.bar.baz/fhir`  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_TIMEOUT_READ  
 Property: org.highmed.dsf.bpe.fhir.client.local.timeout.read  
