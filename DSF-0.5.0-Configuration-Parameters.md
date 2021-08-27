@@ -4,7 +4,23 @@ Please note: Additional parameter (not listed here) are used to define elements 
 ### ORG_HIGHMED_DSF_FHIR_DB_URL  
 Property: org.highmed.dsf.fhir.db.url  
 Description: TODO  
+Example: `jdbc:postgresql://db/fhir`  
+
+### ORG_HIGHMED_DSF_FHIR_DB_USER_USERNAME  
+Property: org.highmed.dsf.fhir.db.liquibase.username  
+Description: TODO  
+Default value: `liquibase_user`  
+
+### ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD  
+Property: org.highmed.dsf.fhir.db.liquibase.password  
+Description: TODO  
 Example: TODO  
+
+### ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD_FILE  
+Property: org.highmed.dsf.fhir.db.liquibase.password  
+Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD](#ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD) via docker secret file.  
+Example: `/run/secrets/db_liquibase.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_USERNAME  
 Property: org.highmed.dsf.fhir.db.user.username  
@@ -19,7 +35,7 @@ Example: TODO
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD_FILE  
 Property: org.highmed.dsf.fhir.db.user.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD](#ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD) via docker secret file.  
-Example: TODO  
+Example: `/run/secrets/db_user.password`  
 **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_USERNAME  
@@ -35,13 +51,13 @@ Example: TODO
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD_FILE  
 Property: org.highmed.dsf.fhir.db.user.permanent.delete.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD](#ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD) via docker secret file.  
-Example: TODO  
+Example: `/run/secrets/db_user_permanent_delete.password`  
 **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_SERVER_BASE_URL  
 Property: org.highmed.dsf.fhir.server.base.url  
 Description: TODO  
-Example: TODO  
+Example: `https://foo.bar.baz/fhir`  
 
 ### ORG_HIGHMED_DSF_FHIR_SERVER_PAGE_COUNT  
 Property: org.highmed.dsf.fhir.server.page.count  
@@ -136,7 +152,23 @@ Default: _optional parameter, not set by default_
 ### ORG_HIGHMED_DSF_BPE_DB_URL  
 Property: org.highmed.dsf.bpe.db.url  
 Description: TODO  
+Example: `jdbc:postgresql://db/bpe`  
+
+### ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_USERNAME  
+Property: org.highmed.dsf.bpe.db.liquibase.username  
+Description: TODO  
+Default value: `liquibase_user`  
+
+### ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD  
+Property: org.highmed.dsf.bpe.db.liquibase.password  
+Description: TODO  
 Example: TODO  
+
+### ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD_FILE  
+Property: org.highmed.dsf.bpe.db.liquibase.password  
+Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD](#ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD) via docker secret file.  
+Example: `/run/secrets/db_liquibase.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_DB_USER_USERNAME  
 Property: org.highmed.dsf.bpe.db.user.username  
