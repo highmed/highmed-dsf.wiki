@@ -106,8 +106,9 @@ Default value: `2000`
 
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_URL  
 Property: org.highmed.dsf.fhir.client.proxy.url  
-Description: TODO  
+Description: Forward proxy to use when connecting to webservice REST interfaces of DSF FHIR servers at remote organizations for the purpose of reference validation via `HTTP HEAD` calls.  
 Default: _optional parameter, not set by default_  
+Example: `http://proxy.foo.bar:8080`  
 
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_USERNAME  
 Property: org.highmed.dsf.fhir.client.proxy.username  
@@ -212,8 +213,9 @@ Default value: `5000`
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_URL  
 Property: org.highmed.dsf.bpe.fhir.client.remote.proxy.url  
-Description: TODO  
+Description: Forward proxy to use when connecting to webservice REST interfaces of DSF FHIR servers at remote organizations.  
 Default: _optional parameter, not set by default_  
+Example: `http://proxy.foo.bar:8080`  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_USERNAME  
 Property: org.highmed.dsf.bpe.fhir.client.remote.proxy.username  
@@ -248,8 +250,9 @@ Default value: `2000`
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_URL  
 Property: org.highmed.dsf.bpe.fhir.client.local.proxy.url  
-Description: TODO  
+Description: Forward proxy to use when connecting to the local DSF FHIR servers webservice REST interface.  
 Default: _optional parameter, not set by default_  
+Example: `http://proxy.foo.bar:8080`  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_USERNAME  
 Property: org.highmed.dsf.bpe.fhir.client.local.proxy.username  
@@ -269,8 +272,9 @@ Example: TODO
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_URL  
 Property: org.highmed.dsf.bpe.fhir.client.local.websocket.proxy.url  
-Description: TODO  
+Description: Forward proxy to use when connecting to the local DSF FHIR servers websocket interface.  
 Default: _optional parameter, not set by default_  
+Example: `http://proxy.foo.bar:8080`  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_USERNAME  
 Property: org.highmed.dsf.bpe.fhir.client.local.websocket.proxy.username  
