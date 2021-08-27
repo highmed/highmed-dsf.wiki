@@ -167,10 +167,10 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
         ```
         L13:      - app_client_certificate_private_key.pem.password
         ...
-        L41:      ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE: /run/secrets/app_client_certificate_private_key.pem.password
+        L38:      ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE: /run/secrets/app_client_certificate_private_key.pem.password
         ...
-        L93:  app_client_certificate_private_key.pem.password:
-        L93:    file: ./secrets/client_certificate_private_key.pem.password
+        L90:  app_client_certificate_private_key.pem.password:
+        L91:    file: ./secrets/client_certificate_private_key.pem.password
         ```
     * Add the CRR public-key used for asymmetrically encrypting the GECCO FHIR Bundles to **/opt/bpe/secrets/**
         * crr_public_key.pem (chmod: 440 chown: bpe:docker)
