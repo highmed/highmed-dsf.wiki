@@ -6,7 +6,7 @@ Property: org.highmed.dsf.fhir.db.url
 Description: TODO  
 Example: `jdbc:postgresql://db/fhir`  
 
-### ORG_HIGHMED_DSF_FHIR_DB_USER_USERNAME  
+### ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_USERNAME  
 Property: org.highmed.dsf.fhir.db.liquibase.username  
 Description: TODO  
 Default value: `liquibase_user`  
