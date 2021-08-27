@@ -130,8 +130,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
             This parameter is a comma separated list (ab12...37ff,f3a2...bb22), you can add additional client certificate thumbprints for example the thumbprint of your (the admin) personal DFN PKI S/MIME certificate, to access the DSF FHIR servers REST interface.
         * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS_PERMANENT_DELETE**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
             Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
-            This parameter is a comma separated list (ab12...37ff,f3a2...bb22), usually it is not necessary to add additional thumbprints other than your client certificate (Certificate B) here.  
-            When a thumbprint is added to this list, a client using this thumbprint can permanently delete FHIR resource, the organizations client certificate (Certificate B) needs to be added here.
+            This parameter is a comma separated list e.g. `ab12...37ff,f3a2...bb22`. Usually it is not necessary to add additional thumbprints other than your client certificate (Certificate B) here. When a client uses a certificate with a thumbprint listed here, the client is allowed to permanently delete FHIR resources.
         * For additional environment variables, see [DSF 0.5.0 configuration parameters](DSF-0.5.0-Configuration-Parameters#dsf-fhir)
 
 1. Start the DSF FHIR Server  
