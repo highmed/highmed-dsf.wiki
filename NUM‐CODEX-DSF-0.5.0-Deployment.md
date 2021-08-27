@@ -127,7 +127,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
             Use `certtool --fingerprint --hash=sha512 --infile=client_certificate.pem` to generate the hash.
         * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
             Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
-            This parameter is a comma separated list (ab12...37ff,f3a2...bb22), you can add additional client certificate thumbprints for example the thumbprint of your (the admin) personal DFN PKI S/MIME certificate, to access the DSF FHIR servers REST interface.
+            This parameter is a comma separated list e.g. `ab12...37ff,f3a2...bb22`. You can add additional client certificate thumbprints for example the thumbprint of your (the admins) personal DFN PKI S/MIME certificate, to access the DSF FHIR servers REST interface.
         * **ORG_HIGHMED_DSF_FHIR_SERVER_USER_THUMBPRINTS_PERMANENT_DELETE**: _TODO_CLIENT_CERTIFICATE_THUMBPRINTS_  
             Set the SHA-512 Hash (lowercase hex) of your client certificate (Certificate B)  
             This parameter is a comma separated list e.g. `ab12...37ff,f3a2...bb22`. Usually it is not necessary to add additional thumbprints other than your client certificate (Certificate B) here. When a client uses a certificate with a thumbprint listed here, the client is allowed to permanently delete FHIR resources.
