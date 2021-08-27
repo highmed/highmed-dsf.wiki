@@ -20,7 +20,7 @@ Example: TODO
 Property: org.highmed.dsf.fhir.db.user.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD](#ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_USERNAME  
 Property: org.highmed.dsf.fhir.db.user.permanent.delete.username  
@@ -36,7 +36,7 @@ Example: TODO
 Property: org.highmed.dsf.fhir.db.user.permanent.delete.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD](#ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_SERVER_BASE_URL  
 Property: org.highmed.dsf.fhir.server.base.url  
@@ -92,7 +92,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.fhir.client.certificate.private.key.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD](#ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_TIMEOUT_READ  
 Property: org.highmed.dsf.fhir.client.timeout.read  
@@ -123,7 +123,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.fhir.client.proxy.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD](#ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_FHIR_SERVER_CORS_ORIGINS  
 Property: org.highmed.dsf.fhir.server.cors.origins  
@@ -151,7 +151,7 @@ Example: TODO
 Property: org.highmed.dsf.bpe.db.user.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD](#ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_USERNAME  
 Property: org.highmed.dsf.bpe.db.user.camunda.username  
@@ -167,7 +167,7 @@ Example: TODO
 Property: org.highmed.dsf.bpe.db.user.camunda.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD](#ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE  
 Property: org.highmed.dsf.bpe.fhir.server.organization.identifier.value  
@@ -198,7 +198,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.bpe.fhir.client.certificate.private.key.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_TIMEOUT_READ  
 Property: org.highmed.dsf.bpe.fhir.client.remote.timeout.read  
@@ -229,7 +229,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.bpe.fhir.client.remote.proxy.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL  
 Property: org.highmed.dsf.bpe.fhir.server.base.url  
@@ -265,7 +265,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.bpe.fhir.client.local.proxy.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_URL  
 Property: org.highmed.dsf.bpe.fhir.client.local.websocket.proxy.url  
@@ -286,7 +286,7 @@ Default: _optional parameter, not set by default_
 Property: org.highmed.dsf.bpe.fhir.client.local.websocket.proxy.password  
 Description: Alternative for setting [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
-**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file do not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_TASK_SUBSCRIPTION_SEARCH_PARAMETER  
 Property: org.highmed.dsf.bpe.fhir.task.subscription.search.parameter  
