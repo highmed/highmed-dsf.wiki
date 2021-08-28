@@ -11,13 +11,17 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
 * Backup your organizations client-certificate and the corresponding private-key from the DFN-PKI used in both the DSF FHIR and DSF BPE servers. If you do not have the original certificate.pem and private_key.pem files, but only the generated p12 file. You can extract the client-certificate and private-key from the p12 file.
     To extract the private-key not encrypted:
     ```
-    openssl pkcs12 -in client_certificate.p12 -out client_certificate_private_key.pem -nodes -nocerts
+    openssl pkcs12 -in client_certificate.p12 -nocerts -nodes | \
+    openssl pkcs8 -topk8 -v2 aes-128-cbc -v2prf hmacWithSHA256 -out client_certificate_private_key.pem
     ```
+    The command above will ask for the password to the p12 file as well as a password to encrypt the key inside the new pem file.
+
     To extract the client-certificate:
     ```
-    openssl pkcs12 -in client_certificate.p12 -out client_certificate.pem -nokeys -clcerts
+    openssl pkcs12 -in client_certificate.p12 -nokeys -clcerts | openssl x509 -out client_certificate.pem
     ```
-    **Caution! The commands above add lines in the beginning of the files that need to be removed, make sure both pem files start with** `-----BEGIN` ...
+    The command above will ask for the password to the p12
+
 ### Organization-Identifier
 * Write down your DSF organizations identifier value (aka the shortest FQDN that resolves the main homepage of your organization) as well as the name of your organization from the FHIR bundle at `/opt/fhir/app/conf/bundle.xml`.
 
