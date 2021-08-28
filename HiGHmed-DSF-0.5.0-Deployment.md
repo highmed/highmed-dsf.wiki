@@ -226,5 +226,5 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
 1. Start the DSF BPE Server (with process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
-1. Request Allow-List upload from HiGHmed TTP
+1. Request Allow-List upload from HiGHmed TTP  
     The Allow-List upload is needed in order to execute HiGHmed and NUM-CODEX processes.
