@@ -20,7 +20,7 @@ Upgrading the DSF from 0.4.0 to 0.5.0 is essentially equivalent to a fresh insta
     ```
     openssl pkcs12 -in client_certificate.p12 -nokeys -clcerts | openssl x509 -out client_certificate.pem
     ```
-    The command above will ask for the password to the p12
+    The command above will ask for the password to the p12 file.
 
 ### Organization-Identifier
 * Write down your DSF organizations identifier value (aka the shortest FQDN that resolves the main homepage of your organization) as well as the name of your organization from the FHIR bundle at `/opt/fhir/app/conf/bundle.xml`.
