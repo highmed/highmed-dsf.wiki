@@ -14,6 +14,7 @@ Default value: `liquibase_user`
 ### ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD  
 Property: org.highmed.dsf.fhir.db.liquibase.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD_FILE](#ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD_FILE  
@@ -30,6 +31,7 @@ Default value: `fhir_server_user`
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD  
 Property: org.highmed.dsf.fhir.db.user.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD_FILE](#ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD_FILE  
@@ -46,6 +48,7 @@ Default value: `fhir_server_permanent_delete_user`
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD  
 Property: org.highmed.dsf.fhir.db.user.permanent.delete.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD_FILE](#ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_FHIR_DB_USER_PERMANENT_DELETE_PASSWORD_FILE  
@@ -102,6 +105,7 @@ Example: TODO
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD  
 Property: org.highmed.dsf.fhir.client.certificate.private.key.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE](#ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE  
@@ -134,6 +138,7 @@ Default: _optional parameter, not set by default_
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD  
 Property: org.highmed.dsf.fhir.client.proxy.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD_FILE](#ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_FHIR_CLIENT_PROXY_PASSWORD_FILE  
@@ -162,6 +167,7 @@ Default value: `liquibase_user`
 ### ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD  
 Property: org.highmed.dsf.bpe.db.liquibase.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD_FILE  
@@ -178,6 +184,7 @@ Default value: `bpe_server_user`
 ### ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD  
 Property: org.highmed.dsf.bpe.db.user.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD_FILE  
@@ -194,6 +201,7 @@ Default value: `camunda_server_user`
 ### ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD  
 Property: org.highmed.dsf.bpe.db.user.camunda.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD_FILE).  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_BPE_DB_USER_CAMUNDA_PASSWORD_FILE  
@@ -225,6 +233,7 @@ Example: TODO
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD  
 Property: org.highmed.dsf.bpe.fhir.client.certificate.private.key.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE  
@@ -257,6 +266,7 @@ Default: _optional parameter, not set by default_
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD  
 Property: org.highmed.dsf.bpe.fhir.client.remote.proxy.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_REMOTE_PROXY_PASSWORD_FILE  
@@ -294,6 +304,7 @@ Default: _optional parameter, not set by default_
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD  
 Property: org.highmed.dsf.bpe.fhir.client.local.proxy.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_PROXY_PASSWORD_FILE  
@@ -316,6 +327,7 @@ Default: _optional parameter, not set by default_
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD  
 Property: org.highmed.dsf.bpe.fhir.client.local.websocket.proxy.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD_FILE](#ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_CLIENT_LOCAL_WEBSOCKET_PROXY_PASSWORD_FILE  
