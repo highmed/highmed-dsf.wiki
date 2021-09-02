@@ -28,15 +28,15 @@ Upgrading the DSF from 0.5.0 to 0.5.1 involes modifying the docker-compose.yml f
 
 1. Modify the DSF BPE docker-compose.yml file, replacting 0.5.0 with 0.5.1
     ```diff
-	@@ -1,7 +1,7 @@
-	version: '3.8'
-	services:
-	app:
-	-    image: ghcr.io/highmed/bpe:0.5.0
-	+    image: ghcr.io/highmed/bpe:0.5.1
-		restart: on-failure
-		secrets:
-		- db_liquibase.password
+    @@ -1,7 +1,7 @@
+     version: '3.8'
+     services:
+       app:
+    -    image: ghcr.io/highmed/bpe:0.5.0
+    +    image: ghcr.io/highmed/bpe:0.5.1
+         restart: on-failure
+         secrets:
+           - db_liquibase.password
 	```
 
 ## Upgrade the running containers
