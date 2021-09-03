@@ -1,5 +1,7 @@
 See [DSF 0.5.1 Configuration Parameters](DSF-0.5.1-Configuration-Parameters) for the latest release.
 
+***
+
 # DSF FHIR
 Please note: Additional parameter (not listed here) are used to define elements of the external FHIR bundle.
 
