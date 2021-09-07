@@ -1,4 +1,4 @@
-See [HiGHmed Install 0.5.1](HiGHmed-DSF-0.5.1-Deployment) for the latest release.
+See [HiGHmed Install 0.5.2](HiGHmed-DSF-0.5.2-Deployment) for the latest release.
 
 ***
 
