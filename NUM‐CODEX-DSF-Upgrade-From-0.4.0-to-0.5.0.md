@@ -1,4 +1,4 @@
-See [NUM-CODEX Upgrade from 0.4.0 to 0.5.1](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.1) for the latest release.
+See [NUM-CODEX Upgrade from 0.4.0 to 0.5.2](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.2) for the latest release.
 
 ***
 

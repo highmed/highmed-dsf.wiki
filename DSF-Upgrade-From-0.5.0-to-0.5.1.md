@@ -1,3 +1,7 @@
+See [NUM-CODEX Upgrade from 0.5.0 to 0.5.2](NUM‐CODEX-DSF-Upgrade-From-0.5.0-to-0.5.2) for the latest release.
+
+***
+
 **TLDR:** Upgrade to docker images `highmed/fhir_proxy:latest ghcr.io/highmed/fhir_proxy:0.5.1`, `highmed/fhir:latest ghcr.io/highmed/fhir:0.5.1` and `highmed/bpe:latest ghcr.io/highmed/bpe:0.5.1`.
 
 # Upgrading from 0.5.0

@@ -1,3 +1,7 @@
+See [NUM-CODEX Upgrade from 0.4.0 to 0.5.2](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.2) for the latest release.
+
+***
+
 **TLDR:** Backup your organization DSF identifier, certificates and private-keys, delete 0.4.0 and install 0.5.1 using [NUM‐CODEX DSF 0.5.1 Deployment](NUM‐CODEX-DSF-0.5.1-Deployment).
 
 This guide is not suitable for HiGHmed organizations. If you are a member of HiGHmed, see [HiGHmed Upgrade](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.1).
