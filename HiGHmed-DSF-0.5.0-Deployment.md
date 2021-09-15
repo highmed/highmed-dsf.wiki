@@ -180,11 +180,11 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
         * You can download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
 
 1. Modify database passwords
-    * **/opt/fhir/secrets/db_liquibase.password**
+    * **/opt/bpe/secrets/db_liquibase.password**
         * Generate a random password (min. 32 characters recommended) and replace the content of the file.
-    * **/opt/fhir/secrets/db_user.password**
+    * **/opt/bpe/secrets/db_user.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
-    * **/opt/fhir/secrets/db_user_camunda.password**
+    * **/opt/bpe/secrets/db_user_camunda.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
     **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that all password files do not end with the `LF` character. For example by starting nano with `nano -L db_liquibase.password`. If you want to check that a file does not end with an `LF` (hex `0A`) character, use `xxd db_liquibase.password` to look at a hexdump of the file.
