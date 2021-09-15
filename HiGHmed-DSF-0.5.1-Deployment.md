@@ -178,11 +178,11 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
         * You can download the 4096 Bit RSA PEM encoded public-key for the Test-Setup here: https://keys.num-codex.de/crr_public-key-pre-prod.pem
 
 1. Modify database passwords
-    * **/opt/fhir/secrets/db_liquibase.password**
+    * **/opt/bpe/secrets/db_liquibase.password**
         * Generate a random password (min. 32 characters recommended) and replace the content of the file.
-    * **/opt/fhir/secrets/db_user.password**
+    * **/opt/bpe/secrets/db_user.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
-    * **/opt/fhir/secrets/db_user_camunda.password**
+    * **/opt/bpe/secrets/db_user_camunda.password**
         * Generate a random password (min. 16 characters recommended) and replace the content of the file.
 
 1. Modify the docker-compose.yml file and set environment variables to the appropriate values
