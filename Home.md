@@ -7,10 +7,10 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * GMDS Conference 2020: [A Federated Record Linkage Algorithm for Secure Medical Data Sharing](https://youtu.be/bSEPqzxF8mM)
 
 ## Publications
-* H. Hund, R. Wettstein, C.M. Heidt, C. Fegeler, Executing Distributed Healthcare and Research Processes – The HiGHmed Data Sharing Framework, Stud Health Technol Inform, 278 (2021) 126-133, [doi:10.3233/SHTI210060](https://ebooks.iospress.nl/doi/10.3233/SHTI210060)
-* R. Wettstein, H. Hund, I. Kobylinski, C. Fegeler, O. Heinze, Feasibility Queries in Distributed Architectures – Concept and Implementation in HiGHmed, Stud Health Technol Inform, 278 (2021) 134-141, [doi:10.3233/SHTI210061](https://ebooks.iospress.nl/doi/10.3233/SHTI210061)
-* C.M. Heidt, H. Hund, C. Fegeler, A Federated Record Linkage Algorithm for Secure Medical Data Sharing, Stud Health Technol Inform, 278 (2021) 142-149, [doi:10.3233/SHTI210062](https://ebooks.iospress.nl/doi/10.3233/SHTI210062)
-* R. Wettstein, H. Hund, C. Fegeler, O. Heinze, Data Sharing in Distributed Architectures – Concept and Implementation in HiGHmed, submitted
+* H. Hund, R. Wettstein, C.M. Heidt, C. Fegeler, _Executing Distributed Healthcare and Research Processes – The HiGHmed Data Sharing Framework_, Stud Health Technol Inform, 278 (2021) 126-133, [doi:10.3233/SHTI210060](https://ebooks.iospress.nl/doi/10.3233/SHTI210060)
+* R. Wettstein, H. Hund, I. Kobylinski, C. Fegeler, O. Heinze, _Feasibility Queries in Distributed Architectures – Concept and Implementation in HiGHmed_, Stud Health Technol Inform, 278 (2021) 134-141, [doi:10.3233/SHTI210061](https://ebooks.iospress.nl/doi/10.3233/SHTI210061)
+* C.M. Heidt, H. Hund, C. Fegeler, _A Federated Record Linkage Algorithm for Secure Medical Data Sharing_, Stud Health Technol Inform, 278 (2021) 142-149, [doi:10.3233/SHTI210062](https://ebooks.iospress.nl/doi/10.3233/SHTI210062)
+* R. Wettstein, H. Hund, C. Fegeler, O. Heinze, _Data Sharing in Distributed Architectures – Concept and Implementation in HiGHmed_, Stud Health Technol Inform, 283 (2021) 111-118, [doi:10.3233/SHTI210548](https://ebooks.iospress.nl/doi/10.3233/SHTI210548)
 
 ## General Information
 * [Authentication: Client/Server Certificates](Authentication)
