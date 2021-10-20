@@ -1,3 +1,7 @@
+See [HiGHmed Upgrade from 0.4.0 to 0.5.3](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.3) for the latest release.
+
+***
+
 **TLDR:** Backup your organization DSF identifier, certificates and private-keys, delete 0.4.0 and install 0.5.2 using [HiGHmed DSF 0.5.2 Deployment](HiGHmed-DSF-0.5.2-Deployment).
 
 This guide is only suitable for HiGHmed organizations. If you are not a member of HiGHmed, see [NUM-CODEX Upgrade](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.2).

@@ -1,4 +1,4 @@
-See [HiGHmed Upgrade from 0.4.0 to 0.5.2](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.2) for the latest release.
+See [HiGHmed Upgrade from 0.4.0 to 0.5.3](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.3) for the latest release.
 
 ***
 

@@ -1,4 +1,4 @@
-See [NUM-CODEX Upgrade from 0.5.0 to 0.5.2](DSF-Upgrade-From-0.5.0-to-0.5.2) for the latest release.
+See [NUM-CODEX Upgrade from 0.5.x to 0.5.3](DSF-Upgrade-From-0.5.x-to-0.5.3) for the latest release.
 
 ***
 
