@@ -1,4 +1,4 @@
-See [DSF 0.5.2 Configuration Parameters](DSF-0.5.2-Configuration-Parameters) for the latest release.
+See [DSF 0.5.3 Configuration Parameters](DSF-0.5.3-Configuration-Parameters) for the latest release.
 
 ***
 
