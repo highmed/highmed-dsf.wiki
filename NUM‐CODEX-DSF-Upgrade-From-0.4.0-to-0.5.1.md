@@ -47,7 +47,7 @@ Upgrading the DSF from 0.4.0 to 0.5.1 is essentially equivalent to a fresh insta
         ```
     * On your DSF FHIR server execute
         ```
-        sudo mv /opt/fhir/opt/fhir_0.4.0
+        sudo mv /opt/fhir /opt/fhir_0.4.0
         ```
 
 ## Install 0.5.1
