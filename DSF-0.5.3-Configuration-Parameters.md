@@ -344,16 +344,6 @@ Property: org.highmed.dsf.bpe.fhir.task.subscription.retry.sleep
 Description: TODO  
 Default value: `5000`  
 
-### ORG_HIGHMED_DSF_BPE_MPI_WEBSERVICE_FACTORY_CLASS  
-Property: org.highmed.dsf.bpe.mpi.webservice.factory.class  
-Description: TODO  
-Default value: `org.highmed.mpi.client.stub.MasterPatientIndexClientStubFactory`  
-
-### ORG_HIGHMED_DSF_BPE_OPENEHR_WEBSERVICE_FACTORY_CLASS  
-Property: org.highmed.dsf.bpe.openehr.webservice.factory.class  
-Description: TODO  
-Default value: `org.highmed.openehr.client.stub.OpenEhrClientStubFactory`  
-
 ### ORG_HIGHMED_DSF_BPE_PROCESS_PLUGIN_DIRECTROY  
 Property: org.highmed.dsf.bpe.process.plugin.directroy  
 Description: TODO  
@@ -378,3 +368,94 @@ Default value: `-1`
 Property: org.highmed.dsf.bpe.process.fhir.server.retry.sleep  
 Description: TODO  
 Default value: `5000`  
+
+
+# MPI Client
+### ORG_HIGHMED_DSF_BPE_MPI_WEBSERVICE_FACTORY_CLASS  
+Property: org.highmed.dsf.bpe.mpi.webservice.factory.class 
+Description: TODO  
+Default value: `org.highmed.mpi.client.stub.MasterPatientIndexClientStubFactory`  
+Available value: `org.highmed.mpi.client.pdq.MasterPatientIndexClientPdqFactory`
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_HOST
+Property: org.highmed.dsf.bpe.mpi.pdq.host
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_PORT
+Property: org.highmed.dsf.bpe.mpi.pdq.port
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_TRUST_CERTIFICATES
+Property: org.highmed.dsf.bpe.mpi.pdq.trust.certificates 
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_CLIENT_CERTIFICATE
+Property: org.highmed.dsf.bpe.mpi.pdq.client.certificate  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_CLIENT_CERTIFICATE_PRIVATE_KEY
+Property: org.highmed.dsf.bpe.mpi.pdq.client.certificate.private.key
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_SENDER_APPLICATION
+Property: org.highmed.dsf.bpe.mpi.pdq.sender.application  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_SENDER_FACILITY
+Property: org.highmed.dsf.bpe.mpi.pdq.sender.facility 
+Description: TODO  
+Default value: _optional parameter, not set by default_   
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_RECEIVER_APPLICATION
+Property: org.highmed.dsf.bpe.mpi.pdq.receiver.application  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_RECEIVER_FACILITY 
+Property: org.highmed.dsf.bpe.mpi.pdq.receiver.facility  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_ASSIGNING_AUTHORITY_ID_NAMESPACE
+Property: org.highmed.dsf.bpe.mpi.pdq.assigning.authority.id.namespace  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_MPI_PDQ_ASSIGNING_AUTHORITY_ID_UNIVERSAL 
+Property: org.highmed.dsf.bpe.mpi.pdq.assigning.authority.id.universal 
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+
+# openEHR Client
+### ORG_HIGHMED_DSF_BPE_OPENEHR_WEBSERVICE_FACTORY_CLASS  
+Property: org.highmed.dsf.bpe.openehr.webservice.factory.class  
+Description: TODO  
+Default value: `org.highmed.openehr.client.stub.OpenEhrClientStubFactory`
+Available values: `org.highmed.openehr.client.impl.OpenEhrClientJerseyFactory`
+
+### ORG_HIGHMED_DSF_BPE_OPENEHR_JERSEY_BASE_URL
+Property: org.highmed.dsf.bpe.openehr.jersey.base.url  
+Description: TODO  
+Default value: _optional parameter, not set by default_   
+
+### ORG_HIGHMED_DSF_BPE_OPENEHR_JERSEY_BASICAUTH_USERNAME
+Property: org.highmed.dsf.bpe.openehr.jersey.basicauth.username
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_OPENEHR_JERSEY_BASICAUTH_PASSWORD_FILE
+Property: org.highmed.dsf.bpe.openehr.jersey.basicauth.password.file  
+Description: TODO  
+Default value: _optional parameter, not set by default_  
+
+### ORG_HIGHMED_DSF_BPE_OPENEHR_JERSEY_TRUST_CERTIFICATES 
+Property: org.highmed.dsf.bpe.openehr.jersey.trust.certificates  
+Description: TODO  
+Default value: _optional parameter, not set by default_ 
