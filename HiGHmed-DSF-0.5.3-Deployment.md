@@ -1,3 +1,7 @@
+See [HiGHmed Install 0.5.4](HiGHmed-DSF-0.5.4-Deployment) for the latest release.
+
+***
+
 This setup guide uses pre-build docker images for DSF Version 0.5.3. This guide is **only** suitable for HiGHmed organizations.  
 If you are not a member of HiGHmed, see [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.3-Deployment).
 

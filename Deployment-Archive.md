@@ -1,4 +1,42 @@
 # Deployment Archive
+Caution: Versions older than 0.5.4 are susceptible to CVE-2021-44228!
+
+## Version 0.5.3
+* [Configuration Parameters](DSF-0.5.3-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.3)
+* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.3)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.3-Deployment)
+* [HiGHmed Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.3)
+* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.3)
+* [HiGHmed Install](HiGHmed-DSF-0.5.3-Deployment)
+
+## Version 0.5.2
+* [Configuration Parameters](DSF-0.5.2-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.5.1](DSF-Upgrade-From-0.5.1-to-0.5.2)
+* [NUM-CODEX Upgrade from 0.5.0](DSF-Upgrade-From-0.5.0-to-0.5.2)
+* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.2)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.2-Deployment)
+* [HiGHmed Upgrade from 0.5.1](DSF-Upgrade-From-0.5.1-to-0.5.2)
+* [HiGHmed Upgrade from 0.5.0](DSF-Upgrade-From-0.5.0-to-0.5.2)
+* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.2)
+* [HiGHmed Install](HiGHmed-DSF-0.5.2-Deployment)
+
+## Version 0.5.1
+* [Configuration Parameters](DSF-0.5.1-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.5.0](DSF-Upgrade-From-0.5.0-to-0.5.1)
+* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.1)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.1-Deployment)
+* [HiGHmed Upgrade from 0.5.0](DSF-Upgrade-From-0.5.0-to-0.5.1)
+* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.1)
+* [HiGHmed Install](HiGHmed-DSF-0.5.1-Deployment)
+
+## Version 0.5.0
+* [Configuration Parameters](DSF-0.5.0-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.0)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.0-Deployment)
+* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.0)
+* [HiGHmed Install](HiGHmed-DSF-0.5.0-Deployment)
+
 ## Version 0.4.0
 ### Using Released Docker Images from the Github Registry
 * More information on the latest release and pre build docker images, can be found on the [release page](https://github.com/highmed/highmed-dsf/releases/latest)
