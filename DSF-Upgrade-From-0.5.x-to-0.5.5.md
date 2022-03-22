@@ -147,7 +147,7 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
      version: '3.8'
      services:
        app:
-    -    image: ghcr.io/highmed/bpe:0.5.4
+    -    image: ghcr.io/highmed/bpe:0.5.x
     +    image: ghcr.io/highmed/bpe:0.5.5
          restart: on-failure
          secrets:
