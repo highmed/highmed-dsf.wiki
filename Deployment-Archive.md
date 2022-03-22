@@ -1,6 +1,15 @@
 # Deployment Archive
 Caution: Versions older than 0.5.4 are susceptible to CVE-2021-44228!
 
+### Version 0.5.4
+* [Configuration Parameters](DSF-0.5.4-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.4)
+* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.4)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.4-Deployment)
+* [HiGHmed Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.4)
+* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.4)
+* [HiGHmed Install](HiGHmed-DSF-0.5.4-Deployment)
+
 ## Version 0.5.3
 * [Configuration Parameters](DSF-0.5.3-Configuration-Parameters)
 * [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.3)

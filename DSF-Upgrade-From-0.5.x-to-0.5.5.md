@@ -1,0 +1,169 @@
+# Upgrading from 0.5.x
+Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes replacing a few config files, modifying the docker-compose.yml files and recreating the containers.
+
+## Modify DSF FHIR Server Setup
+1. Download prepared DSF FHIR server config files and extract modified/missing files
+    * **Test NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_fhir_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_fhir_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_test_fhir_0_5_5.tar.gz --exclude fhir/docker-compose.yml --exclude fhir/secrets/*.password
+        ```
+    * **Test HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_test_fhir_0_5_5.tar.gz --exclude fhir/docker-compose.yml --exclude fhir/secrets/*.password
+        ```
+    * **Production NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_prod_fhir_0_5_5.tar.gz --exclude fhir/docker-compose.yml --exclude fhir/secrets/*.password
+        ```
+    * **Production HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_prod_fhir_0_5_5.tar.gz --exclude fhir/docker-compose.yml --exclude fhir/secrets/*.password
+        ```
+    The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`
+
+1. Delete not needed file
+    ```
+    sudo rm /opt/fhir/secrets/ssl_certificate_chain_file.pem
+    ```
+
+1. Modify the DSF FHIR docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.4
+    ```diff
+    @@ -1,7 +1,7 @@
+     version: '3.8'
+     services:
+       proxy:
+    -    image: ghcr.io/highmed/fhir_proxy:0.5.x
+    +    image: ghcr.io/highmed/fhir_proxy:0.5.5
+         restart: on-failure
+         ports:
+           - 127.0.0.1:80:80
+    @@ -27,7 +27,7 @@
+           - app
+    
+       app:
+    -    image: ghcr.io/highmed/fhir:0.5.x
+    +    image: ghcr.io/highmed/fhir:0.5.5
+         restart: on-failure
+         secrets:
+           - db_liquibase.password
+    @@ -46,7 +46,6 @@
+             source: ./log
+             target: /opt/fhir/log
+         environment:
+    -      EXTRA_JVM_ARGS: -Dlog4j2.formatMsgNoLookups=true
+           TZ: Europe/Berlin
+           ORG_HIGHMED_DSF_FHIR_DB_LIQUIBASE_PASSWORD_FILE: /run/secrets/db_liquibase.password
+           ORG_HIGHMED_DSF_FHIR_DB_USER_PASSWORD_FILE: /run/secrets/db_user.password
+    @@ -97,8 +96,26 @@
+         file: ./secrets/ssl_certificate_file.pem
+       ssl_certificate_key_file.pem:
+         file: ./secrets/ssl_certificate_key_file.pem
+    -  ssl_certificate_chain_file.pem:
+    -    file: ./secrets/ssl_certificate_chain_file.pem
+    +
+    +# uncomment certificate chain entry based on the CA that signed your DSF FHIR server certificate
+    +# e.g. the next two lines if your certificate was signed by DFN-Verein Global Issuing CA
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_DFN-Verein.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_D-TRUST_SSL_Class_3_CA_1_2009.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_GEANT_EV_ECC_CA_4.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_GEANT_EV_RSA_CA_4.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_GEANT_OV_ECC_CA_4.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_GEANT_OV_RSA_CA_4.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_Sectigo_ECC_Organization_Validation_Secure_Server_CA.pem
+    +#  ssl_certificate_chain_file.pem:
+    +#    file: ./secrets/ssl_certificate_chain_file_Sectigo_RSA_Organization_Validation_Secure_Server_CA.pem
+    +
+       ssl_ca_certificate_file.pem:
+         file: ./secrets/ssl_ca_certificate_file.pem
+       ssl_ca_dn_request_file.pem:
+    ```
+
+1. Uncomment one of the certificate chain entries in the docker-compose file base on the certificate authority that signed your DSF FHIR server certificate. For example use the following two lines if the server certificate is signed by `DFN-Verein Global Issuing CA`
+    ```
+      ssl_certificate_chain_file.pem:
+        file: ./secrets/ssl_certificate_chain_file_DFN-Verein.pem
+    ```
+
+1. Upgrade the DSF FHIR containers  
+    From `/opt/fhir` execute:
+    ```
+    docker-compose up -d && docker-compose logs -f
+    ```
+
+## Modify DSF BPE Server Setup
+1. Download prepared DSF BPE server config files and extract modified/missing files
+    * **Test NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_bpe_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_bpe_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_test_bpe_0_5_5.tar.gz --exclude bpe/docker-compose.yml --exclude bpe/secrets/*.password
+        ```
+    * **Test HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_bpe_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_bpe_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_test_bpe_0_5_5.tar.gz --exclude bpe/docker-compose.yml --exclude bpe/secrets/*.password
+        ```
+    * **Production NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_bpe_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_bpe_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_prod_bpe_0_5_5.tar.gz --exclude bpe/docker-compose.yml --exclude bpe/secrets/*.password
+        ```
+    * **Production HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_bpe_0_5_5.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_bpe_0_5_5.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_prod_bpe_0_5_5.tar.gz --exclude bpe/docker-compose.yml --exclude bpe/secrets/*.password
+        ```
+    The command will replace files in `/opt/bpe/secrets`
+
+1. Modify the DSF BPE docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.5
+    ```diff
+    @@ -1,7 +1,7 @@
+     version: '3.8'
+     services:
+       app:
+    -    image: ghcr.io/highmed/bpe:0.5.4
+    +    image: ghcr.io/highmed/bpe:0.5.5
+         restart: on-failure
+         secrets:
+           - db_liquibase.password
+    @@ -28,7 +28,6 @@
+             source: ./last_event
+             target: /opt/bpe/last_event
+         environment:
+    -      EXTRA_JVM_ARGS: -Dlog4j2.formatMsgNoLookups=true
+           TZ: Europe/Berlin
+           ORG_HIGHMED_DSF_BPE_DB_LIQUIBASE_PASSWORD_FILE: /run/secrets/db_liquibase.password
+           ORG_HIGHMED_DSF_BPE_DB_USER_PASSWORD_FILE: /run/secrets/db_user.password
+	```
+
+1. Upgrade the DSF BPE containers  
+    From `/opt/bpe` execute:
+        ```
+        docker-compose up -d && docker-compose logs -f
+        ```

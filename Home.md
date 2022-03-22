@@ -31,14 +31,12 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * [Release a new version](Release-a-New-Version)
 
 ## Releases / Deployment
-### Version 0.5.4
-* [Configuration Parameters](DSF-0.5.4-Configuration-Parameters)
-* [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.4)
-* [NUM-CODEX Upgrade from 0.4.0](NUM‐CODEX-DSF-Upgrade-From-0.4.0-to-0.5.4)
-* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.4-Deployment)
-* [HiGHmed Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.4)
-* [HiGHmed Upgrade from 0.4.0](HiGHmed-DSF-Upgrade-From-0.4.0-to-0.5.4)
-* [HiGHmed Install](HiGHmed-DSF-0.5.4-Deployment)
+### Version 0.5.5
+* [Configuration Parameters](DSF-0.5.5-Configuration-Parameters)
+* [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.5)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.5.5-Deployment)
+* [HiGHmed Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.5)
+* [HiGHmed Install](HiGHmed-DSF-0.5.5-Deployment)
 
 ### Older Versions
 * [Archive](Deployment-Archive)
