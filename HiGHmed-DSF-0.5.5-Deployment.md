@@ -25,7 +25,7 @@ sudo chmod +x /usr/local/bin/docker-compose
 ```
 
 ### Client/Server Certificates
-Two Certificates from the DFN PKI, GÈANT TCS or D-Trust (via TMF e.V.) are needed, more infos see [Authentication](Authentication)
+Two Certificates from the DFN-PKI Global G2 (via DFN e.V.), GÉANT TCS (via DFN e.V.) or D-Trust (via TMF e.V.) are needed, more infos see [Authentication](Authentication)
 * Certificate A: Server Certificate (DFN PKI Profile: 'Web Server', Common-Name: Your external DSF FHIR Servers FQDN)
 * Certificate B: Client Certificate (DFN PKI Profile: '802.1X Client', Common-Name: Your DSF BPE Servers FQDN)
 

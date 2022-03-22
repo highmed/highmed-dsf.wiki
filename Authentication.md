@@ -8,16 +8,16 @@ A webserver certificate is needed to run the FHIR endpoint and a 802.1X client c
 ### FHIR Endpoint
 * Purpose: Server certificate to authenticate the FHIR endpoint on the local network and against other organizations
 * Certificate profile:
-  * DFN-PKI: Web Server
+  * DFN-PKI Global G2 via DFN e.V.: Web Server
   * D-Trust via TMF e.V.: Advanced SSL ID
-  * GÉANT TCS via DFN: Web Server
+  * GÉANT TCS via DFN e.V.: Web Server
 * Common name: FQDN of the server used while accessing from other organizations (external FQDN)
 * Subject alternative DNS entries: Use additional alternative FQDNs if a different name is used while accessing the Server from the local Network (local FQDN)
 
 ### Business Process Engine Server
 * Purpose: Client certificate to authenticate against remote FHIR endpoints (when either the BPE Server or the FHIR Endpoint Server is acting as a client), server certificate to authenticate the business process engine server on the local network
 * Certificate profile:
-  * DFN-PKI: 802.1X Client
+  * DFN-PKI Global G2 via DFN e.V.: 802.1X Client
   * D-Trust via TMF e.V.: Basic Team ID
-  * GÉANT TCS via DFN: Web Server
+  * GÉANT TCS via DFN e.V.: Web Server
 * Common name: FQDN of the server used while accessing from the local network (local FQDN)
