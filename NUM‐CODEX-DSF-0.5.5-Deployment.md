@@ -91,7 +91,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
 1. Add certificates and keys
     * Add the server certificate (certificate A) and the corresponding private-key to **/opt/fhir/secrets/**
         * ssl_certificate_file.pem (chmod: 440, chown: fhir:docker)
-        * ssl_certificate_key_file.pem (chmod: 440 chown: fhir:docker)
+        * ssl_certificate_key_file.pem (chmod: 440, chown: fhir:docker)
     * Add the client certificate (certificate B) and the corresponding private-key to **/opt/fhir/secrets/**
         * client_certificate.pem (chmod: 440, chown: fhir:docker)
         * client_certificate_private_key.pem (chmod: 440, chown: fhir:docker)

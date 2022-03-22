@@ -214,7 +214,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
 1. Start the DSF BPE Server (without process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
 
-1. Verify the DSF BPE Startup  
+1. Verify DSF BPE Startup  
     * Check that the BPE was able to download new Task resources from the DSF FHIR server during startup.
     * Check that the BPE was able to download a Subscription resource from the DSF FHIR server during startup.
     * Check that the BPE was able to connect to the websocket endpoint of the DSF FHIR server during startup.
