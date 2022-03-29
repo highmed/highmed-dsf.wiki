@@ -217,57 +217,59 @@ A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non wor
 A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands resulting in an incomplete upgrade of files and inadvertently overwritten `secrets/db_*.password` files. To fix this problem you have to replace the content of the `secrets/db_*.password` files with your original content and **perform the upgrade guide again**, specifically the `tar` commands.  
 
 After performing the upgrade guide again, if you can't remember the values of your `secrets/db_*.password` files, you need to change the password inside the database:
-* fhir
-    1. Start the database only, at `/opt/fhir`
-        ```
-        docker-compose up db -d
-        ```
-    1. Connect to the running database
-        ```
-        docker exec -it fhir-db-1 /bin/bash
-        ```
-    1. Inside the docker terminal connection, connect to the database using `psql`:
-        ```
-        psql fhir liquibase_user
-        ```
-    1. Modify the necessary passwords:  
-        `\password liquibase_user` inputting content of `/opt/fhir/secrets/db_liquibase.password` when prompted.  
-        `\password fhir_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
-        `\password fhir_server_permanent_delete_user` inputting content of `/opt/fhir/secrets/db_user_permanent_delete.password` when prompted.  
-    1. End the `psql` session:
-        ```
-        \q
-        ```
-    1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
-    1. Start the FHIR Server / Reverse-Proxy
-        ```
-        docker-compose up -d && docker-compose logs -f
-        ```
-* bpe
-1. Start the database only, at `/opt/bpe`
-        ```
-        docker-compose up db -d
-        ```
-    1. Connect to the running database
-        ```
-        docker exec -it bpe-db-1 /bin/bash
-        ```
-    1. Inside the docker terminal connection, connect to the database using `psql`:
-        ```
-        psql fhir liquibase_user
-        ```
-    1. Modify the necessary passwords:  
-        `\password liquibase_user` inputting content of `/opt/bpe/secrets/db_liquibase.password` when prompted.  
-        `\password bpe_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
-        `\password camunda_server_user` inputting content of `/opt/fhir/secrets/db_user_camunda.password` when prompted.  
-    1. End the `psql` session:
-        ```
-        \q
-        ```
-    1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
-    1. Start the BPE Server
-        ```
-        docker-compose up -d && docker-compose logs -f
-        ```
 
-Alternatively you can delete the databases, meaning removing the content of the `postgres-data` folders.
+### FHIR
+1. Start the database only, at `/opt/fhir`
+    ```
+    docker-compose up db -d
+    ```
+1. Connect to the running database
+    ```
+    docker exec -it fhir-db-1 /bin/bash
+    ```
+1. Inside the docker terminal connection, connect to the database using `psql`:
+    ```
+    psql fhir liquibase_user
+    ```
+1. Modify the necessary passwords:  
+    `\password liquibase_user` inputting content of `/opt/fhir/secrets/db_liquibase.password` when prompted.  
+    `\password fhir_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+    `\password fhir_server_permanent_delete_user` inputting content of `/opt/fhir/secrets/db_user_permanent_delete.password` when prompted.  
+1. End the `psql` session:
+    ```
+    \q
+    ```
+1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
+1. Start the FHIR Server / Reverse-Proxy
+    ```
+    docker-compose up -d && docker-compose logs -f
+    ```
+### BPE
+1. Start the database only, at `/opt/bpe`
+    ```
+    docker-compose up db -d
+    ```
+1. Connect to the running database
+    ```
+    docker exec -it bpe-db-1 /bin/bash
+    ```
+1. Inside the docker terminal connection, connect to the database using `psql`:
+    ```
+    psql bpe liquibase_user
+    ```
+1. Modify the necessary passwords:  
+    `\password liquibase_user` inputting content of `/opt/bpe/secrets/db_liquibase.password` when prompted.  
+    `\password bpe_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+    `\password camunda_server_user` inputting content of `/opt/fhir/secrets/db_user_camunda.password` when prompted.  
+1. End the `psql` session:
+    ```
+    \q
+    ```
+1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
+1. Start the BPE Server
+    ```
+    docker-compose up -d && docker-compose logs -f
+    ```
+
+**Alternative for fixing DB user passwords (not recommended in production):**  
+Deleting the content of the `postgres-data` folder will result in a clean setup using new database user password.
