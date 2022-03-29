@@ -60,7 +60,7 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
     sudo rm /opt/fhir/secrets/ssl_certificate_chain_file.pem
     ```
 
-1. Modify the DSF FHIR docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.4
+1. Modify the DSF FHIR docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.5
     ```diff
     @@ -1,7 +1,7 @@
      version: '3.8'
