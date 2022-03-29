@@ -1,6 +1,8 @@
 # Upgrading from 0.5.x
 Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes replacing a few config files, modifying the docker-compose.yml files and recreating the containers.
 
+A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands. Please see instructions on how to fix an install that got broken using the previous upgrade guide at the end of the page: [Fixing a broken upgrade](#fixing-a-broken-upgrade)
+
 ## Modify DSF FHIR Server Setup
 1. Preparation / Backup
     * We recommend to create a backup of the `/opt/fhir` directory before proceeding with the upgrade.  
@@ -123,14 +125,14 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
        ssl_ca_dn_request_file.pem:
     ```
 
-1. Uncomment one of the certificate chain entries in the docker-compose file base on the certificate authority that signed your DSF FHIR server certificate. For example use the following two lines if the server certificate is signed by `DFN-Verein Global Issuing CA`
+1. Uncomment one of the certificate chain entries in the docker-compose file base on the certificate authority that signed your DSF FHIR server certificate. For example use the following two lines if the server certificate is signed by `DFN-Verein Global Issuing CA`  
     ```
       ssl_certificate_chain_file.pem:
         file: ./secrets/ssl_certificate_chain_file_DFN-Verein.pem
     ```
 
 1. Upgrade the DSF FHIR containers  
-    From `/opt/fhir` execute:
+    From `/opt/fhir` execute:  
     ```
     docker-compose up -d && docker-compose logs -f
     ```
@@ -206,7 +208,62 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
 	```
 
 1. Upgrade the DSF BPE containers  
-    From `/opt/bpe` execute:
+    From `/opt/bpe` execute:  
+    ```
+    docker-compose up -d && docker-compose logs -f
+    ```
+
+## Fixing a broken upgrade
+A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands resulting in an incomplete upgrade of files and inadvertently overwritten `secrets/db_*.password` files. To fix this problem you have to replace the content of the `secrets/db_*.password` files with your original content and perform the upgrade guide again, specifically the `tar` commands. If you can't remember the values of your `secrets/db_*.password` files you need to change the password inside the database:
+* fhir
+    1. Start the database only, at `/opt/fhir`
+        ```
+        docker-compose up db -d
+        ```
+    1. Connect to the running database
+        ```
+        docker exec -it fhir-db-1 /bin/bash
+        ```
+    1. Inside the docker terminal connection, connect to the database using `psql`:
+        ```
+        psql fhir liquibase_user
+        ```
+    1. Modify the necessary passwords:  
+        `\password liquibase_user` inputting content of `/opt/fhir/secrets/db_liquibase.password` when prompted.  
+        `\password fhir_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+        `\password fhir_server_permanent_delete_user` inputting content of `/opt/fhir/secrets/db_user_permanent_delete.password` when prompted.  
+    1. End the `psql` session:
+        ```
+        \q
+        ```
+    1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
+    1. Start the FHIR Server / Reverse-Proxy
+        ```
+        docker-compose up -d && docker-compose logs -f
+        ```
+* bpe
+1. Start the database only, at `/opt/bpe`
+        ```
+        docker-compose up db -d
+        ```
+    1. Connect to the running database
+        ```
+        docker exec -it bpe-db-1 /bin/bash
+        ```
+    1. Inside the docker terminal connection, connect to the database using `psql`:
+        ```
+        psql fhir liquibase_user
+        ```
+    1. Modify the necessary passwords:  
+        `\password liquibase_user` inputting content of `/opt/bpe/secrets/db_liquibase.password` when prompted.  
+        `\password bpe_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+        `\password camunda_server_user` inputting content of `/opt/fhir/secrets/db_user_camunda.password` when prompted.  
+    1. End the `psql` session:
+        ```
+        \q
+        ```
+    1. Disconnect from the database container, e.g. `Ctrl-D` or `exit`
+    1. Start the BPE Server
         ```
         docker-compose up -d && docker-compose logs -f
         ```
