@@ -32,6 +32,7 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
         sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_prod_fhir_0_5_5.tar.gz
         ```
     The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
+
     The Output of the tar command should be:
     ```
     fhir/
