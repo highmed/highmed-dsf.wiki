@@ -1,7 +1,7 @@
 # Upgrading from 0.5.x
 Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes replacing a few config files, modifying the docker-compose.yml files and recreating the containers.
 
-A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands. Please see instructions on how to fix an install that got broken using the previous upgrade guide at the end of the page: [Fixing a broken upgrade](#fixing-a-broken-upgrade)
+A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands. Please see instructions on how to fix an install that got broken using the previous upgrade guide at the [end of the page](#fixing-a-broken-upgrade).
 
 ## Modify DSF FHIR Server Setup
 1. Preparation / Backup
