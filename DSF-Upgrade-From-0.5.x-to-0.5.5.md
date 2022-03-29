@@ -31,7 +31,28 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_5_5.tar.gz
         sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_prod_fhir_0_5_5.tar.gz
         ```
-    The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`
+    The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
+    The Output of the tar command should be:
+    ```
+    fhir/
+    fhir/conf/
+    fhir/conf/bundle.xml
+    fhir/postgres-data/
+    fhir/secrets/
+    fhir/secrets/ssl_root_ca_certificate_file.pem
+    fhir/secrets/ssl_certificate_chain_file_Sectigo_ECC_Organization_Validation_Secure_Server_CA.pem
+    fhir/secrets/ssl_certificate_chain_file_GEANT_OV_ECC_CA_4.pem
+    fhir/secrets/ssl_certificate_chain_file_D-TRUST_SSL_Class_3_CA_1_2009.pem
+    fhir/secrets/README.txt
+    fhir/secrets/ssl_certificate_chain_file_GEANT_OV_RSA_CA_4.pem
+    fhir/secrets/ssl_ca_dn_request_file.pem
+    fhir/secrets/ssl_certificate_chain_file_DFN-Verein.pem
+    fhir/secrets/ssl_certificate_chain_file_GEANT_EV_ECC_CA_4.pem
+    fhir/secrets/ssl_certificate_chain_file_Sectigo_RSA_Organization_Validation_Secure_Server_CA.pem
+    fhir/secrets/ssl_certificate_chain_file_GEANT_EV_RSA_CA_4.pem
+    fhir/secrets/ssl_ca_certificate_file.pem
+    fhir/log/
+    ```
 
 1. Delete not needed file
     ```
