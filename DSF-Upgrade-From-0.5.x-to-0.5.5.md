@@ -33,7 +33,7 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
         ```
     The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
 
-    The Output of the tar command should be:
+    The output of the tar command should be:
     ```
     fhir/
     fhir/conf/
@@ -161,7 +161,20 @@ Upgrading the DSF from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 to 0.5.5 involes repl
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_bpe_0_5_5.tar.gz
         sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_prod_bpe_0_5_5.tar.gz
         ```
-    The command will replace files in `/opt/bpe/secrets`
+    The command will replace files in `/opt/bpe/secrets`  
+
+    The output of the tar command should be:
+    ```
+    bpe/
+    bpe/plugin/
+    bpe/last_event/
+    bpe/postgres-data/
+    bpe/process/
+    bpe/secrets/
+    bpe/secrets/ssl_root_ca_certificate_file.pem
+    bpe/secrets/README.txt
+    bpe/log/
+    ```
 
 1. Modify the DSF BPE docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.5
     ```diff
