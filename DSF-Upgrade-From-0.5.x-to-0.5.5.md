@@ -39,7 +39,7 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
         ```
     The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
 
-    The output of the tar command should be:
+    The output of the tar command should be
     ```
     fhir/
     fhir/conf/
@@ -132,7 +132,7 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
     ```
 
 1. Upgrade the DSF FHIR containers  
-    From `/opt/fhir` execute:  
+    From `/opt/fhir` execute  
     ```
     docker-compose up -d && docker-compose logs -f
     ```
@@ -173,7 +173,7 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
         ```
     The command will replace files in `/opt/bpe/secrets`  
 
-    The output of the tar command should be:
+    The output of the tar command should be
     ```
     bpe/
     bpe/plugin/
@@ -214,7 +214,7 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
 	```
 
 1. Upgrade the DSF BPE containers  
-    From `/opt/bpe` execute:  
+    From `/opt/bpe` execute  
     ```
     docker-compose up -d && docker-compose logs -f
     ```
@@ -237,11 +237,20 @@ After performing the upgrade guide again, if you can't remember the values of yo
     ```
     psql fhir liquibase_user
     ```
-1. Modify the necessary passwords:  
-    `\password liquibase_user` inputting content of `/opt/fhir/secrets/db_liquibase.password` when prompted.  
-    `\password fhir_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
-    `\password fhir_server_permanent_delete_user` inputting content of `/opt/fhir/secrets/db_user_permanent_delete.password` when prompted.  
-1. End the `psql` session:
+1. Modify the necessary passwords  
+
+    `\password liquibase_user` input content of `/opt/fhir/secrets/db_liquibase.password` when prompted.  
+
+    `\password fhir_server_user` input content of `/opt/fhir/secrets/db_user.password` when prompted.  
+
+    `\password fhir_server_permanent_delete_user` input content of `/opt/fhir/secrets/db_user_permanent_delete.password` when prompted.  
+&nbsp;
+
+1. Clear MD5 hashes of two DB change log entries
+    ```
+    UPDATE databasechangelog SET md5sum = null WHERE id LIKE 'db.create-db-users.changelog%';
+    ```
+1. End the `psql` session
     ```
     \q
     ```
@@ -263,11 +272,20 @@ After performing the upgrade guide again, if you can't remember the values of yo
     ```
     psql bpe liquibase_user
     ```
-1. Modify the necessary passwords:  
+1. Modify the necessary passwords  
+
     `\password liquibase_user` inputting content of `/opt/bpe/secrets/db_liquibase.password` when prompted.  
+
     `\password bpe_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+
     `\password camunda_server_user` inputting content of `/opt/fhir/secrets/db_user_camunda.password` when prompted.  
-1. End the `psql` session:
+&nbsp;
+
+1. Clear MD5 hashes of one DB change log entry
+    ```
+    UPDATE databasechangelog SET md5sum = null WHERE id LIKE 'db.create-db-users.changelog%';
+    ```
+1. End the `psql` session
     ```
     \q
     ```
