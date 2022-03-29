@@ -214,7 +214,9 @@ A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non wor
     ```
 
 ## Fixing a broken upgrade
-A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands resulting in an incomplete upgrade of files and inadvertently overwritten `secrets/db_*.password` files. To fix this problem you have to replace the content of the `secrets/db_*.password` files with your original content and perform the upgrade guide again, specifically the `tar` commands. If you can't remember the values of your `secrets/db_*.password` files you need to change the password inside the database:
+A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non working `tar` commands resulting in an incomplete upgrade of files and inadvertently overwritten `secrets/db_*.password` files. To fix this problem you have to replace the content of the `secrets/db_*.password` files with your original content and **perform the upgrade guide again**, specifically the `tar` commands.  
+
+After performing the upgrade guide again, if you can't remember the values of your `secrets/db_*.password` files, you need to change the password inside the database:
 * fhir
     1. Start the database only, at `/opt/fhir`
         ```
@@ -267,3 +269,5 @@ A previous version of the upgrade guide (pre 2022-03-29 14:00) contained non wor
         ```
         docker-compose up -d && docker-compose logs -f
         ```
+
+Alternatively you can delete the databases, meaning removing the content of the `postgres-data` folders.
