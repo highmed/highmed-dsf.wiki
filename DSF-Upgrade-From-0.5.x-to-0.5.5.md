@@ -186,6 +186,12 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
     bpe/log/
     ```
 
+1. Fix folder / file permissions (broken in previously provided tar.gz files)
+    ```
+    sudo chmod 0550 /opt/bpe/secrets
+    sudo chmod 0440 /opt/bpe/secrets/*
+    ```
+
 1. Modify the DSF BPE docker-compose.yml file, replacting 0.5.x (0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4) with 0.5.5
     ```diff
     @@ -1,7 +1,7 @@
