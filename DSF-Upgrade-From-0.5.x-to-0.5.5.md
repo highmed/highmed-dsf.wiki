@@ -227,11 +227,11 @@ After performing the upgrade guide again, if you can't remember the values of yo
 ### FHIR
 1. Start the database only, at `/opt/fhir`
     ```
-    docker-compose up db -d
+    docker-compose up -d db
     ```
 1. Connect to the running database
     ```
-    docker exec -it fhir-db-1 /bin/bash
+    docker exec -it fhir_db_1 /bin/bash
     ```
 1. Inside the docker terminal connection, connect to the database using `psql`:
     ```
@@ -262,11 +262,11 @@ After performing the upgrade guide again, if you can't remember the values of yo
 ### BPE
 1. Start the database only, at `/opt/bpe`
     ```
-    docker-compose up db -d
+    docker-compose up -d db
     ```
 1. Connect to the running database
     ```
-    docker exec -it bpe-db-1 /bin/bash
+    docker exec -it bpe_db_1 /bin/bash
     ```
 1. Inside the docker terminal connection, connect to the database using `psql`:
     ```
@@ -276,9 +276,9 @@ After performing the upgrade guide again, if you can't remember the values of yo
 
     `\password liquibase_user` inputting content of `/opt/bpe/secrets/db_liquibase.password` when prompted.  
 
-    `\password bpe_server_user` inputting content of `/opt/fhir/secrets/db_user.password` when prompted.  
+    `\password bpe_server_user` inputting content of `/opt/bpe/secrets/db_user.password` when prompted.  
 
-    `\password camunda_server_user` inputting content of `/opt/fhir/secrets/db_user_camunda.password` when prompted.  
+    `\password camunda_server_user` inputting content of `/opt/bpe/secrets/db_user_camunda.password` when prompted.  
 &nbsp;
 
 1. Clear MD5 hashes of one DB change log entry
