@@ -14,28 +14,28 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_fhir_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_codex_test_fhir_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_codex_test_fhir_0_5_5.tar.gz
         ```
     * **Test HiGHmed** instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_test_fhir_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_highmed_test_fhir_0_5_5.tar.gz
         ```
     * **Production NUM-CODEX** (non HiGHmed) instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_codex_prod_fhir_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_codex_prod_fhir_0_5_5.tar.gz
         ```
     * **Production HiGHmed** instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_prod_fhir_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_highmed_prod_fhir_0_5_5.tar.gz
         ```
     The command will add/replace files in `/opt/fhir/secrets` as well as update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
 
@@ -148,28 +148,28 @@ A previous version of the upgrade guide (pre 2022-03-29 13:09 CEST) contained no
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_bpe_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_codex_test_bpe_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_codex_test_bpe_0_5_5.tar.gz
         ```
     * **Test HiGHmed** instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_bpe_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_bpe_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_test_bpe_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_highmed_test_bpe_0_5_5.tar.gz
         ```
     * **Production NUM-CODEX** (non HiGHmed) instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_bpe_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_bpe_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_codex_prod_bpe_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_codex_prod_bpe_0_5_5.tar.gz
         ```
     * **Production HiGHmed** instance:
         https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_bpe_0_5_5.tar.gz
         ```
         cd /opt
         wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_bpe_0_5_5.tar.gz
-        sudo tar --same-owner --exclude **/docker-compose.yml --exclude **/*.password -zxvf dsf_highmed_prod_bpe_0_5_5.tar.gz
+        sudo tar --same-owner --exclude='**/docker-compose.yml' --exclude='**/*.password' -zxvf dsf_highmed_prod_bpe_0_5_5.tar.gz
         ```
     The command will replace files in `/opt/bpe/secrets`  
 
