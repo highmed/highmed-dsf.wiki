@@ -297,3 +297,13 @@ After performing the upgrade guide again, if you can't remember the values of yo
 
 **Alternative for fixing DB user passwords (not recommended in production):**  
 Deleting the content of the `postgres-data` folder will result in a clean setup using new database user password.
+
+## Notes for none standard deployments
+If your are running a non standard deployment, here is a summary of the changes from 0.5.4 to 0.5.5.
+* New versions `0.5.5` with upgraded Java library dependency have been release for the docker images [ghcr.io/highmed/fhir](https://github.com/highmed/highmed-dsf/pkgs/container/fhir/17270685?tag=0.5.5) and [ghcr.io/highmed/bpe](https://github.com/highmed/highmed-dsf/pkgs/container/bpe/17270882?tag=0.5.5). The docker images are based on OpenJDK 11.0.14.1.
+* New versions `0.5.5` of [ghcr.io/highmed/fhir_proxy](https://github.com/highmed/highmed-dsf/pkgs/container/fhir_proxy/17270275?tag=0.5.5) and [ghcr.io/highmed/bpe_proxy](https://github.com/highmed/highmed-dsf/pkgs/container/bpe_proxy/17270743?tag=0.5.5) based on Apache httpd version `2.4.53` have been release.
+* The new current install guide and this upgrade guide configures the DSF to be compatible with certificates from the certificate authorities `DFN-PKI Global G2` (was supported in older versions), `D-Trust` (via TMF e.V.) and `DFN GÉANT TCS`.  
+    This is reflected by adding additional signing certificates via Apache httpd config parameter `SSLCADNRequestFile` (nginx: `ssl_client_certificate`) and additional certificate trust ca chains via Apache httpd config parameter `SSLCACertificateFile` (nginx: `ssl_trusted_certificate`). See `fhir/secrets/ssl_ca_dn_request_file.pem` and `fhir/secrets/ssl_ca_certificate_file.pem` in the provided tar.gz files.  
+    Also, additional certificates have been added to the trusted root ca certificates used by the DSF FHIR client of the fhir and bpe app containers. See `fhir/secrets/ssl_root_ca_certificate_file.pem` and `bpe/secrets/ssl_root_ca_certificate_file.pem` in the provided tar.gz files.
+* Based on the CA that signed the server certificate, an appropriate certificate chain file has to be activated now in the DSF FHIR docker-compose file. Options for all supported CAs are provided.
+* The external FHIR transaction Bundle for NUM-CODEX was modified to add the certificate thumbprint of the new client certificate of the GTH Test Server. See `fhir/conf/bundle.xml` in the provided dsf_codex_test_fhir_0_5_5.tar.gz file.
