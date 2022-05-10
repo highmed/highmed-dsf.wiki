@@ -101,6 +101,7 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
         +        highmedorg_updateAllowList/0.6.0
                  wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.1
                  wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.1
+        
         ```
         _Note: The entry `highmedorg_requestUpdateResources/...` is no longer needed, since we do not recommend to deploy the `dsf-bpe-process-update-resources-0.6.0.jar` plugin anymore._
 
