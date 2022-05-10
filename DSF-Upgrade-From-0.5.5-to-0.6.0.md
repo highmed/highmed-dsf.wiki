@@ -44,6 +44,8 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
 
 1. Modify the DSF BPE docker-compose.yml file
     * **NUM-CODEX** (non HiGHmed) instance:  
+        Replace 0.5.5 with 0.6.0  
+
         ```diff
         @@ -1,7 +1,7 @@
          version: '3.8'
@@ -57,6 +59,8 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
         ```
         _Note: The `ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED` environment variable for **NUM-CODEX** should be configured with `wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.1` and `wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.1`._
     *  **HiGHmed** instance:  
+        Replace 0.5.5 with 0.6.0 and update the process exclude config
+
         ```diff
         @@ -1,7 +1,7 @@
          version: '3.8'
