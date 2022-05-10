@@ -9,7 +9,7 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
     * We recommend to create a backup of the `/opt/fhir` directory before proceeding with the upgrade.  
     For example using: `sudo cp -rp /opt/fhir /opt/fhir_backup_pre_0.6.0_upgrade`
 
-1. Modify the DSF FHIR docker-compose.yml file, replace 0.5.5 with 0.6.0
+1. Modify the DSF FHIR docker-compose.yml file, replace 0.5.5 with 0.6.0 and add the new healthcheck  
     ```diff
     @@ -1,7 +1,7 @@
      version: '3.8'
@@ -20,13 +20,18 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
          restart: on-failure
          ports:
            - 127.0.0.1:80:80
-    @@ -27,7 +27,7 @@
+    @@ -27,8 +27,13 @@
            - app
     
        app:
     -    image: ghcr.io/highmed/fhir:0.5.5
     +    image: ghcr.io/highmed/fhir:0.6.0
          restart: on-failure
+    +    healthcheck:
+    +      test: ["CMD", "java", "-cp", "dsf_fhir.jar", "org.highmed.dsf.fhir.StatusClient"]
+    +      interval: 10s
+    +      timeout: 15s
+    +      retries: 5
          secrets:
            - db_liquibase.password
     ```
@@ -44,35 +49,46 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
 
 1. Modify the DSF BPE docker-compose.yml file
     * **NUM-CODEX** (non HiGHmed) instance:  
-        Replace 0.5.5 with 0.6.0  
+        Replace 0.5.5 with 0.6.0 and add the new healthcheck  
 
         ```diff
-        @@ -1,7 +1,7 @@
+        @@ -1,8 +1,13 @@
          version: '3.8'
          services:
            app:
         -    image: ghcr.io/highmed/bpe:0.5.5
         +    image: ghcr.io/highmed/bpe:0.6.0
              restart: on-failure
+        +    healthcheck:
+        +      test: ["CMD", "java", "-cp", "dsf_bpe.jar", "org.highmed.dsf.bpe.StatusClient"]
+        +      interval: 10s
+        +      timeout: 15s
+        +      retries: 5
              secrets:
                - db_liquibase.password
+               - db_user.password
         ```
         _Note: The `ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED` environment variable for **NUM-CODEX** should be configured with `wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.1` and `wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.1`._
     *  **HiGHmed** instance:  
-        Replace 0.5.5 with 0.6.0 and update the process exclude config
+        Replace 0.5.5 with 0.6.0, add the new healthcheck and update the process exclude config
 
         ```diff
-        @@ -1,7 +1,7 @@
+        @@ -1,8 +1,13 @@
          version: '3.8'
          services:
            app:
         -    image: ghcr.io/highmed/bpe:0.5.5
         +    image: ghcr.io/highmed/bpe:0.6.0
              restart: on-failure
+        +    healthcheck:
+        +      test: ["CMD", "java", "-cp", "dsf_bpe.jar", "org.highmed.dsf.bpe.StatusClient"]
+        +      interval: 10s
+        +      timeout: 15s
+        +      retries: 5
              secrets:
                - db_liquibase.password
-        @@ -43,10 +43,9 @@
-         services:
+               - db_user.password
+        @@ -43,10 +48,9 @@
                ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE: TODO_ORGANIZATION_IDENTIFIER
                ORG_HIGHMED_DSF_BPE_FHIR_SERVER_BASE_URL: https://TODO_DSF_FRIR_SERVER_FQDN/fhir
                ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
