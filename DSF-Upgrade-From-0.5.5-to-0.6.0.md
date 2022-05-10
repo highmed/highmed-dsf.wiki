@@ -1,4 +1,4 @@
-# Upgrading from 0.5.5 to 0.6.0
+# Upgrading from 0.5.5
 Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the docker-compose.yml files and recreating the containers.
 
 **If you are Upgrading from 0.5.0, 0.5.1, 0.5.2, 0.5.3 or 0.5.4 please see the [Upgrade from 0.5.x to 0.5.5 guide](DSF-Upgrade-From-0.5.x-to-0.5.5) first.**
