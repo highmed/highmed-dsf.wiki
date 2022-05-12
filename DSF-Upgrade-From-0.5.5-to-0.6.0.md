@@ -9,6 +9,83 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
     * We recommend to create a backup of the `/opt/fhir` directory before proceeding with the upgrade.  
     For example using: `sudo cp -rp /opt/fhir /opt/fhir_backup_pre_0.6.0_upgrade`
 
+1. Modify the DSF FHIR conf/bundle.xml file  
+    * **Test NUM-CODEX** (non HiGHmed) instance:  
+        ```diff
+        @@ -1,7 +1,7 @@
+         <Bundle xmlns="http://hl7.org/fhir">
+                <!--
+        
+        -       DSF 0.5.5 External FHIR Bundle for NUM-CODEX (not HiGHmed) test DICs
+        +       DSF 0.6.0 External FHIR Bundle for NUM-CODEX (not HiGHmed) test DICs
+        
+                Do not modify this file!
+        
+        @@ -219,6 +219,10 @@
+                                                        <system value="http://highmed.org/fhir/CodeSystem/organization-type"/>
+                                                        <code value="${org.highmed.dsf.fhir.server.organization.numCodexRole:MeDIC}"/>
+                                                </coding>
+        +                                       <coding>
+        +                                               <system value="http://highmed.org/fhir/CodeSystem/organization-role"/>
+        +                                               <code value="${org.highmed.dsf.fhir.server.organization.numCodexRole:MeDIC}"/>
+        +                                       </coding>
+                                        </code>
+                                        <endpoint>
+                                                <reference value="urn:uuid:bdf2fb60-1f59-4585-a4ec-08148f8bc552"/>
+        @@ -258,6 +262,10 @@
+                                                        <system value="http://highmed.org/fhir/CodeSystem/organization-type"/>
+                                                        <code value="DTS"/>
+                                                </coding>
+        +                                       <coding>
+        +                                               <system value="http://highmed.org/fhir/CodeSystem/organization-role"/>
+        +                                               <code value="DTS"/>
+        +                                       </coding>
+                                        </code>
+                                        <endpoint>
+                                                <reference value="urn:uuid:e7075ff1-4a89-428d-846c-fd5cfd8c68bb"/>
+        ```
+    * **Test HiGHmed** instance:  
+        No changes needed.  
+    
+    * **Production NUM-CODEX** (non HiGHmed) instance:  
+        ```diff
+        @@ -1,7 +1,7 @@
+         <Bundle xmlns="http://hl7.org/fhir">
+                <!--
+        
+        -       DSF 0.5.5 External FHIR Bundle for NUM-CODEX (not HiGHmed) production DICs
+        +       DSF 0.6.0 External FHIR Bundle for NUM-CODEX (not HiGHmed) production DICs
+        
+                Do not modify this file!
+        
+        @@ -212,7 +212,11 @@
+                                        <code>
+                                                <coding>
+                                                        <system value="http://highmed.org/fhir/CodeSystem/organization-type"/>
+        -                                               <code value="MeDIC"/>
+        +                                               <code value="${org.highmed.dsf.fhir.server.organization.numCodexRole:MeDIC}"/>
+        +                                       </coding>
+        +                                       <coding>
+        +                                               <system value="http://highmed.org/fhir/CodeSystem/organization-role"/>
+        +                                               <code value="${org.highmed.dsf.fhir.server.organization.numCodexRole:MeDIC}"/>
+                                                </coding>
+                                        </code>
+                                        <endpoint>
+        @@ -253,6 +257,10 @@
+                                                        <system value="http://highmed.org/fhir/CodeSystem/organization-type"/>
+                                                        <code value="DTS"/>
+                                                </coding>
+        +                                       <coding>
+        +                                               <system value="http://highmed.org/fhir/CodeSystem/organization-role"/>
+        +                                               <code value="DTS"/>
+        +                                       </coding>
+                                        </code>
+                                        <endpoint>
+                                                <reference value="urn:uuid:b91ebda2-438d-4db0-aa0c-6a6c283543de"/>
+        ```
+    * **Production HiGHmed** instance:  
+        No changes needed.  
+
 1. Modify the DSF FHIR docker-compose.yml file, replace 0.5.5 with 0.6.0 and add the new healthcheck  
     ```diff
     @@ -1,7 +1,7 @@
