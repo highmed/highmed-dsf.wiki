@@ -195,6 +195,7 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
             1. Replace `dsf-bpe-process-local-services-0.5.0.jar` with `dsf-bpe-process-local-services-0.6.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.6.0)  
             1. Replace `dsf-bpe-process-ping-0.5.0.jar` with `dsf-bpe-process-ping-0.6.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.6.0)  
             1. Replace `dsf-bpe-process-update-allow-list-0.5.0.jar` with `dsf-bpe-process-update-allow-list-0.6.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.6.0)  
+            1. Add `dsf-bpe-process-data-sharing-0.6.0.jar` from the [latest release](https://github.com/highmed/highmed-processes/tree/v0.6.0)  
             1. Add `dsf-bpe-process-feasibility-mpc-0.6.0.jar` from the [latest release](https://github.com/highmed/highmed-processes/tree/v0.6.0)  
 
             Make sure the process plugins in `/opt/bpe/process` are configured with `chmod 440` and `chown root:bpe`.  
