@@ -26,8 +26,8 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 
 ## Resolve Resource References if needed
 
-* `dsf-fhir-server > java > service > ReferenceExtractor.java` add a method similar to the existing ones
-* `dsf-fhir-server > java > service > ReferenceExtractorImpl.java` implement the method similar to the existing ones
+* `dsf-fhir-rest-adapter > java > service > ReferenceExtractor.java` add a method similar to the existing ones
+* `dsf-fhir-rest-adapter > java > service > ReferenceExtractorImpl.java` implement the method similar to the existing ones
 
 
 ## Authorization
