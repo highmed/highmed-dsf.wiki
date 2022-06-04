@@ -2,9 +2,10 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 
 ## Database
 
-* `dsf-fhir-server > resources > db` copy/past one file and change content to new resource
+* `dsf-fhir-server > resources > db` copy/past one file and change content to new resource (don't forget to allow permanent deletes like in `db.questionnaires.changelog-0.6.0.xml`)
 * `dsf-fhir-server > resources > db > db.changelog.xml` include new generated db changelog file (are in alphabetic order)
-* `dsf-fhir-server > resources > db > trigger_functions` copy/paste existing functions for insert/update and change content to new resource
+* `dsf-fhir-server > resources > db > trigger_functions` copy/paste existing functions for insert/update triggers and change content to new resource
+* `dsf-fhir-server > resources > db > db.read_access.changelog.xml` include new generated functions for insert/update triggers (are in alphabetic order)
 
 
 ## JSON/XML Adapter
