@@ -11,7 +11,7 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 ## JSON/XML Adapter
 
 * `dsf-fhir-rest-adapter > java` copy/paste existing adapter for json/xml/html and change content to new resource
-* `dsf-fhir-webservice-client > java > FhirWebserviceClientJersey.java` register generated adapters according to existing registrations (are in alphabetic order)
+* `dsf-fhir-webservice-client > java > FhirWebserviceClientJersey.java` register generated json/xml (not html) adapters according to existing registrations (are in alphabetic order)
 
 
 ## DAO
