@@ -48,4 +48,5 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 
 ## Test
 * `dsf-fhir-server > test-java > dao` copy/paste class and change tests to new resource
+* `dsf-fhir-server > test-java > integration` copy/paste class and change tests to new resource and above create search parameters
 
