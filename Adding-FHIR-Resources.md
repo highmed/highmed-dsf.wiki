@@ -22,6 +22,7 @@ This wiki entry walks through the steps to add a new FHIR resource to the server
 * `dsf-fhir-server > java > search > parameters > user` copy/paste a search user filter class and adapt content to new resource
 * `dsf-fhir-server > java > dao > jdbc` copy/paste dao jdbc class and adapt content (add search user filter and parameter)
 * `dsf-fhir-server > java > spring > config > DaoConfig.java` register bean by adding a method according to existing resource bean methods (are in alphabetic order) and add it in the `daoProvider()´ method
+* `dsf-fhir-server > java > spring > config > EventConfig.java` add the new created bean from the `DaoConfig` to the `MatcherFactory` according to existing dao's (are in alphabetic order)
 * `dsf-fhir-server > java > dao > provider > DaoProvider.java` add a method similar to the existing one
 * `dsf-fhir-server > java > dao > provider > DaoProviderImpl.java`  adapt the class according to the other resource and implement the method similar to the existing ones
 
