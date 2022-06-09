@@ -248,6 +248,7 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
     * **highmed / highmed-processes / update-allow-list** version 0.6.0 or later:  
         https://github.com/highmed/highmed-processes/releases/tag/v0.6.0  
 
+    _Notice: Jar-files within the folders `/opt/bpe/process` and `/opt/bpe/plugin` need to be readable by the linxux `bpe` user -> `chown root:bpe`, `chmod 440`_  
 
 1. Start the DSF BPE Server (with process plugins)  
     Start using: `docker-compose up -d && docker-compose logs -f` (Ctrl-C will close log, but not stop container)
