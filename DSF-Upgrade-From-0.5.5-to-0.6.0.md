@@ -206,6 +206,17 @@ Upgrading the DSF from 0.5.5 to 0.6.0 involves replacing plugins, modifying the 
 
             Make sure the plugins in `/opt/bpe/plugin` are configured with `chmod 440` and `chown root:bpe`.  
 
+1. Check or fix folder owner and permissions  
+    * **NUM-CODEX** (non HiGHmed) instance:  
+        No action needed.  
+    
+    *  **HiGHmed** instance:  
+        The BPE needs to be able to write to the folder `/opt/bpe/psn`.  
+        ```
+        chmod 0770 /opt/bpe/psn
+        chown root:bpe /opt/bpe/psn
+        ```
+
 1. Upgrade the DSF BPE containers  
     From `/opt/bpe` execute  
     ```

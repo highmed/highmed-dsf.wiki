@@ -11,6 +11,8 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * R. Wettstein, H. Hund, I. Kobylinski, C. Fegeler, O. Heinze, _Feasibility Queries in Distributed Architectures – Concept and Implementation in HiGHmed_, Stud Health Technol Inform, 278 (2021) 134-141, [doi:10.3233/SHTI210061](https://ebooks.iospress.nl/doi/10.3233/SHTI210061)
 * C.M. Heidt, H. Hund, C. Fegeler, _A Federated Record Linkage Algorithm for Secure Medical Data Sharing_, Stud Health Technol Inform, 278 (2021) 142-149, [doi:10.3233/SHTI210062](https://ebooks.iospress.nl/doi/10.3233/SHTI210062)
 * R. Wettstein, H. Hund, C. Fegeler, O. Heinze, _Data Sharing in Distributed Architectures – Concept and Implementation in HiGHmed_, Stud Health Technol Inform, 283 (2021) 111-118, [doi:10.3233/SHTI210548](https://ebooks.iospress.nl/doi/10.3233/SHTI210548)
+* H.-U. Prokosch, T. Bahls, M. Bialke, J. Eils, C. Fegeler, J. Gruendner, B. Haarbrandt, C. Hampf, W. Hoffmann, H. Hund, et al. _The COVID-19 Data Exchange Platform of the German University Medicine_, Stud Health Technol Inform, 294 (2022) 674-678, [doi:10.3233/SHTI220554](https://ebooks.iospress.nl/doi/10.3233/SHTI220554)
+* R. Wettstein, T. Kussel, H. Hund, C. Fegeler, M. Dugas, K. Hamacher, _Secure Multi-Party Computation Based Distributed Feasibility Queries – A HiGHmed Use Case_, Stud Health Technol Inform, in press
 
 ## General Information
 * [Authentication: Client/Server Certificates](Authentication)
@@ -37,7 +39,7 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * [Configuration Parameters BPE](DSF-0.6.0-Configuration-Parameters-BPE)
 * [NUM-CODEX Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
 * [NUM-CODEX Install](NUM‐CODEX-DSF-0.6.0-Deployment)
-* [HiGHmed Upgrade from 0.5.x](DSF-Upgrade-From-0.5.5-to-0.6.0)
+* [HiGHmed Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
 * [HiGHmed Install](HiGHmed-DSF-0.6.0-Deployment)
 
 ### Older Versions
