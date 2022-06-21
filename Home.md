@@ -33,14 +33,14 @@ The HiGHmed Data Sharing Framework (HiGHmed DSF) implements a distributed proces
 * [Release a new version](Release-a-New-Version)
 
 ## Releases / Deployment
-### Version 0.6.0
-* [Configuration Parameters FHIR ReverseProxy](DSF-0.6.0-Configuration-Parameters-FHIR-ReverseProxy)
-* [Configuration Parameters FHIR](DSF-0.6.0-Configuration-Parameters-FHIR)
-* [Configuration Parameters BPE](DSF-0.6.0-Configuration-Parameters-BPE)
-* [NUM-CODEX Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
-* [NUM-CODEX Install](NUM‐CODEX-DSF-0.6.0-Deployment)
-* [HiGHmed Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
-* [HiGHmed Install](HiGHmed-DSF-0.6.0-Deployment)
+### Version 0.7.0
+* [Configuration Parameters FHIR ReverseProxy](DSF-0.7.0-Configuration-Parameters-FHIR-ReverseProxy)
+* [Configuration Parameters FHIR](DSF-0.7.0-Configuration-Parameters-FHIR)
+* [Configuration Parameters BPE](DSF-0.7.0-Configuration-Parameters-BPE)
+* [NUM-CODEX Upgrade from 0.6.0](DSF-Upgrade-From-0.6.0-to-0.7.0)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.7.0-Deployment)
+* [HiGHmed Upgrade from 0.6.0](DSF-Upgrade-From-0.6.0-to-0.7.0)
+* [HiGHmed Install](HiGHmed-DSF-0.7.0-Deployment)
 
 ### Older Versions
 * [Archive](Deployment-Archive)

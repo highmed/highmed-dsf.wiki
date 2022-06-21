@@ -1,3 +1,7 @@
+See [DSF 0.7.0 Configuration Parameters - BPE Server](DSF-0.7.0-Configuration-Parameters-BPE) for the latest release.
+
+***
+
 ## DSF 0.6.0 Configuration Parameters - BPE Server
 Please note: Additional parameters (not listed here) are used to configure process plugins.
 

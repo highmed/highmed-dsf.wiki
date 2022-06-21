@@ -1,6 +1,15 @@
 # Deployment Archive
 Caution: Versions older than 0.5.4 are susceptible to CVE-2021-44228!
 
+### Version 0.6.0
+* [Configuration Parameters FHIR ReverseProxy](DSF-0.6.0-Configuration-Parameters-FHIR-ReverseProxy)
+* [Configuration Parameters FHIR](DSF-0.6.0-Configuration-Parameters-FHIR)
+* [Configuration Parameters BPE](DSF-0.6.0-Configuration-Parameters-BPE)
+* [NUM-CODEX Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
+* [NUM-CODEX Install](NUM‐CODEX-DSF-0.6.0-Deployment)
+* [HiGHmed Upgrade from 0.5.5](DSF-Upgrade-From-0.5.5-to-0.6.0)
+* [HiGHmed Install](HiGHmed-DSF-0.6.0-Deployment)
+
 ### Version 0.5.5
 * [Configuration Parameters](DSF-0.5.5-Configuration-Parameters)
 * [NUM-CODEX Upgrade from 0.5.x](DSF-Upgrade-From-0.5.x-to-0.5.5)
