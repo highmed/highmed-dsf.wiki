@@ -234,8 +234,8 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
     * Stop using: `docker-compose stop`
 
 1. Add the following DSF BPE process plugins, for instructions on how to configure the plugin, see release notes.
-    * **num-codex / codex-processes-ap1** version 0.5.0 or later:  
-        https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.5.0  
+    * **num-codex / codex-processes-ap1** version 0.5.1 or later:  
+        https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.5.1  
     * **highmed / highmed-processes / ping** version 0.6.0 or later:  
         https://github.com/highmed/highmed-processes/releases/tag/v0.6.0  
 
