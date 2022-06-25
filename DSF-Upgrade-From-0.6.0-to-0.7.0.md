@@ -97,7 +97,7 @@ If you are upgrading a test installation from a version older than 0.5.5 conside
     *  **HiGHmed** instance:  
         Replace 0.6.0 with 0.7.0, update the process exclude config and add new GECCO validation related entries
 
-                ```diff
+        ```diff
         @@ -1,7 +1,7 @@
          version: '3.8'
          services:
