@@ -13,7 +13,7 @@
    viewBox="0 0 893.28125 352.55838"
    version="1.2"
    id="svg1191"
-   sodipodi:docname="DSF_NetworkSetupGeneralArchitecture_with_ext_dmz.svg"
+   sodipodi:docname="highmed_dsf_network_setup_ext_dmz.svg"
    inkscape:version="1.0.1 (3bc2e813f5, 2020-09-07)">
   <metadata
      id="metadata1195">
@@ -23,7 +23,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -36,8 +36,8 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="2560"
-     inkscape:window-height="1361"
+     inkscape:window-width="3840"
+     inkscape:window-height="2081"
      id="namedview1193"
      showgrid="false"
      units="mm"
@@ -45,13 +45,14 @@
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:zoom="0.86640625"
-     inkscape:cx="547.52083"
-     inkscape:cy="17.916667"
-     inkscape:window-x="3191"
+     inkscape:zoom="1.2252835"
+     inkscape:cx="609.99418"
+     inkscape:cy="146.28516"
+     inkscape:window-x="-9"
      inkscape:window-y="-9"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg1191" />
+     inkscape:current-layer="svg1191"
+     inkscape:document-rotation="0" />
   <defs
      id="defs334">
     <g
@@ -1259,76 +1260,6 @@
      id="path442" />
   <path
      style="fill:#2b73b5;fill-opacity:1;fill-rule:evenodd;stroke:none"
-     d="m 482.8789,163.32031 h 86.64063 V 111.11719 H 482.8789 Z m 0,0"
-     id="path444" />
-  <g
-     style="fill:#ffffff;fill-opacity:1"
-     id="g454"
-     transform="translate(-34.679688,-128.28125)">
-    <use
-       xlink:href="#glyph0-9"
-       x="526.98999"
-       y="271.56"
-       id="use446"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-10"
-       x="536.76398"
-       y="271.56"
-       id="use448"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-11"
-       x="545.72803"
-       y="271.56"
-       id="use450"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-4"
-       x="553.86401"
-       y="271.56"
-       id="use452"
-       width="100%"
-       height="100%" />
-  </g>
-  <g
-     style="fill:#ffffff;fill-opacity:1"
-     id="g464"
-     transform="translate(-34.679688,-128.28125)">
-    <use
-       xlink:href="#glyph0-5"
-       x="563.11603"
-       y="271.56"
-       id="use456"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-6"
-       x="569.39801"
-       y="271.56"
-       id="use458"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-7"
-       x="578.88397"
-       y="271.56"
-       id="use460"
-       width="100%"
-       height="100%" />
-    <use
-       xlink:href="#glyph0-8"
-       x="586.67798"
-       y="271.56"
-       id="use462"
-       width="100%"
-       height="100%" />
-  </g>
-  <path
-     style="fill:#2b73b5;fill-opacity:1;fill-rule:evenodd;stroke:none"
      d="m 576.71875,223.4375 h 86.76172 v -52.07813 h -86.76172 z m 0,0"
      id="path466" />
   <g
@@ -1433,10 +1364,6 @@
      style="fill:#5999d4;fill-opacity:1;fill-rule:nonzero;stroke:none"
      d="m 410.98047,163.32031 v 2.57031 h 1 v -2.57031 z m -2.5,1.57031 3,6 3,-6 z m 0,0"
      id="path498" />
-  <path
-     style="fill:#5999d4;fill-opacity:1;fill-rule:nonzero;stroke:none"
-     d="M 570.12109,136.66016 H 571.75 v 1 h -1.62891 z m 0.62891,-2.5 6,3 -6,3 z m 0,0"
-     id="path500" />
   <path
      style="fill:#5999d4;fill-opacity:1;fill-rule:nonzero;stroke:none"
      d="m 620.66015,163.32031 v 3.04688 h -1 v -3.04688 z m 2.5,2.04688 -3,6 -3,-6 z m 0,0"
@@ -2331,18 +2258,6 @@
        x="475.51001"
        y="288"
        id="use790"
-       width="100%"
-       height="100%" />
-  </g>
-  <g
-     style="fill:#ffbf00;fill-opacity:1"
-     id="g796"
-     transform="translate(-34.679688,-128.28125)">
-    <use
-       xlink:href="#glyph5-1"
-       x="590.21002"
-       y="288"
-       id="use794"
        width="100%"
        height="100%" />
   </g>
