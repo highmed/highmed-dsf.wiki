@@ -73,8 +73,8 @@ If you are upgrading a test installation from a version older than 0.5.5 conside
                ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
         -        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.1
         -        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.1
-        +        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.5.1
-        +        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.5.1
+        +        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.6.0
+        +        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.6.0
          
                #TODO modify ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED for later process versions
                #TODO add process specific environment variables, see process documentation
@@ -123,8 +123,8 @@ If you are upgrading a test installation from a version older than 0.5.5 conside
                  highmedorg_updateAllowList/0.6.0
         -        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.1
         -        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.1
-        +        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.5.1
-        +        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.5.1
+        +        wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.6.0
+        +        wwwnetzwerk-universitaetsmedizinde_dataReceive/0.6.0
                
                #TODO modify ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED for later process versions
                #TODO add process specific environment variables, see process documentation
@@ -147,7 +147,7 @@ If you are upgrading a test installation from a version older than 0.5.5 conside
 
 1. Upgrade DSF Plugins and Process-Plugins
     * Process plugins in `/opt/bpe/process`:
-        1. Replace `codex-process-data-transfer-0.4.1.jar` with `codex-process-data-transfer-0.5.1.jar` from the [latest NUM-CODEX processes release](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.5.1)  
+        1. Replace `codex-process-data-transfer-0.4.1.jar` with `codex-process-data-transfer-0.6.0.jar` from the [latest NUM-CODEX processes release](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.6.0)  
 
         Make sure the process plugins in `/opt/bpe/process` are configured with `chmod 440` and `chown root:bpe`.  
 
