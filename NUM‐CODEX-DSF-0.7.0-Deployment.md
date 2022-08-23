@@ -34,15 +34,15 @@ For additional information on the network setup see [Network-and-Architecture](N
 * The DSF FHIR server needs to be accessible via the internet and able to access the internet without TLS interception.
 * The BPE FHIR server should only be accessible by the internal network and able to access your DSF FHIR server via its external FQDN and the internet without TLS interception.
 
-Here is a quick overview of the expected network setup. Connections to the fTTP and the local GECCO FHIR server are not listed:
+Here is a quick overview of the expected network setup. Connections to the fTTP, the terminology server and simplifier.net for validating GECCO FHIR resources as well as the local GECCO FHIR server are not listed:
 
-| Source                        | Target                        | Port | Protocol   |
-| ----------------------------- | ----------------------------- | ---- | ---------- |
-| DSF BPE (local)               | DSF FHIR (local)              | 443  | https, wss |
-| DSF BPE (local)               | DSF FHIR (GECCO Transfer Hub)	| 443  | https      |
-| DSF FHIR (local)              | DSF FHIR (GECCO Transfer Hub)	| 443  | https      |
-| DSF FHIR (GECCO Transfer Hub) | DSF FHIR (local)              | 443  | https      |
-
+| Source                        | Target                        | Port | Protocol               |
+| ----------------------------- | ----------------------------- | ---- | ---------------------- |
+| DSF BPE (local)               | DSF FHIR (local)              | 443  | https, wss             |
+| DSF BPE (local)               | DSF FHIR (GECCO Transfer Hub)	| 443  | https                  |
+| DSF FHIR (local)              | DSF FHIR (GECCO Transfer Hub)	| 443  | https (HTTP HEAD only) |
+| DSF BPE (GECCO Transfer Hub)  | DSF FHIR (local)              | 443  | https                  |
+| DSF FHIR (GECCO Transfer Hub) | DSF FHIR (local)              | 443  | https (HTTP HEAD only) |
 
 ### On-Boarding Excel Spreadsheet
 You are required to fill out the on-boarding Excel spreadsheet, provided with the NUM-CODEX hackathon invite, and send it to the GECCO Transfer Hub. If the GECCO Transfer Hub already received and validated your On-Boarding Excel spreadsheet and you do not have to change any information, you can skip this step.
