@@ -1,3 +1,9 @@
+See [DSF 0.8.0 Configuration Parameters - BPE Server](DSF-0.8.0-Configuration-Parameters-BPE) for the latest release.
+See [DSF 0.8.0 Configuration Parameters - FHIR Server](DSF-0.8.0-Configuration-Parameters-FHIR) for the latest release.
+See [DSF 0.8.0 Configuration Parameters - FHIR Reverse Proxy](DSF-0.8.0-Configuration-Parameters-FHIR-ReverseProxy) for the latest release.
+
+***
+
 # DSF FHIR
 Please note: Additional parameter (not listed here) are used to define elements of the external FHIR bundle.
 

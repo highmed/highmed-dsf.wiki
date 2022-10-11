@@ -1,4 +1,6 @@
-See [DSF 0.5.5 Configuration Parameters](DSF-0.5.5-Configuration-Parameters) for the latest release.
+See [DSF 0.8.0 Configuration Parameters - BPE Server](DSF-0.8.0-Configuration-Parameters-BPE) for the latest release.
+See [DSF 0.8.0 Configuration Parameters - FHIR Server](DSF-0.8.0-Configuration-Parameters-FHIR) for the latest release.
+See [DSF 0.8.0 Configuration Parameters - FHIR Reverse Proxy](DSF-0.8.0-Configuration-Parameters-FHIR-ReverseProxy) for the latest release.
 
 ***
 
