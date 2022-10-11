@@ -31,6 +31,42 @@ Upgrading the DSF from 0.7.0 to 0.8.0 involes replacing a config file, modifying
            test: ["CMD", "java", "-cp", "dsf_fhir.jar", "org.highmed.dsf.fhir.StatusClient"]
     ```
 
+1. Download prepared DSF FHIR server config files and extract/replace the external FHIR bundle
+    * **Test NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_fhir_0_8_0.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_test_fhir_0_8_0.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_test_fhir_0_8_0.tar.gz fhir/conf/bundle.xml
+        ```
+    * **Test HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_8_0.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_test_fhir_0_8_0.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_test_fhir_0_8_0.tar.gz fhir/conf/bundle.xml
+        ```
+    * **Production NUM-CODEX** (non HiGHmed) instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_8_0.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_codex_prod_fhir_0_8_0.tar.gz
+        sudo tar --same-owner -zxvf dsf_codex_prod_fhir_0_8_0.tar.gz fhir/conf/bundle.xml
+        ```
+    * **Production HiGHmed** instance:
+        https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_8_0.tar.gz
+        ```
+        cd /opt
+        wget https://github.com/highmed/highmed-dsf/wiki/resources/dsf_highmed_prod_fhir_0_8_0.tar.gz
+        sudo tar --same-owner -zxvf dsf_highmed_prod_fhir_0_8_0.tar.gz fhir/conf/bundle.xml
+        ```
+    The command will update the external FHIR bundle at `/opt/fhir/conf/bundle.xml`  
+
+    The output of the tar command should be
+    ```
+    fhir/conf/bundle.xml
+    ```
+
 1. Upgrade the DSF FHIR containers  
     From `/opt/fhir` execute  
     ```
