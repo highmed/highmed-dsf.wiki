@@ -1,3 +1,5 @@
+**Version 0.8.0 has a known bug ([#384](https://github.com/highmed/highmed-dsf/issues/384)) and will be replaced with Version 0.9.0 in the coming days.**
+
 # Upgrading from 0.7.0
 Upgrading the DSF from 0.7.0 to 0.8.0 involes replacing a config file, modifying the docker-compose.yml files and recreating the containers. Members of the NUM-CODEX/RDP project also need to upgrade a process plugin.
 
