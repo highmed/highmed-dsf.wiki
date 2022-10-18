@@ -1,5 +1,5 @@
 # Upgrading from 0.7.0
-Upgrading the DSF from 0.7.0 to 0.8.0 involes replacing a config file, modifying the docker-compose.yml files and recreating the containers. Members of the NUM-CODEX/RDP project also need to upgrade a process plugin.
+Upgrading the DSF from 0.7.0 to 0.8.0 invokes replacing a config file, modifying the docker-compose.yml files and recreating the containers. Members of the NUM-CODEX/RDP project also need to upgrade a process plugin.
 
 **If you are upgrading from 0.6.0 please see the [Upgrade from 0.6.0 to 0.7.0 guide](DSF-Upgrade-From-0.6.0-to-0.7.0) first.**
 
