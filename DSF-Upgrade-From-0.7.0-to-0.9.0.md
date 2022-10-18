@@ -167,9 +167,9 @@ Upgrading the DSF from 0.7.0 to 0.9.0 involves replacing a config file, modifyin
     *  **HiGHmed** instance:  
         * Process plugins in `/opt/bpe/process`:
             1. Replace `codex-process-data-transfer-0.6.0.jar` with `codex-process-data-transfer-0.7.0.jar` from the [latest NUM-CODEX processes release](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.7.0)  
-            1. Replace `dsf-bpe-process-data-sharing-0.6.0.jar` with `dsf-bpe-process-feasibility-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
+            1. Replace `dsf-bpe-process-data-sharing-0.6.0.jar` with `dsf-bpe-process-data-sharing-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
             1. Replace `dsf-bpe-process-feasibility-0.6.0.jar` with `dsf-bpe-process-feasibility-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
-            1. Replace `dsf-bpe-process-feasibility-mpc-0.6.0.jar` with `dsf-bpe-process-feasibility-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
+            1. Replace `dsf-bpe-process-feasibility-mpc-0.6.0.jar` with `dsf-bpe-process-feasibility-mpc-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
             1. Replace `dsf-bpe-process-local-services-0.6.0.jar` with `dsf-bpe-process-local-services-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
             1. Replace `dsf-bpe-process-ping-0.6.0.jar` with `dsf-bpe-process-ping-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
             1. Replace `dsf-bpe-process-update-allow-list-0.6.0.jar` with `dsf-bpe-process-update-allow-list-0.7.0.jar` from the [latest HiGHmed processes release](https://github.com/highmed/highmed-processes/tree/v0.7.0)  
