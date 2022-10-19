@@ -235,8 +235,10 @@ You are required to fill out the on-boarding Excel spreadsheet, provided with th
 1. Add the following DSF BPE process plugins, for instructions on how to configure the plugin, see release notes.
     * **num-codex / codex-processes-ap1** version 0.7.0 or later:  
         https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.7.0  
+        See [NUM-CODEX: Process Deployment and Configuration](https://github.com/num-codex/codex-processes-ap1/wiki/Process-Deployment-and-Configuration-v0.7.0) on how to deploy and configure the process plugin.
     * **highmed / highmed-processes / ping** version 0.7.0 or later:  
         https://github.com/highmed/highmed-processes/releases/tag/v0.7.0  
+        See [HiGHmed: Process Ping Deployment](https://github.com/highmed/highmed-processes/wiki/Process-Ping-Deployment-v0.7.0) on how to deploy and configure the process plugin.
 
     _Notice: Jar-files within the folders `/opt/bpe/process` and `/opt/bpe/plugin` need to be readable by the linxux `bpe` user -> `chown root:bpe`, `chmod 440`_  
 
