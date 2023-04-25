@@ -1,4 +1,4 @@
-See [DSF 0.8.0 Configuration Parameters - FHIR Reverse Proxy](DSF-0.8.0-Configuration-Parameters-FHIR-ReverseProxy) for the latest release.
+See [DSF 0.9.1 Configuration Parameters - FHIR Reverse Proxy](DSF-0.9.1-Configuration-Parameters-FHIR-ReverseProxy) for the latest release.
 
 ***
 
