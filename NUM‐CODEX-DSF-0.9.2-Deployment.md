@@ -1,3 +1,7 @@
+See [NUM-CODEX Install 0.9.3](NUM‐CODEX-DSF-0.9.3-Deployment) for the latest release.
+
+***
+
 This setup guide uses pre-build docker images for DSF Version 0.9.2. This guide is not suitable for HiGHmed organizations.  
 If you are a member of HiGHmed, see [HiGHmed Install](HiGHmed-DSF-0.9.2-Deployment).
 

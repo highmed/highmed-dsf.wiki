@@ -1,4 +1,4 @@
-See [NUM-CODEX Install 0.9.2](NUM‐CODEX-DSF-0.9.2-Deployment) for the latest release.
+See [NUM-CODEX Install 0.9.3](NUM‐CODEX-DSF-0.9.3-Deployment) for the latest release.
 
 ***
 
